@@ -136,8 +136,8 @@ h2.sec.closed .chev{transform:rotate(-90deg)}
 <h2 class="sec">🎬 第一步 · 看视频（DW 原版，页内播放）</h2>
 <div class="card">
 <div class="srcbar"><span>视频源：</span><button class="srcbtn" id="srcDw" onclick="setVideoSrc('dw')">DW 直连</button><button class="srcbtn" id="srcYt" onclick="setVideoSrc('yt')">YouTube</button><span class="srchint" id="srcHint"></span></div>
-<div class="playerbox"><div id="ytPlayer"></div><video id="dwPlayer" controls preload="metadata" playsinline style="display:none"></video></div>
-<p style="margin-bottom:10px">播放器已内嵌本课的 DW 官方视频。<b class="hl">点每集右边的「▶ 播放」就在本页切换到那一集</b>，不用跳走；播放器里也可以直接点下一集连着看。默认停在 B1 Folge 41，按播放键开始。上面可切换视频源：YouTube（播放器里可开德文字幕）或 DW 直连（官方字幕版，德语字幕；个别集无字幕版）。</p>
+<div class="playerbox"><div id="ytPlayer"></div><video id="dwPlayer" controls preload="metadata" playsinline style="display:none"><track id="dwTrack" kind="subtitles" label="Deutsch" srclang="de" default></video></div>
+<p style="margin-bottom:10px">播放器已内嵌本课的 DW 官方视频。<b class="hl">点每集右边的「▶ 播放」就在本页切换到那一集</b>，不用跳走；播放器里也可以直接点下一集连着看。默认停在 B1 Folge 41，按播放键开始。上面可切换视频源：YouTube（播放器里可开德文字幕）或 DW 直连（德语字幕可开关；个别集无字幕）。</p>
 <div class="folge"><span class="no">Folge 41</span><span class="t">Wetter und Klima<small>天气和气候不是一回事：先把 Wetter 和 Klima 的区别分清</small></span><button class="playbtn" data-folge="41" onclick="playFolge(41,this)">▶ 播放</button></div>
 <div class="folge"><span class="no">Folge 42</span><span class="t">Such Weather Again<small>又是这种天气！德国人抱怨天气的说法和天气对身体的影响</small></span><button class="playbtn" data-folge="42" onclick="playFolge(42,this)">▶ 播放</button></div>
 <div class="folge"><span class="no">Folge 43</span><span class="t">Wegen des Wetters<small>因为天气取消了：wegen + 第二格正式登场</small></span><button class="playbtn" data-folge="43" onclick="playFolge(43,this)">▶ 播放</button></div>
@@ -223,29 +223,49 @@ h2.sec.closed .chev{transform:rotate(-90deg)}
 <a class="back" href="b1-10.html">← 上一课</a> · <a class="back" href="./">返回课程目录</a> · <a class="back" href="b1-12.html">下一课 →</a>
 </div>
 <script>
-var DWVIDEO={"41": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E10_L1_F41_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E10-L1-Folge-41-Wetter-und-Klima_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E10_L1_F41_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E10-L1-Folge-41-Wetter-und-Klima_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8"}, "42": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E10_L2_F42_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E10-L2-Folge-42-Wieder-so-ein-Wetter_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E10_L2_F42_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E10-L2-Folge-42-Wieder-so-ein-Wetter_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8"}, "43": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E10_L3_F43_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E10-L3-Folge-43-Wegen-des-Wetters_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E10_L3_F43_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E10-L3-Folge-43-Wegen-des-Wetters_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8"}, "44": {"mp4": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E10-L4-Folge-44-Es-wird-waermer_ut_AVC_1920x1080.mp4", "mp4Ut": null, "hls": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E10-L4-Folge-44-Es-wird-waermer_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8", "hlsUt": null}};
+var DWVIDEO={"41": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E10_L1_F41_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E10-L1-Folge-41-Wetter-und-Klima_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E10_L1_F41_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E10-L1-Folge-41-Wetter-und-Klima_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8", "vtt": "https://static.dw.com/binaries/subtitles/94fbec6a43c0ef3012af3147381f9f534abdc7218a4fdc463185c3b1fb267a04a28054496ad222366927fd21f3193edcc015bc208ebfd7860073b6fce720a1c2/B1_E10_L1_F41.vtt"}, "42": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E10_L2_F42_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E10-L2-Folge-42-Wieder-so-ein-Wetter_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E10_L2_F42_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E10-L2-Folge-42-Wieder-so-ein-Wetter_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8", "vtt": "https://static.dw.com/binaries/subtitles/6d179d5bd7ecd1e49f99a489003d91e9a61b5bd738df92042aef4b2a33dd983d5b5e188ecc8b261ede20591be5fb2ddfc646df370b19422bcc42b823a0b93095/B1_E10_L2_F42.vtt"}, "43": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E10_L3_F43_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E10-L3-Folge-43-Wegen-des-Wetters_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E10_L3_F43_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E10-L3-Folge-43-Wegen-des-Wetters_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8", "vtt": "https://static.dw.com/binaries/subtitles/5d5307010892b995736775374b7ee89b68484924c847ef7521a27f1f8a7326dcc64b313fa49a481ad02a6baf97060ed694e305df2b3af5d92ccbc9a4920debf8/B1_E10_L3_F43.vtt"}, "44": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E10_L4_F44_hd.mp4", "mp4Ut": null, "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E10_L4_F44_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": null, "vtt": "https://static.dw.com/binaries/subtitles/58047dece80ae79b15c82ed55886d4444e52fd5f0eb16ff6dbb54f6f839fd72f1cb85e5478736db6d740bfeb8665dbf010a99b9d7c331a581c0c69860398cae9/B1_E10_L4_F44.vtt"}};
 var SRC_KEY='nicosweg-videosrc';
 var _curFolge=41;
 function getVideoSrc(){try{var s=localStorage.getItem(SRC_KEY);if(s==='dw'||s==='yt')return s;}catch(e){}return 'yt';}
 function playIdx(n){return (typeof FIDX!=='undefined'&&FIDX[n])?FIDX[n]:n;}
 function setHint(t){var h=document.getElementById('srcHint');if(h)h.textContent=t;}
 function dwEntry(n){var e=DWVIDEO[n];if(!e)return null;if(typeof e==='string')return{mp4:e};return e;}
-function dwTiers(e){var t=[];if(e.mp4Ut)t.push(e.mp4Ut);if(e.hlsUt)t.push(e.hlsUt);if(e.mp4)t.push(e.mp4);if(e.hls)t.push(e.hls);return t;}
+function dwTiers(e){var t=[];var plain=function(s){return{src:s,ut:false};},ut=function(s){return{src:s,ut:true};};
+  if(e.vtt){if(e.mp4)t.push(plain(e.mp4));if(e.mp4Ut)t.push(ut(e.mp4Ut));if(e.hls)t.push(plain(e.hls));if(e.hlsUt)t.push(ut(e.hlsUt));}
+  else{if(e.mp4Ut)t.push(ut(e.mp4Ut));if(e.hlsUt)t.push(ut(e.hlsUt));if(e.mp4)t.push(plain(e.mp4));if(e.hls)t.push(plain(e.hls));}
+  return t;}
+function setTrack(v,e,tier){
+  var tr=document.getElementById('dwTrack');if(!tr)return;
+  var show=!tier.ut&&!!(e&&e.vtt);
+  if(show&&tr.getAttribute('src')!==e.vtt)tr.setAttribute('src',e.vtt);
+  var m=function(){if(tr.track)tr.track.mode=show?'showing':'disabled';};
+  m();v.addEventListener('loadedmetadata',m,{once:true});
+}
+function dwHint(e,tier){
+  if(!tier)return'DW 直连播不了，切回 YouTube 看，或点下方播放列表链接。';
+  if(!tier.ut&&e&&e.vtt)return'DW 直连：德语字幕（播放器 CC 按钮可开关）。';
+  if(tier.ut)return'DW 直连：官方字幕版（字幕在画面里）。';
+  return'DW 直连：本集无官方字幕版，用普通版。';
+}
 var _dwAuto=false;
 function playDwFolge(n,auto){
   var v=document.getElementById('dwPlayer');if(!v)return;
   var e=dwEntry(n);
   var tiers=e?dwTiers(e):[];
   if(!tiers.length){setHint('这集暂无 DW 直链，切回 YouTube 看。');return;}
-  setHint(e.mp4Ut?'DW 直连：官方字幕版（德语字幕）。':'DW 直连：本集无官方字幕版，用普通版。');
   _dwAuto=!!auto;
+  var setTier=function(i){
+    v.setAttribute('data-tier',String(i));
+    v.src=tiers[i].src;setTrack(v,e,tiers[i]);setHint(dwHint(e,tiers[i]));v.load();
+    if(_dwAuto){var q=v.play();if(q&&q.catch)q.catch(function(){});}
+  };
   v.onerror=function(){
     var i=parseInt(v.getAttribute('data-tier')||'0',10)+1;
-    if(i<tiers.length){v.setAttribute('data-tier',String(i));setHint('正在试 DW 备用流…');v.src=tiers[i];v.load();if(_dwAuto){var q=v.play();if(q&&q.catch)q.catch(function(){});}}
+    if(i<tiers.length){setHint('正在试 DW 备用流…');setTier(i);}
     else{setHint('DW 直连播不了，切回 YouTube 看，或点下方播放列表链接。');}
   };
-  if(v.getAttribute('data-folge')!=String(n)){v.setAttribute('data-folge',String(n));v.setAttribute('data-tier','0');v.src=tiers[0];v.load();}
-  if(_dwAuto){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  if(v.getAttribute('data-folge')!=String(n)){v.setAttribute('data-folge',String(n));setTier(0);}
+  else{var ti=parseInt(v.getAttribute('data-tier')||'0',10);setTrack(v,e,tiers[ti]);setHint(dwHint(e,tiers[ti]));if(_dwAuto){var p=v.play();if(p&&p.catch)p.catch(function(){});}}
 }
 function setVideoSrc(src){
   try{localStorage.setItem(SRC_KEY,src);}catch(e){}

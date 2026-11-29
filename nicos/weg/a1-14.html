@@ -134,8 +134,8 @@ h2.sec.closed .chev{transform:rotate(-90deg)}
 <h2 class="sec">🎬 第一步 · 看视频（DW 原版，页内播放）</h2>
 <div class="card">
 <div class="srcbar"><span>视频源：</span><button class="srcbtn" id="srcDw" onclick="setVideoSrc('dw')">DW 直连</button><button class="srcbtn" id="srcYt" onclick="setVideoSrc('yt')">YouTube</button><span class="srchint" id="srcHint"></span></div>
-<div class="playerbox"><div id="ytPlayer"></div><video id="dwPlayer" controls preload="metadata" playsinline style="display:none"></video></div>
-<p style="margin-bottom:10px">播放器已内嵌本课的 DW 官方视频。<b class="hl">点每集右边的「▶ 播放」就在本页切换到那一集</b>，不用跳走；播放器里也可以直接点下一集连着看。默认停在 Folge 57，按播放键开始。上面可切换视频源：YouTube（播放器里可开德文字幕）或 DW 直连（官方字幕版，德语字幕；个别集无字幕版）。</p>
+<div class="playerbox"><div id="ytPlayer"></div><video id="dwPlayer" controls preload="metadata" playsinline style="display:none"><track id="dwTrack" kind="subtitles" label="Deutsch" srclang="de" default></video></div>
+<p style="margin-bottom:10px">播放器已内嵌本课的 DW 官方视频。<b class="hl">点每集右边的「▶ 播放」就在本页切换到那一集</b>，不用跳走；播放器里也可以直接点下一集连着看。默认停在 Folge 57，按播放键开始。上面可切换视频源：YouTube（播放器里可开德文字幕）或 DW 直连（德语字幕可开关；个别集无字幕）。</p>
 <div class="folge"><span class="no">Folge 57</span><span class="t">Das ist jetzt modern<small>Nico 和朋友逛街看橱窗：今年流行什么款式，先把颜色和衣服名认全</small></span><button class="playbtn" data-folge="57" onclick="playFolge(57,this)">▶ 播放</button></div>
 <div class="folge"><span class="no">Folge 58</span><span class="t">Mein Lieblingspullover<small>人人都有一件最爱：说说你的 Lieblings- 单品是什么、为什么特别</small></span><button class="playbtn" data-folge="58" onclick="playFolge(58,this)">▶ 播放</button></div>
 <div class="folge"><span class="no">Folge 59</span><span class="t">Das passt gut!<small>试衣间实战：尺码合不合身、款式搭不搭，当场就要会说</small></span><button class="playbtn" data-folge="59" onclick="playFolge(59,this)">▶ 播放</button></div>
@@ -222,29 +222,49 @@ h2.sec.closed .chev{transform:rotate(-90deg)}
 <a class="back" href="a1-13.html">← 上一课</a> · <a class="back" href="./">返回课程目录</a> · <a class="back" href="a1-15.html">下一课 →</a>
 </div>
 <script>
-var DWVIDEO={"57": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/A1_E14_L1_F57_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-A1-E14-L1-Folge-57-Das-ist-jetzt-modern_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/A1_E14_L1_F57_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-A1-E14-L1-Folge-57-Das-ist-jetzt-modern_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8"}, "58": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/A1_E14_L2_F58_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-A1-E14-L2-Folge-58-Mein-Lieblingspulli_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/A1_E14_L2_F58_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-A1-E14-L2-Folge-58-Mein-Lieblingspulli_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8"}, "59": {"mp4": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-A1-E14-L3-Folge-59-Das-passt-gut_ut_AVC_1920x1080.mp4", "mp4Ut": null, "hls": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-A1-E14-L3-Folge-59-Das-passt-gut_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8", "hlsUt": null}, "60": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/A1_E14_L4_F60_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-A1-E14-L4-Folge-60-Schick_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/A1_E14_L4_F60_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-A1-E14-L4-Folge-60-Schick_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8"}};
+var DWVIDEO={"57": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/A1_E14_L1_F57_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-A1-E14-L1-Folge-57-Das-ist-jetzt-modern_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/A1_E14_L1_F57_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-A1-E14-L1-Folge-57-Das-ist-jetzt-modern_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8", "vtt": "https://static.dw.com/binaries/subtitles/c36c01e68fdd46849d95a86114ca7b4f63fbebc300b44dd679b007e5eff1f6605ead5d5569d83a153c673c5541a309fe0ded06b214b63bb1fe63b0d28d94f82c/A1_E14_L1_F57.vtt"}, "58": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/A1_E14_L2_F58_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-A1-E14-L2-Folge-58-Mein-Lieblingspulli_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/A1_E14_L2_F58_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-A1-E14-L2-Folge-58-Mein-Lieblingspulli_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8", "vtt": "https://static.dw.com/binaries/subtitles/0c914611fc09927af8e86ff1497618a4019bd8e20512abb50791027b20b707739ec12c8438ab7efa133645278ca5a62d4cdd95fb4b5918fb597da17577265931/A1_E14_L2_F58.vtt"}, "59": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/A1_E14_L3_F59_hd.mp4", "mp4Ut": null, "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/A1_E14_L3_F59_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": null, "vtt": "https://static.dw.com/binaries/subtitles/14251603e20aebb2e22c756b7dbdc7464e6d3fc037b84a5721640c762a49b3e8e64b8d379d494e9a4803dc50fcc2e868ed3c792436b3f3adaf2694e4d01fdbd8/A1_E14_L3_F59.vtt"}, "60": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/A1_E14_L4_F60_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-A1-E14-L4-Folge-60-Schick_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/A1_E14_L4_F60_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-A1-E14-L4-Folge-60-Schick_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8", "vtt": "https://static.dw.com/binaries/subtitles/ea9f4453136bfe783dbdded8b3c5835893f0a30ab827f8456082e9989eb80978850d7fa4a8ba9cd12679ba43fe39494519eadf252a9b3316c809ae790a3eb38a/A1_E14_L4_F60.vtt"}};
 var SRC_KEY='nicosweg-videosrc';
 var _curFolge=57;
 function getVideoSrc(){try{var s=localStorage.getItem(SRC_KEY);if(s==='dw'||s==='yt')return s;}catch(e){}return 'yt';}
 function playIdx(n){return (typeof FIDX!=='undefined'&&FIDX[n])?FIDX[n]:n;}
 function setHint(t){var h=document.getElementById('srcHint');if(h)h.textContent=t;}
 function dwEntry(n){var e=DWVIDEO[n];if(!e)return null;if(typeof e==='string')return{mp4:e};return e;}
-function dwTiers(e){var t=[];if(e.mp4Ut)t.push(e.mp4Ut);if(e.hlsUt)t.push(e.hlsUt);if(e.mp4)t.push(e.mp4);if(e.hls)t.push(e.hls);return t;}
+function dwTiers(e){var t=[];var plain=function(s){return{src:s,ut:false};},ut=function(s){return{src:s,ut:true};};
+  if(e.vtt){if(e.mp4)t.push(plain(e.mp4));if(e.mp4Ut)t.push(ut(e.mp4Ut));if(e.hls)t.push(plain(e.hls));if(e.hlsUt)t.push(ut(e.hlsUt));}
+  else{if(e.mp4Ut)t.push(ut(e.mp4Ut));if(e.hlsUt)t.push(ut(e.hlsUt));if(e.mp4)t.push(plain(e.mp4));if(e.hls)t.push(plain(e.hls));}
+  return t;}
+function setTrack(v,e,tier){
+  var tr=document.getElementById('dwTrack');if(!tr)return;
+  var show=!tier.ut&&!!(e&&e.vtt);
+  if(show&&tr.getAttribute('src')!==e.vtt)tr.setAttribute('src',e.vtt);
+  var m=function(){if(tr.track)tr.track.mode=show?'showing':'disabled';};
+  m();v.addEventListener('loadedmetadata',m,{once:true});
+}
+function dwHint(e,tier){
+  if(!tier)return'DW 直连播不了，切回 YouTube 看，或点下方播放列表链接。';
+  if(!tier.ut&&e&&e.vtt)return'DW 直连：德语字幕（播放器 CC 按钮可开关）。';
+  if(tier.ut)return'DW 直连：官方字幕版（字幕在画面里）。';
+  return'DW 直连：本集无官方字幕版，用普通版。';
+}
 var _dwAuto=false;
 function playDwFolge(n,auto){
   var v=document.getElementById('dwPlayer');if(!v)return;
   var e=dwEntry(n);
   var tiers=e?dwTiers(e):[];
   if(!tiers.length){setHint('这集暂无 DW 直链，切回 YouTube 看。');return;}
-  setHint(e.mp4Ut?'DW 直连：官方字幕版（德语字幕）。':'DW 直连：本集无官方字幕版，用普通版。');
   _dwAuto=!!auto;
+  var setTier=function(i){
+    v.setAttribute('data-tier',String(i));
+    v.src=tiers[i].src;setTrack(v,e,tiers[i]);setHint(dwHint(e,tiers[i]));v.load();
+    if(_dwAuto){var q=v.play();if(q&&q.catch)q.catch(function(){});}
+  };
   v.onerror=function(){
     var i=parseInt(v.getAttribute('data-tier')||'0',10)+1;
-    if(i<tiers.length){v.setAttribute('data-tier',String(i));setHint('正在试 DW 备用流…');v.src=tiers[i];v.load();if(_dwAuto){var q=v.play();if(q&&q.catch)q.catch(function(){});}}
+    if(i<tiers.length){setHint('正在试 DW 备用流…');setTier(i);}
     else{setHint('DW 直连播不了，切回 YouTube 看，或点下方播放列表链接。');}
   };
-  if(v.getAttribute('data-folge')!=String(n)){v.setAttribute('data-folge',String(n));v.setAttribute('data-tier','0');v.src=tiers[0];v.load();}
-  if(_dwAuto){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  if(v.getAttribute('data-folge')!=String(n)){v.setAttribute('data-folge',String(n));setTier(0);}
+  else{var ti=parseInt(v.getAttribute('data-tier')||'0',10);setTrack(v,e,tiers[ti]);setHint(dwHint(e,tiers[ti]));if(_dwAuto){var p=v.play();if(p&&p.catch)p.catch(function(){});}}
 }
 function setVideoSrc(src){
   try{localStorage.setItem(SRC_KEY,src);}catch(e){}

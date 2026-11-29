@@ -136,8 +136,8 @@ h2.sec.closed .chev{transform:rotate(-90deg)}
 <h2 class="sec">🎬 第一步 · 看视频（DW 原版，页内播放）</h2>
 <div class="card">
 <div class="srcbar"><span>视频源：</span><button class="srcbtn" id="srcDw" onclick="setVideoSrc('dw')">DW 直连</button><button class="srcbtn" id="srcYt" onclick="setVideoSrc('yt')">YouTube</button><span class="srchint" id="srcHint"></span></div>
-<div class="playerbox"><div id="ytPlayer"></div><video id="dwPlayer" controls preload="metadata" playsinline style="display:none"></video></div>
-<p style="margin-bottom:10px">播放器已内嵌本课的 DW 官方视频。<b class="hl">点每集右边的「▶ 播放」就在本页切换到那一集</b>，不用跳走；播放器里也可以直接点下一集连着看。默认停在 A2 Folge 53，按播放键开始。上面可切换视频源：YouTube（播放器里可开德文字幕）或 DW 直连（官方字幕版，德语字幕；个别集无字幕版）。</p>
+<div class="playerbox"><div id="ytPlayer"></div><video id="dwPlayer" controls preload="metadata" playsinline style="display:none"><track id="dwTrack" kind="subtitles" label="Deutsch" srclang="de" default></video></div>
+<p style="margin-bottom:10px">播放器已内嵌本课的 DW 官方视频。<b class="hl">点每集右边的「▶ 播放」就在本页切换到那一集</b>，不用跳走；播放器里也可以直接点下一集连着看。默认停在 A2 Folge 53，按播放键开始。上面可切换视频源：YouTube（播放器里可开德文字幕）或 DW 直连（德语字幕可开关；个别集无字幕）。</p>
 <div class="folge"><span class="no">Folge 53</span><span class="t">Cultural Calendar<small>看城市文化日历：这个月有什么演出、展览和活动</small></span><button class="playbtn" data-folge="53" onclick="playFolge(53,this)">▶ 播放</button></div>
 <div class="folge"><span class="no">Folge 54</span><span class="t">Eine Stadtbesichtigung<small>游览城市：市政厅、教堂、城堡，跟着导览走一圈</small></span><button class="playbtn" data-folge="54" onclick="playFolge(54,this)">▶ 播放</button></div>
 <div class="folge"><span class="no">Folge 55</span><span class="t">Ein Bürger dieser Stadt<small>聊聊「市民」身份：住在这座城市意味着什么</small></span><button class="playbtn" data-folge="55" onclick="playFolge(55,this)">▶ 播放</button></div>
@@ -224,29 +224,49 @@ h2.sec.closed .chev{transform:rotate(-90deg)}
 <a class="back" href="a2-13.html">← 上一课</a> · <a class="back" href="./">返回课程目录</a> · <a class="back" href="a2-15.html">下一课 →</a>
 </div>
 <script>
-var DWVIDEO={"53": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/A2_E13_L1_F53_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-A2-E13-L1-Folge-53-Kulturkalender_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/A2_E13_L1_F53_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-A2-E13-L1-Folge-53-Kulturkalender_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8"}, "54": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/A2_E13_L2_F54_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-A2-E13-L2-Folge-54-Stadtbesichtigung_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/A2_E13_L2_F54_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-A2-E13-L2-Folge-54-Stadtbesichtigung_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8"}, "55": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/A2_E13_L3_F55_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-A2-E13-L3-Folge-55-Ein-Buerger-dieser-Stadt_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/A2_E13_L3_F55_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-A2-E13-L3-Folge-55-Ein-Buerger-dieser-Stadt_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8"}, "56": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/A2_E13_L4_F56_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-A2-E13-L4-Folge-56-Theater-und-Konzerte_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/A2_E13_L4_F56_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-A2-E13-L4-Folge-56-Theater-und-Konzerte_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8"}};
+var DWVIDEO={"53": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/A2_E13_L1_F53_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-A2-E13-L1-Folge-53-Kulturkalender_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/A2_E13_L1_F53_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-A2-E13-L1-Folge-53-Kulturkalender_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8", "vtt": "https://static.dw.com/binaries/subtitles/dc03b5b5c628489aba01eca87fb99e73517567756c52978324bebfb32ee4fe98bfcc9a0983735abff6515abf11d929991285e4fcf60736e20b43e8b98429e291/A2_E13_L1_F53.vtt"}, "54": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/A2_E13_L2_F54_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-A2-E13-L2-Folge-54-Stadtbesichtigung_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/A2_E13_L2_F54_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-A2-E13-L2-Folge-54-Stadtbesichtigung_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8", "vtt": "https://static.dw.com/binaries/subtitles/16d66194b566f970c7087af26a21c6844fba7c887d8e8655a0188e28ddfba933bad5c460a2c6d0f4fa1f28e5ba9f484d1ae170ea295bfa3fcbc16f5f375be702/A2_E13_L2_F54.vtt"}, "55": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/A2_E13_L3_F55_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-A2-E13-L3-Folge-55-Ein-Buerger-dieser-Stadt_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/A2_E13_L3_F55_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-A2-E13-L3-Folge-55-Ein-Buerger-dieser-Stadt_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8", "vtt": "https://static.dw.com/binaries/subtitles/6031109cac7bf64125bd98b05cec5afac1aa5a219c3a1a80ba20297b98b9825cf94c8d8e8276240f9dd8855d8a2f176747e0001f52c41aff3b47da218734d4d6/A2_E13_L3_F55.vtt"}, "56": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/A2_E13_L4_F56_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-A2-E13-L4-Folge-56-Theater-und-Konzerte_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/A2_E13_L4_F56_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-A2-E13-L4-Folge-56-Theater-und-Konzerte_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8", "vtt": "https://static.dw.com/binaries/subtitles/5be30e65fd114e823d8644a41b12e0f2d7ce397acb824b89f99c52b3f60c21734258260ae3e03d22ccaa585d313e8a6231e79aebe04b134d6b18d962c7a8b61b/A2_E13_L4_F56.vtt"}};
 var SRC_KEY='nicosweg-videosrc';
 var _curFolge=53;
 function getVideoSrc(){try{var s=localStorage.getItem(SRC_KEY);if(s==='dw'||s==='yt')return s;}catch(e){}return 'yt';}
 function playIdx(n){return (typeof FIDX!=='undefined'&&FIDX[n])?FIDX[n]:n;}
 function setHint(t){var h=document.getElementById('srcHint');if(h)h.textContent=t;}
 function dwEntry(n){var e=DWVIDEO[n];if(!e)return null;if(typeof e==='string')return{mp4:e};return e;}
-function dwTiers(e){var t=[];if(e.mp4Ut)t.push(e.mp4Ut);if(e.hlsUt)t.push(e.hlsUt);if(e.mp4)t.push(e.mp4);if(e.hls)t.push(e.hls);return t;}
+function dwTiers(e){var t=[];var plain=function(s){return{src:s,ut:false};},ut=function(s){return{src:s,ut:true};};
+  if(e.vtt){if(e.mp4)t.push(plain(e.mp4));if(e.mp4Ut)t.push(ut(e.mp4Ut));if(e.hls)t.push(plain(e.hls));if(e.hlsUt)t.push(ut(e.hlsUt));}
+  else{if(e.mp4Ut)t.push(ut(e.mp4Ut));if(e.hlsUt)t.push(ut(e.hlsUt));if(e.mp4)t.push(plain(e.mp4));if(e.hls)t.push(plain(e.hls));}
+  return t;}
+function setTrack(v,e,tier){
+  var tr=document.getElementById('dwTrack');if(!tr)return;
+  var show=!tier.ut&&!!(e&&e.vtt);
+  if(show&&tr.getAttribute('src')!==e.vtt)tr.setAttribute('src',e.vtt);
+  var m=function(){if(tr.track)tr.track.mode=show?'showing':'disabled';};
+  m();v.addEventListener('loadedmetadata',m,{once:true});
+}
+function dwHint(e,tier){
+  if(!tier)return'DW 直连播不了，切回 YouTube 看，或点下方播放列表链接。';
+  if(!tier.ut&&e&&e.vtt)return'DW 直连：德语字幕（播放器 CC 按钮可开关）。';
+  if(tier.ut)return'DW 直连：官方字幕版（字幕在画面里）。';
+  return'DW 直连：本集无官方字幕版，用普通版。';
+}
 var _dwAuto=false;
 function playDwFolge(n,auto){
   var v=document.getElementById('dwPlayer');if(!v)return;
   var e=dwEntry(n);
   var tiers=e?dwTiers(e):[];
   if(!tiers.length){setHint('这集暂无 DW 直链，切回 YouTube 看。');return;}
-  setHint(e.mp4Ut?'DW 直连：官方字幕版（德语字幕）。':'DW 直连：本集无官方字幕版，用普通版。');
   _dwAuto=!!auto;
+  var setTier=function(i){
+    v.setAttribute('data-tier',String(i));
+    v.src=tiers[i].src;setTrack(v,e,tiers[i]);setHint(dwHint(e,tiers[i]));v.load();
+    if(_dwAuto){var q=v.play();if(q&&q.catch)q.catch(function(){});}
+  };
   v.onerror=function(){
     var i=parseInt(v.getAttribute('data-tier')||'0',10)+1;
-    if(i<tiers.length){v.setAttribute('data-tier',String(i));setHint('正在试 DW 备用流…');v.src=tiers[i];v.load();if(_dwAuto){var q=v.play();if(q&&q.catch)q.catch(function(){});}}
+    if(i<tiers.length){setHint('正在试 DW 备用流…');setTier(i);}
     else{setHint('DW 直连播不了，切回 YouTube 看，或点下方播放列表链接。');}
   };
-  if(v.getAttribute('data-folge')!=String(n)){v.setAttribute('data-folge',String(n));v.setAttribute('data-tier','0');v.src=tiers[0];v.load();}
-  if(_dwAuto){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  if(v.getAttribute('data-folge')!=String(n)){v.setAttribute('data-folge',String(n));setTier(0);}
+  else{var ti=parseInt(v.getAttribute('data-tier')||'0',10);setTrack(v,e,tiers[ti]);setHint(dwHint(e,tiers[ti]));if(_dwAuto){var p=v.play();if(p&&p.catch)p.catch(function(){});}}
 }
 function setVideoSrc(src){
   try{localStorage.setItem(SRC_KEY,src);}catch(e){}

@@ -136,8 +136,8 @@ h2.sec.closed .chev{transform:rotate(-90deg)}
 <h2 class="sec">🎬 第一步 · 看视频（DW 原版，页内播放）</h2>
 <div class="card">
 <div class="srcbar"><span>视频源：</span><button class="srcbtn" id="srcDw" onclick="setVideoSrc('dw')">DW 直连</button><button class="srcbtn" id="srcYt" onclick="setVideoSrc('yt')">YouTube</button><span class="srchint" id="srcHint"></span></div>
-<div class="playerbox"><div id="ytPlayer"></div><video id="dwPlayer" controls preload="metadata" playsinline style="display:none"></video></div>
-<p style="margin-bottom:10px">播放器已内嵌本课的 DW 官方视频。<b class="hl">点每集右边的「▶ 播放」就在本页切换到那一集</b>，不用跳走；播放器里也可以直接点下一集连着看。默认停在 B1 Folge 65，按播放键开始。上面可切换视频源：YouTube（播放器里可开德文字幕）或 DW 直连（官方字幕版，德语字幕；个别集无字幕版）。</p>
+<div class="playerbox"><div id="ytPlayer"></div><video id="dwPlayer" controls preload="metadata" playsinline style="display:none"><track id="dwTrack" kind="subtitles" label="Deutsch" srclang="de" default></video></div>
+<p style="margin-bottom:10px">播放器已内嵌本课的 DW 官方视频。<b class="hl">点每集右边的「▶ 播放」就在本页切换到那一集</b>，不用跳走；播放器里也可以直接点下一集连着看。默认停在 B1 Folge 65，按播放键开始。上面可切换视频源：YouTube（播放器里可开德文字幕）或 DW 直连（德语字幕可开关；个别集无字幕）。</p>
 <div class="folge"><span class="no">Folge 65</span><span class="t">Das Ruhrgebiet<small>认识鲁尔区：德国老工业的心脏，五百多万人生活的大都会群</small></span><button class="playbtn" data-folge="65" onclick="playFolge(65,this)">▶ 播放</button></div>
 <div class="folge"><span class="no">Folge 66</span><span class="t">Industrie<small>煤炭与钢铁的黄金年代：工厂、矿工和一个地区的自信</small></span><button class="playbtn" data-folge="66" onclick="playFolge(66,this)">▶ 播放</button></div>
 <div class="folge"><span class="no">Folge 67</span><span class="t">Strukturwandel<small>结构转型：煤矿钢厂关停之后，一个地区怎么重新活过来（本集与上一集之间隔着主题歌，播放时留意）</small></span><button class="playbtn" data-folge="67" onclick="playFolge(67,this)">▶ 播放</button></div>
@@ -224,29 +224,49 @@ h2.sec.closed .chev{transform:rotate(-90deg)}
 <a class="back" href="b1-16.html">← 上一课</a> · <a class="back" href="./">返回课程目录</a> · <a class="back" href="b1-18.html">下一课 →</a>
 </div>
 <script>
-var DWVIDEO={"65": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E16_L1_F65_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E16-L1-Folge-65-Das-Ruhrgebiet_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E16_L1_F65_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E16-L1-Folge-65-Das-Ruhrgebiet_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8"}, "66": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E16_L2_F66_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E16-L2-Folge-66-Industrie_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E16_L2_F66_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E16-L2-Folge-66-Industrie_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8"}, "67": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E16_L3_F67_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E16-L3-Folge-67-Strukturwandel_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E16_L3_F67_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E16-L3-Folge-67-Strukturwandel_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8"}, "68": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E16_L4_F68_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E16-L4-Folge-68-Kultur_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E16_L4_F68_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E16-L4-Folge-68-Kultur_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8"}};
+var DWVIDEO={"65": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E16_L1_F65_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E16-L1-Folge-65-Das-Ruhrgebiet_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E16_L1_F65_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E16-L1-Folge-65-Das-Ruhrgebiet_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8", "vtt": "https://static.dw.com/binaries/subtitles/08af5144b057099971ccfcbdf2efd307e978dbb5607469fb91b5eb9b8f95d8a50dd202ce26b427b3e757b7bb484a0f3cc39b10043b747d5f608c42ec3610ea79/B1_E16_L1_F65.vtt"}, "66": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E16_L2_F66_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E16-L2-Folge-66-Industrie_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E16_L2_F66_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E16-L2-Folge-66-Industrie_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8", "vtt": "https://static.dw.com/binaries/subtitles/8d41a6a74644798e0e1c8a75ef820061c179508d3a47bbb45310060a90019c03e1c5e720c1b46d2f2ccc2850b927b0acc1029193a30b25e63c100b887dcef033/B1_E16_L2_F66.vtt"}, "67": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E16_L3_F67_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E16-L3-Folge-67-Strukturwandel_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E16_L3_F67_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E16-L3-Folge-67-Strukturwandel_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8", "vtt": "https://static.dw.com/binaries/subtitles/8c87160e57dfbb5f9c9b96c297af7dcfff13bdb4a3afb1f19a8c2660e2b277d25e14bfe08a47069e0ac2507b5c97b74c57b16b101aaab4e0b3a10170cf42dd98/B1_E16_L3_F67.vtt"}, "68": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E16_L4_F68_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E16-L4-Folge-68-Kultur_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E16_L4_F68_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E16-L4-Folge-68-Kultur_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8", "vtt": "https://static.dw.com/binaries/subtitles/d53c58ae8acb9d3302fb27240c7b01aa2221e31de80848a6595a3df54e8131fee4cf9e261fae6d18fbbc63776a6021fd8e2095a25f4def6b4a4185269305f164/B1_E16_L4_F68.vtt"}};
 var SRC_KEY='nicosweg-videosrc';
 var _curFolge=65;
 function getVideoSrc(){try{var s=localStorage.getItem(SRC_KEY);if(s==='dw'||s==='yt')return s;}catch(e){}return 'yt';}
 function playIdx(n){return (typeof FIDX!=='undefined'&&FIDX[n])?FIDX[n]:n;}
 function setHint(t){var h=document.getElementById('srcHint');if(h)h.textContent=t;}
 function dwEntry(n){var e=DWVIDEO[n];if(!e)return null;if(typeof e==='string')return{mp4:e};return e;}
-function dwTiers(e){var t=[];if(e.mp4Ut)t.push(e.mp4Ut);if(e.hlsUt)t.push(e.hlsUt);if(e.mp4)t.push(e.mp4);if(e.hls)t.push(e.hls);return t;}
+function dwTiers(e){var t=[];var plain=function(s){return{src:s,ut:false};},ut=function(s){return{src:s,ut:true};};
+  if(e.vtt){if(e.mp4)t.push(plain(e.mp4));if(e.mp4Ut)t.push(ut(e.mp4Ut));if(e.hls)t.push(plain(e.hls));if(e.hlsUt)t.push(ut(e.hlsUt));}
+  else{if(e.mp4Ut)t.push(ut(e.mp4Ut));if(e.hlsUt)t.push(ut(e.hlsUt));if(e.mp4)t.push(plain(e.mp4));if(e.hls)t.push(plain(e.hls));}
+  return t;}
+function setTrack(v,e,tier){
+  var tr=document.getElementById('dwTrack');if(!tr)return;
+  var show=!tier.ut&&!!(e&&e.vtt);
+  if(show&&tr.getAttribute('src')!==e.vtt)tr.setAttribute('src',e.vtt);
+  var m=function(){if(tr.track)tr.track.mode=show?'showing':'disabled';};
+  m();v.addEventListener('loadedmetadata',m,{once:true});
+}
+function dwHint(e,tier){
+  if(!tier)return'DW 直连播不了，切回 YouTube 看，或点下方播放列表链接。';
+  if(!tier.ut&&e&&e.vtt)return'DW 直连：德语字幕（播放器 CC 按钮可开关）。';
+  if(tier.ut)return'DW 直连：官方字幕版（字幕在画面里）。';
+  return'DW 直连：本集无官方字幕版，用普通版。';
+}
 var _dwAuto=false;
 function playDwFolge(n,auto){
   var v=document.getElementById('dwPlayer');if(!v)return;
   var e=dwEntry(n);
   var tiers=e?dwTiers(e):[];
   if(!tiers.length){setHint('这集暂无 DW 直链，切回 YouTube 看。');return;}
-  setHint(e.mp4Ut?'DW 直连：官方字幕版（德语字幕）。':'DW 直连：本集无官方字幕版，用普通版。');
   _dwAuto=!!auto;
+  var setTier=function(i){
+    v.setAttribute('data-tier',String(i));
+    v.src=tiers[i].src;setTrack(v,e,tiers[i]);setHint(dwHint(e,tiers[i]));v.load();
+    if(_dwAuto){var q=v.play();if(q&&q.catch)q.catch(function(){});}
+  };
   v.onerror=function(){
     var i=parseInt(v.getAttribute('data-tier')||'0',10)+1;
-    if(i<tiers.length){v.setAttribute('data-tier',String(i));setHint('正在试 DW 备用流…');v.src=tiers[i];v.load();if(_dwAuto){var q=v.play();if(q&&q.catch)q.catch(function(){});}}
+    if(i<tiers.length){setHint('正在试 DW 备用流…');setTier(i);}
     else{setHint('DW 直连播不了，切回 YouTube 看，或点下方播放列表链接。');}
   };
-  if(v.getAttribute('data-folge')!=String(n)){v.setAttribute('data-folge',String(n));v.setAttribute('data-tier','0');v.src=tiers[0];v.load();}
-  if(_dwAuto){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  if(v.getAttribute('data-folge')!=String(n)){v.setAttribute('data-folge',String(n));setTier(0);}
+  else{var ti=parseInt(v.getAttribute('data-tier')||'0',10);setTrack(v,e,tiers[ti]);setHint(dwHint(e,tiers[ti]));if(_dwAuto){var p=v.play();if(p&&p.catch)p.catch(function(){});}}
 }
 function setVideoSrc(src){
   try{localStorage.setItem(SRC_KEY,src);}catch(e){}
