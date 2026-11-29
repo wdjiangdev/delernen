@@ -133,9 +133,9 @@ h2.sec.closed .chev{transform:rotate(-90deg)}
 
 <h2 class="sec">🎬 第一步 · 看视频（DW 原版，页内播放）</h2>
 <div class="card">
-<div class="srcbar"><span>视频源：</span><button class="srcbtn" id="srcDw" onclick="setVideoSrc('dw')">DW 直连</button><button class="srcbtn" id="srcYt" onclick="setVideoSrc('yt')">YouTube</button><span class="srchint" id="srcHint"></span></div>
+<div class="srcbar"><span>视频源：</span><button class="srcbtn" id="srcDw" onclick="setVideoSrc('dw')">DW 直连</button><button class="srcbtn" id="srcYt" onclick="setVideoSrc('yt')">YouTube</button><button class="srcbtn" id="ccToggle" onclick="toggleCc()">字幕：开</button><span class="srchint" id="srcHint"></span></div>
 <div class="playerbox"><div id="ytPlayer"></div><video id="dwPlayer" controls preload="metadata" playsinline style="display:none"><track id="dwTrack" kind="subtitles" label="Deutsch" srclang="de" default></video></div>
-<p style="margin-bottom:10px">播放器已内嵌本课的 DW 官方视频。<b class="hl">点每集右边的「▶ 播放」就在本页切换到那一集</b>，不用跳走；播放器里也可以直接点下一集连着看。默认停在 Folge 65，按播放键开始。上面可切换视频源：YouTube（播放器里可开德文字幕）或 DW 直连（德语字幕可开关；个别集无字幕）。</p>
+<p style="margin-bottom:10px">播放器已内嵌本课的 DW 官方视频。<b class="hl">点每集右边的「▶ 播放」就在本页切换到那一集</b>，不用跳走；播放器里也可以直接点下一集连着看。默认停在 Folge 65，按播放键开始。上面可切换视频源：YouTube（播放器里可开德文字幕）或 DW 直连（德语字幕默认开，点「字幕」可开关；个别集无字幕）。</p>
 <div class="folge"><span class="no">Folge 65</span><span class="t">Von Kopf bis Fuß<small>从头到脚认身体部位：指着自己把 Körperteile 说一遍</small></span><button class="playbtn" data-folge="65" onclick="playFolge(65,this)">▶ 播放</button></div>
 <div class="folge"><span class="no">Folge 66</span><span class="t">Bist du fit?<small>你状态好吗：聊每个人的运动习惯，谁 fit 谁欠练</small></span><button class="playbtn" data-folge="66" onclick="playFolge(66,this)">▶ 播放</button></div>
 <div class="folge"><span class="no">Folge 67</span><span class="t">Fitness<small>走进健身房：训练、器械和课程安排怎么说</small></span><button class="playbtn" data-folge="67" onclick="playFolge(67,this)">▶ 播放</button></div>
@@ -236,11 +236,21 @@ function dwTiers(e){var t=[];var plain=function(s){return{src:s,ut:false};},ut=f
 var _dwBlob={}; // vtt url -> blob url (cache)
 var _dwWant=null; // vtt url the current episode wants (race guard)
 var _dwGen=0; // setTrack generation; stale loadedmetadata callbacks no-op
+var _ccOn=true; // page-level subtitle toggle (default on)
+var _dwShow=false; // whether the current tier has a VTT track to show
+function toggleCc(){
+  _ccOn=!_ccOn;
+  var b=document.getElementById('ccToggle');if(b)b.textContent=_ccOn?'字幕：开':'字幕：关';
+  var tr=document.getElementById('dwTrack');
+  if(tr&&tr.track)tr.track.mode=(_ccOn&&_dwShow)?'showing':'disabled';
+}
 function setTrack(v,e,tier){
   var tr=document.getElementById('dwTrack');if(!tr)return;
   var show=!tier.ut&&!!(e&&e.vtt);
+  _dwShow=show;
+  var cc=document.getElementById('ccToggle');if(cc)cc.style.display=show?'':'none';
   var gen=++_dwGen;
-  var m=function(){if(gen!==_dwGen)return;if(tr.track)tr.track.mode=show?'showing':'disabled';};
+  var m=function(){if(gen!==_dwGen)return;if(tr.track)tr.track.mode=(_dwShow&&_ccOn)?'showing':'disabled';};
   if(!show){_dwWant=null;tr.removeAttribute('src');if(tr.track)tr.track.mode='disabled';return;}
   _dwWant=e.vtt;
   if(_dwBlob[e.vtt]){tr.setAttribute('src',_dwBlob[e.vtt]);m();v.addEventListener('loadedmetadata',m,{once:true});return;}
@@ -248,7 +258,8 @@ function setTrack(v,e,tier){
   // to be CORS-enabled, but the DW mp4 host sends no CORS headers (adding
   // crossorigin would break video playback itself). static.dw.com serves the
   // VTT with Access-Control-Allow-Origin: *, so fetch it and feed the track
-  // a same-origin blob URL instead; Chrome then shows the CC button.
+  // a same-origin blob URL instead. The track then renders, but Chrome
+  // shows no CC button for it, so the page offers its own 字幕 toggle.
   tr.removeAttribute('src');if(tr.track)tr.track.mode='disabled';
   var want=e.vtt;
   fetch(want).then(function(r){if(!r.ok)throw new Error('vtt '+r.status);return r.blob();}).then(function(b){
@@ -259,7 +270,7 @@ function setTrack(v,e,tier){
 }
 function dwHint(e,tier){
   if(!tier)return'DW 直连播不了，切回 YouTube 看，或点下方播放列表链接。';
-  if(!tier.ut&&e&&e.vtt)return'DW 直连：德语字幕（播放器 CC 按钮可开关）。';
+  if(!tier.ut&&e&&e.vtt)return'DW 直连：德语字幕（点「字幕」开关）。';
   if(tier.ut)return'DW 直连：官方字幕版（字幕在画面里）。';
   return'DW 直连：本集无官方字幕版，用普通版。';
 }
@@ -288,6 +299,8 @@ function setVideoSrc(src){
   var dw=document.getElementById('srcDw'),yt=document.getElementById('srcYt');
   if(dw)dw.classList.toggle('now',src==='dw');
   if(yt)yt.classList.toggle('now',src==='yt');
+  var cc=document.getElementById('ccToggle');
+  if(cc&&src!=='dw')cc.style.display='none';
   var v=document.getElementById('dwPlayer'),yp=document.getElementById('ytPlayer');
   if(src==='dw'){
     if(yp)yp.style.display='none';
@@ -303,6 +316,7 @@ function setVideoSrc(src){
   }
 }
 window.setVideoSrc=setVideoSrc;
+window.toggleCc=toggleCc;
 var ytPlayer=null,ytReady=false,pendingFolge=65;
 var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
 function onYouTubeIframeAPIReady(){
