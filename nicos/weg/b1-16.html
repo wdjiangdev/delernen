@@ -137,7 +137,7 @@ h2.sec.closed .chev{transform:rotate(-90deg)}
 <div class="card">
 <div class="srcbar"><span>视频源：</span><button class="srcbtn" id="srcDw" onclick="setVideoSrc('dw')">DW 直连</button><button class="srcbtn" id="srcYt" onclick="setVideoSrc('yt')">YouTube</button><span class="srchint" id="srcHint"></span></div>
 <div class="playerbox"><div id="ytPlayer"></div><video id="dwPlayer" controls preload="metadata" playsinline style="display:none"></video></div>
-<p style="margin-bottom:10px">播放器已内嵌本课的 DW 官方视频。<b class="hl">点每集右边的「▶ 播放」就在本页切换到那一集</b>，不用跳走；播放器里也可以直接点下一集连着看。默认停在 B1 Folge 61，按播放键开始。上面可切换视频源：YouTube（播放器里可开德文字幕）或 DW 直连（DW 官方 MP4，无字幕）。</p>
+<p style="margin-bottom:10px">播放器已内嵌本课的 DW 官方视频。<b class="hl">点每集右边的「▶ 播放」就在本页切换到那一集</b>，不用跳走；播放器里也可以直接点下一集连着看。默认停在 B1 Folge 61，按播放键开始。上面可切换视频源：YouTube（播放器里可开德文字幕）或 DW 直连（官方字幕版，德语字幕；个别集无字幕版）。</p>
 <div class="folge"><span class="no">Folge 61</span><span class="t">Bund und Länder<small>联邦与州：德国的权力是怎么分层的</small></span><button class="playbtn" data-folge="61" onclick="playFolge(61,this)">▶ 播放</button></div>
 <div class="folge"><span class="no">Folge 62</span><span class="t">The EU<small>欧盟：一个没有内部边境的欧洲怎么运转</small></span><button class="playbtn" data-folge="62" onclick="playFolge(62,this)">▶ 播放</button></div>
 <div class="folge"><span class="no">Folge 63</span><span class="t">Gerechtigkeit?<small>公平吗：税收、机会和社会公平大讨论</small></span><button class="playbtn" data-folge="63" onclick="playFolge(63,this)">▶ 播放</button></div>
@@ -225,25 +225,29 @@ h2.sec.closed .chev{transform:rotate(-90deg)}
 <a class="back" href="b1-15.html">← 上一课</a> · <a class="back" href="./">返回课程目录</a> · <a class="back" href="b1-17.html">下一课 →</a>
 </div>
 <script>
-var DWVIDEO={"61": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E15_L1_F61_hd.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E15_L1_F61_,sd,hd,.mp4.csmil/master.m3u8"}, "62": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E15_L2_F62_hd.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E15_L2_F62_,sd,hd,.mp4.csmil/master.m3u8"}, "63": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E15_L3_F63_hd.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E15_L3_F63_,sd,hd,.mp4.csmil/master.m3u8"}, "64": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E15_L4_F64_hd.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E15_L4_F64_,sd,hd,.mp4.csmil/master.m3u8"}};
+var DWVIDEO={"61": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E15_L1_F61_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E15-L1-Folge-61-Bund-und-Laender_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E15_L1_F61_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E15-L1-Folge-61-Bund-und-Laender_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8"}, "62": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E15_L2_F62_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E15-L2-Folge-62-Die-EU_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E15_L2_F62_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E15-L2-Folge-62-Die-EU_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8"}, "63": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E15_L3_F63_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E15-L3-Folge-63-Gerechtigkeit_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E15_L3_F63_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E15-L3-Folge-63-Gerechtigkeit_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8"}, "64": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E15_L4_F64_hd.mp4", "mp4Ut": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E15-L4-Folge-64-Wir-haben-die-Wahl_ut_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E15_L4_F64_,sd,hd,.mp4.csmil/master.m3u8", "hlsUt": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/de/Nicos-Weg-B1-E15-L4-Folge-64-Wir-haben-die-Wahl_ut_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8"}};
 var SRC_KEY='nicosweg-videosrc';
 var _curFolge=61;
 function getVideoSrc(){try{var s=localStorage.getItem(SRC_KEY);if(s==='dw'||s==='yt')return s;}catch(e){}return 'yt';}
 function playIdx(n){return (typeof FIDX!=='undefined'&&FIDX[n])?FIDX[n]:n;}
 function setHint(t){var h=document.getElementById('srcHint');if(h)h.textContent=t;}
-function dwEntry(n){var e=DWVIDEO[n];if(!e)return null;if(typeof e==='string')return{mp4:e,hls:''};return e;}
-function playDwFolge(n){
+function dwEntry(n){var e=DWVIDEO[n];if(!e)return null;if(typeof e==='string')return{mp4:e};return e;}
+function dwTiers(e){var t=[];if(e.mp4Ut)t.push(e.mp4Ut);if(e.hlsUt)t.push(e.hlsUt);if(e.mp4)t.push(e.mp4);if(e.hls)t.push(e.hls);return t;}
+var _dwAuto=false;
+function playDwFolge(n,auto){
   var v=document.getElementById('dwPlayer');if(!v)return;
   var e=dwEntry(n);
-  if(!e||!e.mp4){setHint('这集暂无 DW 直链，切回 YouTube 看。');return;}
-  setHint('DW 直连：官方 MP4，无字幕；想开德文字幕切回 YouTube。');
+  var tiers=e?dwTiers(e):[];
+  if(!tiers.length){setHint('这集暂无 DW 直链，切回 YouTube 看。');return;}
+  setHint(e.mp4Ut?'DW 直连：官方字幕版（德语字幕）。':'DW 直连：本集无官方字幕版，用普通版。');
+  _dwAuto=!!auto;
   v.onerror=function(){
-    var tried=v.getAttribute('data-try')||'mp4';
-    if(tried==='mp4'&&e.hls){v.setAttribute('data-try','hls');setHint('MP4 播不了，正在试 HLS 备用流…');v.src=e.hls;v.load();var q=v.play();if(q&&q.catch)q.catch(function(){});}
+    var i=parseInt(v.getAttribute('data-tier')||'0',10)+1;
+    if(i<tiers.length){v.setAttribute('data-tier',String(i));setHint('正在试 DW 备用流…');v.src=tiers[i];v.load();if(_dwAuto){var q=v.play();if(q&&q.catch)q.catch(function(){});}}
     else{setHint('DW 直连播不了，切回 YouTube 看，或点下方播放列表链接。');}
   };
-  if(v.getAttribute('data-folge')!=String(n)){v.setAttribute('data-folge',String(n));v.setAttribute('data-try','mp4');v.src=e.mp4;v.load();}
-  var p=v.play();if(p&&p.catch)p.catch(function(){});
+  if(v.getAttribute('data-folge')!=String(n)){v.setAttribute('data-folge',String(n));v.setAttribute('data-tier','0');v.src=tiers[0];v.load();}
+  if(_dwAuto){var p=v.play();if(p&&p.catch)p.catch(function(){});}
 }
 function setVideoSrc(src){
   try{localStorage.setItem(SRC_KEY,src);}catch(e){}
@@ -255,12 +259,12 @@ function setVideoSrc(src){
     if(yp)yp.style.display='none';
     if(v)v.style.display='block';
     try{if(window.ytPlayer&&ytPlayer.pauseVideo)ytPlayer.pauseVideo();}catch(e){}
-    playDwFolge(_curFolge);
+    playDwFolge(_curFolge,false);
   }else{
     if(v){v.pause();v.style.display='none';}
     if(yp)yp.style.display='';
     setHint('YouTube：播放器里可开德文字幕；打不开时切 DW 直连。');
-    if(ytReady&&ytPlayer&&ytPlayer.loadPlaylist){ytPlayer.loadPlaylist({listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:playIdx(_curFolge),startSeconds:0});}
+    if(ytReady&&ytPlayer&&ytPlayer.loadPlaylist){ytPlayer.cuePlaylist({listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:playIdx(_curFolge),startSeconds:0});}
     else{pendingFolge=playIdx(_curFolge);}
   }
 }
@@ -272,7 +276,7 @@ function onYouTubeIframeAPIReady(){
   ytPlayer=new YT.Player('ytPlayer',{
     width:'100%',height:'100%',
     playerVars:{listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:213,rel:0,playsinline:1},
-    events:{onReady:function(){ytReady=true;if(getVideoSrc()==='yt'){try{var idx=playIdx(_curFolge);if(!ytPlayer.getPlaylistIndex||ytPlayer.getPlaylistIndex()!==idx){ytPlayer.loadPlaylist({listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:idx,startSeconds:0});}}catch(e){}}}}
+    events:{onReady:function(){ytReady=true;if(getVideoSrc()==='yt'){try{var idx=playIdx(_curFolge);if(!ytPlayer.getPlaylistIndex||ytPlayer.getPlaylistIndex()!==idx){ytPlayer.cuePlaylist({listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:idx,startSeconds:0});}}catch(e){}}}}
   });
 }
 /* playlist position: 0=Trailer, 1=Folge 1, 2=Folge 2 ... so Folge n is index n (A1); A2/B1 translate via playIdx/FIDX */
@@ -282,7 +286,7 @@ window.playFolge=function(n,btn){
   if(btn)btn.classList.add('now');
   var box=document.querySelector('.playerbox');
   if(box)box.scrollIntoView({behavior:'smooth',block:'center'});
-  if(getVideoSrc()==='dw'){playDwFolge(n);return;}
+  if(getVideoSrc()==='dw'){playDwFolge(n,true);return;}
   var idx=playIdx(n);
   if(ytReady&&ytPlayer&&ytPlayer.loadPlaylist){
     ytPlayer.loadPlaylist({listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:idx,startSeconds:0});
@@ -302,7 +306,7 @@ window.playFolge=function(n,btn){
   if(s==='dw'){
     var yp=document.getElementById('ytPlayer');if(yp)yp.style.display='none';
     var v=document.getElementById('dwPlayer');if(v)v.style.display='block';
-    playDwFolge(_curFolge);
+    playDwFolge(_curFolge,false);
   }else{
     setHint('YouTube：播放器里可开德文字幕；打不开时切 DW 直连。');
   }
