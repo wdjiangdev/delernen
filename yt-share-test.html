@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><title>YT share button test</title>
+<style>body{font-family:sans-serif;margin:16px} .p{margin:0 0 24px} .box{width:640px;max-width:100%;aspect-ratio:16/9;background:#000} h2{font-size:15px;margin:0 0 6px}</style>
+</head><body>
+<div class="p"><h2>A: standard host, controls=1 (baseline)</h2><div class="box" id="pa"></div></div>
+<div class="p"><h2>B: nocookie host, controls=1</h2><div class="box" id="pb"></div></div>
+<div class="p"><h2>C: standard host, controls=0</h2><div class="box" id="pc"></div></div>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+var PL='PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg';
+function onYouTubeIframeAPIReady(){
+  new YT.Player('pa',{width:'100%',height:'100%',playerVars:{listType:'playlist',list:PL,index:1,rel:0,playsinline:1}});
+  new YT.Player('pb',{width:'100%',height:'100%',host:'https://www.youtube-nocookie.com',playerVars:{listType:'playlist',list:PL,index:1,rel:0,playsinline:1}});
+  new YT.Player('pc',{width:'100%',height:'100%',playerVars:{listType:'playlist',list:PL,index:1,rel:0,playsinline:1,controls:0}});
+}
+</script>
+</body></html>
