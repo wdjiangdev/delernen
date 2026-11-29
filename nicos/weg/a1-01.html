@@ -32,7 +32,11 @@ td .zh{color:var(--text3);font-size:13px}
 .folge .t{font-size:14px}
 .folge .t small{display:block;color:var(--text3);font-size:12px;line-height:1.5}
 .playerbox{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;margin-bottom:14px}
-.playerbox iframe,.playerbox #ytPlayer{position:absolute;inset:0;width:100%;height:100%;border:0}
+.playerbox iframe,.playerbox #ytPlayer,.playerbox #dwPlayer{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.srcbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;font-size:13px;color:var(--text2)}
+.srcbtn{background:var(--bg-elev);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.srcbtn.now{border-color:var(--green);color:var(--green)}
+.srchint{font-size:12px;color:var(--text3)}
 .playbtn{flex-shrink:0;align-self:center;background:var(--accentdeep);border:1px solid var(--accent);color:var(--text);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .playbtn:hover{background:var(--accentbg)}
 .playbtn.now{border-color:var(--green);color:var(--green)}
@@ -130,8 +134,9 @@ h2.sec.closed .chev{transform:rotate(-90deg)}
 
 <h2 class="sec">🎬 第一步 · 看视频（DW 原版，页内播放）</h2>
 <div class="card">
-<div class="playerbox"><div id="ytPlayer"></div></div>
-<p style="margin-bottom:10px">播放器已内嵌本课的 DW 官方视频（YouTube 播放列表）。<b class="hl">点每集右边的「▶ 播放」就在本页切换到那一集</b>，不用跳走；播放器里也可以直接点下一集连着看。默认停在 Folge 1，按播放键开始。</p>
+<div class="srcbar"><span>视频源：</span><button class="srcbtn" id="srcDw" onclick="setVideoSrc('dw')">DW 直连</button><button class="srcbtn" id="srcYt" onclick="setVideoSrc('yt')">YouTube</button><span class="srchint" id="srcHint"></span></div>
+<div class="playerbox"><div id="ytPlayer"></div><video id="dwPlayer" controls preload="metadata" playsinline style="display:none"></video></div>
+<p style="margin-bottom:10px">播放器已内嵌本课的 DW 官方视频。<b class="hl">点每集右边的「▶ 播放」就在本页切换到那一集</b>，不用跳走；播放器里也可以直接点下一集连着看。默认停在 Folge 1，按播放键开始。上面可切换视频源：YouTube（播放器里可开德文字幕）或 DW 直连（DW 官方 MP4，无字幕）。</p>
 <div class="folge"><span class="no">Folge 1</span><span class="t">Hallo!<small>Nico 刚下飞机，在机场遇到 Emma，先学打招呼</small></span><button class="playbtn" data-folge="1" onclick="playFolge(1,this)">▶ 播放</button></div>
 <div class="folge"><span class="no">Folge 2</span><span class="t">Kein Problem!<small>学着说「没问题」，第一次开口求人帮忙</small></span><button class="playbtn" data-folge="2" onclick="playFolge(2,this)">▶ 播放</button></div>
 <div class="folge"><span class="no">Folge 3</span><span class="t">Tschüss!<small>Nico 的包被出租车拉走了，学告别用语</small></span><button class="playbtn" data-folge="3" onclick="playFolge(3,this)">▶ 播放</button></div>
@@ -140,7 +145,7 @@ h2.sec.closed .chev{transform:rotate(-90deg)}
 <div class="folge"><span class="no">Folge 6</span><span class="t">Das ist Nico<small>把 Nico 介绍给别人：介绍第三个人</small></span><button class="playbtn" data-folge="6" onclick="playFolge(6,this)">▶ 播放</button></div>
 <div class="folge"><span class="no">Folge 7</span><span class="t">Woher kommst du?<small>问对方从哪来，说自己的国家</small></span><button class="playbtn" data-folge="7" onclick="playFolge(7,this)">▶ 播放</button></div>
 <div class="folge"><span class="no">Folge 8</span><span class="t">Nico hat ein Problem<small>Nico 说明自己的麻烦：包丢了，需要帮助</small></span><button class="playbtn" data-folge="8" onclick="playFolge(8,this)">▶ 播放</button></div>
-<p style="margin-top:12px">看法：第一遍开德文字幕连着看完 8 集（约 16 分钟），先抓剧情；第二遍只回看 Folge 1、5、7，跟着出声读核心句型。播放器加载不出来时，用下面第一个链接去 YouTube 看，效果一样。</p>
+<p style="margin-top:12px">看法：第一遍开德文字幕连着看完 8 集（约 16 分钟），先抓剧情；第二遍只回看 Folge 1、5、7，跟着出声读核心句型。YouTube 打不开时切上面 DW 直连；DW 也播不了时，用下面链接去 YouTube 看。</p>
 <div class="btnrow">
 <a class="btn ghost" href="https://www.youtube.com/playlist?list=PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg" target="_blank" rel="noopener">YouTube 官方播放列表（备用）</a>
 <a class="btn ghost" href="https://learngerman.dw.com/en/hallo/l-37250531" target="_blank" rel="noopener">DW 官网 Folge 1（含官网练习）</a>
@@ -247,31 +252,87 @@ h2.sec.closed .chev{transform:rotate(-90deg)}
 <a class="back" href="./">← 返回课程目录</a> · <a class="back" href="a1-02.html">下一课 →</a>
 </div>
 <script>
+var DWVIDEO={"1": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/A1_E0_L1_F1_hd.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/A1_E0_L1_F1_,sd,hd,.mp4.csmil/master.m3u8"}, "2": {"mp4": "https://tvdownloaddw-a.akamaihd.net/dwtv_video/flv/nicosweg/A1_E0_L2_F2_neu_AVC_1920x1080.mp4", "hls": "https://hlsvod.dw.com/i/dwtv_video/flv/nicosweg/A1_E0_L2_F2_neu_,AVC_480x270,AVC_512x288,AVC_640x360,AVC_960x540,AVC_1280x720,AVC_1920x1080,.mp4.csmil/master.m3u8"}, "3": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/A1_E0_L3_F3_hd.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/A1_E0_L3_F3_,sd,hd,.mp4.csmil/master.m3u8"}, "4": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/A1_E0_L4_F4_hd.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/A1_E0_L4_F4_,sd,hd,.mp4.csmil/master.m3u8"}, "5": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/A1_E1_L1_F5_hd.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/A1_E1_L1_F5_,sd,hd,.mp4.csmil/master.m3u8"}, "6": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/A1_E1_L2_F6_hd.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/A1_E1_L2_F6_,sd,hd,.mp4.csmil/master.m3u8"}, "7": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/A1_E1_L3_F7_hd.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/A1_E1_L3_F7_,sd,hd,.mp4.csmil/master.m3u8"}, "8": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/A1_E1_L4_F8_hd.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/A1_E1_L4_F8_,sd,hd,.mp4.csmil/master.m3u8"}};
+var SRC_KEY='nicosweg-videosrc';
+var _curFolge=1;
+function getVideoSrc(){try{var s=localStorage.getItem(SRC_KEY);if(s==='dw'||s==='yt')return s;}catch(e){}return 'yt';}
+function playIdx(n){return (typeof FIDX!=='undefined'&&FIDX[n])?FIDX[n]:n;}
+function setHint(t){var h=document.getElementById('srcHint');if(h)h.textContent=t;}
+function dwEntry(n){var e=DWVIDEO[n];if(!e)return null;if(typeof e==='string')return{mp4:e,hls:''};return e;}
+function playDwFolge(n){
+  var v=document.getElementById('dwPlayer');if(!v)return;
+  var e=dwEntry(n);
+  if(!e||!e.mp4){setHint('这集暂无 DW 直链，切回 YouTube 看。');return;}
+  setHint('DW 直连：官方 MP4，无字幕；想开德文字幕切回 YouTube。');
+  v.onerror=function(){
+    var tried=v.getAttribute('data-try')||'mp4';
+    if(tried==='mp4'&&e.hls){v.setAttribute('data-try','hls');setHint('MP4 播不了，正在试 HLS 备用流…');v.src=e.hls;v.load();var q=v.play();if(q&&q.catch)q.catch(function(){});}
+    else{setHint('DW 直连播不了，切回 YouTube 看，或点下方播放列表链接。');}
+  };
+  if(v.getAttribute('data-folge')!=String(n)){v.setAttribute('data-folge',String(n));v.setAttribute('data-try','mp4');v.src=e.mp4;v.load();}
+  var p=v.play();if(p&&p.catch)p.catch(function(){});
+}
+function setVideoSrc(src){
+  try{localStorage.setItem(SRC_KEY,src);}catch(e){}
+  var dw=document.getElementById('srcDw'),yt=document.getElementById('srcYt');
+  if(dw)dw.classList.toggle('now',src==='dw');
+  if(yt)yt.classList.toggle('now',src==='yt');
+  var v=document.getElementById('dwPlayer'),yp=document.getElementById('ytPlayer');
+  if(src==='dw'){
+    if(yp)yp.style.display='none';
+    if(v)v.style.display='block';
+    try{if(window.ytPlayer&&ytPlayer.pauseVideo)ytPlayer.pauseVideo();}catch(e){}
+    playDwFolge(_curFolge);
+  }else{
+    if(v){v.pause();v.style.display='none';}
+    if(yp)yp.style.display='';
+    setHint('YouTube：播放器里可开德文字幕；打不开时切 DW 直连。');
+    if(ytReady&&ytPlayer&&ytPlayer.loadPlaylist){ytPlayer.loadPlaylist({listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:playIdx(_curFolge),startSeconds:0});}
+    else{pendingFolge=playIdx(_curFolge);}
+  }
+}
+window.setVideoSrc=setVideoSrc;
 var ytPlayer=null,ytReady=false,pendingFolge=1;
 var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
 function onYouTubeIframeAPIReady(){
   ytPlayer=new YT.Player('ytPlayer',{
     width:'100%',height:'100%',
     playerVars:{listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:1,rel:0,playsinline:1},
-    events:{onReady:function(){ytReady=true;}}
+    events:{onReady:function(){ytReady=true;if(getVideoSrc()==='yt'){try{var idx=playIdx(_curFolge);if(!ytPlayer.getPlaylistIndex||ytPlayer.getPlaylistIndex()!==idx){ytPlayer.loadPlaylist({listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:idx,startSeconds:0});}}catch(e){}}}}
   });
 }
-/* playlist position: 0=Trailer, 1=Folge 1, 2=Folge 2 ... so Folge n is index n */
+/* playlist position: 0=Trailer, 1=Folge 1, 2=Folge 2 ... so Folge n is index n (A1); A2/B1 translate via playIdx/FIDX */
 window.playFolge=function(n,btn){
+  _curFolge=n;
   document.querySelectorAll('.playbtn').forEach(function(b){b.classList.remove('now');});
   if(btn)btn.classList.add('now');
   var box=document.querySelector('.playerbox');
   if(box)box.scrollIntoView({behavior:'smooth',block:'center'});
+  if(getVideoSrc()==='dw'){playDwFolge(n);return;}
+  var idx=playIdx(n);
   if(ytReady&&ytPlayer&&ytPlayer.loadPlaylist){
-    ytPlayer.loadPlaylist({listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:n,startSeconds:0});
+    ytPlayer.loadPlaylist({listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:idx,startSeconds:0});
   }else{
-    pendingFolge=n;
+    pendingFolge=idx;
     var iv=setInterval(function(){
       if(ytReady&&ytPlayer&&ytPlayer.loadPlaylist){clearInterval(iv);ytPlayer.loadPlaylist({listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:pendingFolge,startSeconds:0});}
     },400);
     setTimeout(function(){clearInterval(iv);},8000);
   }
 };
+(function(){
+  var s=getVideoSrc();
+  var dw=document.getElementById('srcDw'),yt=document.getElementById('srcYt');
+  if(dw)dw.classList.toggle('now',s==='dw');
+  if(yt)yt.classList.toggle('now',s==='yt');
+  if(s==='dw'){
+    var yp=document.getElementById('ytPlayer');if(yp)yp.style.display='none';
+    var v=document.getElementById('dwPlayer');if(v)v.style.display='block';
+    playDwFolge(_curFolge);
+  }else{
+    setHint('YouTube：播放器里可开德文字幕；打不开时切 DW 直连。');
+  }
+})();
 var WORDS=[
 ["Hallo!","嗨！","hello"],["Guten Morgen.","早上好。","good morning"],["Guten Tag.","您好。","good day"],["Guten Abend.","晚上好。","good evening"],["Gute Nacht.","晚安。","good night"],
 ["Tschüss.","再见。（熟人）","bye"],["Auf Wiedersehen.","再见。（正式）","goodbye"],["Bis bald.","回头见。","see you soon"],["Bis morgen.","明天见。","see you tomorrow"],["Mach's gut!","保重！","take care"],
@@ -387,6 +448,7 @@ paintDone();
   }catch(e){}
   function pauseVideo(){
     try{if(window.ytPlayer&&ytPlayer.pauseVideo)ytPlayer.pauseVideo();}catch(e){}
+    try{var v=document.getElementById('dwPlayer');if(v)v.pause();}catch(e){}
   }
   function apply(){
     bodies.forEach(function(b,i){

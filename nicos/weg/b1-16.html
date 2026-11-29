@@ -32,7 +32,11 @@ td .zh{color:var(--text3);font-size:13px}
 .folge .t{font-size:14px}
 .folge .t small{display:block;color:var(--text3);font-size:12px;line-height:1.5}
 .playerbox{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;margin-bottom:14px}
-.playerbox iframe,.playerbox #ytPlayer{position:absolute;inset:0;width:100%;height:100%;border:0}
+.playerbox iframe,.playerbox #ytPlayer,.playerbox #dwPlayer{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.srcbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;font-size:13px;color:var(--text2)}
+.srcbtn{background:var(--bg-elev);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.srcbtn.now{border-color:var(--green);color:var(--green)}
+.srchint{font-size:12px;color:var(--text3)}
 .playbtn{flex-shrink:0;align-self:center;background:var(--accentdeep);border:1px solid var(--accent);color:var(--text);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .playbtn:hover{background:var(--accentbg)}
 .playbtn.now{border-color:var(--green);color:var(--green)}
@@ -131,13 +135,14 @@ h2.sec.closed .chev{transform:rotate(-90deg)}
 
 <h2 class="sec">🎬 第一步 · 看视频（DW 原版，页内播放）</h2>
 <div class="card">
-<div class="playerbox"><div id="ytPlayer"></div></div>
-<p style="margin-bottom:10px">播放器已内嵌本课的 DW 官方视频（YouTube 播放列表）。<b class="hl">点每集右边的「▶ 播放」就在本页切换到那一集</b>，不用跳走；播放器里也可以直接点下一集连着看。默认停在 B1 Folge 61，按播放键开始。</p>
+<div class="srcbar"><span>视频源：</span><button class="srcbtn" id="srcDw" onclick="setVideoSrc('dw')">DW 直连</button><button class="srcbtn" id="srcYt" onclick="setVideoSrc('yt')">YouTube</button><span class="srchint" id="srcHint"></span></div>
+<div class="playerbox"><div id="ytPlayer"></div><video id="dwPlayer" controls preload="metadata" playsinline style="display:none"></video></div>
+<p style="margin-bottom:10px">播放器已内嵌本课的 DW 官方视频。<b class="hl">点每集右边的「▶ 播放」就在本页切换到那一集</b>，不用跳走；播放器里也可以直接点下一集连着看。默认停在 B1 Folge 61，按播放键开始。上面可切换视频源：YouTube（播放器里可开德文字幕）或 DW 直连（DW 官方 MP4，无字幕）。</p>
 <div class="folge"><span class="no">Folge 61</span><span class="t">Bund und Länder<small>联邦与州：德国的权力是怎么分层的</small></span><button class="playbtn" data-folge="61" onclick="playFolge(61,this)">▶ 播放</button></div>
 <div class="folge"><span class="no">Folge 62</span><span class="t">The EU<small>欧盟：一个没有内部边境的欧洲怎么运转</small></span><button class="playbtn" data-folge="62" onclick="playFolge(62,this)">▶ 播放</button></div>
 <div class="folge"><span class="no">Folge 63</span><span class="t">Gerechtigkeit?<small>公平吗：税收、机会和社会公平大讨论</small></span><button class="playbtn" data-folge="63" onclick="playFolge(63,this)">▶ 播放</button></div>
 <div class="folge"><span class="no">Folge 64</span><span class="t">Wir haben die Wahl<small>我们有选择：选举怎么投、为什么要去投票</small></span><button class="playbtn" data-folge="64" onclick="playFolge(64,this)">▶ 播放</button></div>
-<p style="margin-top:12px">看法：第一遍开德文字幕连着看完 4 集，先抓剧情；第二遍回看重点集，跟着出声读核心句型。播放器加载不出来时，用下面第一个链接去 YouTube 看，效果一样。</p>
+<p style="margin-top:12px">看法：第一遍开德文字幕连着看完 4 集，先抓剧情；第二遍回看重点集，跟着出声读核心句型。YouTube 打不开时切上面 DW 直连；DW 也播不了时，用下面链接去 YouTube 看。</p>
 <div class="btnrow">
 <a class="btn ghost" href="https://www.youtube.com/playlist?list=PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg" target="_blank" rel="noopener">YouTube 官方播放列表（备用）</a>
 <a class="btn ghost" href="https://learngerman.dw.com/en/nicos-weg/c-36519789" target="_blank" rel="noopener">DW Nicos Weg 课程总入口</a>
@@ -220,6 +225,46 @@ h2.sec.closed .chev{transform:rotate(-90deg)}
 <a class="back" href="b1-15.html">← 上一课</a> · <a class="back" href="./">返回课程目录</a> · <a class="back" href="b1-17.html">下一课 →</a>
 </div>
 <script>
+var DWVIDEO={"61": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E15_L1_F61_hd.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E15_L1_F61_,sd,hd,.mp4.csmil/master.m3u8"}, "62": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E15_L2_F62_hd.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E15_L2_F62_,sd,hd,.mp4.csmil/master.m3u8"}, "63": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E15_L3_F63_hd.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E15_L3_F63_,sd,hd,.mp4.csmil/master.m3u8"}, "64": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E15_L4_F64_hd.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E15_L4_F64_,sd,hd,.mp4.csmil/master.m3u8"}};
+var SRC_KEY='nicosweg-videosrc';
+var _curFolge=61;
+function getVideoSrc(){try{var s=localStorage.getItem(SRC_KEY);if(s==='dw'||s==='yt')return s;}catch(e){}return 'yt';}
+function playIdx(n){return (typeof FIDX!=='undefined'&&FIDX[n])?FIDX[n]:n;}
+function setHint(t){var h=document.getElementById('srcHint');if(h)h.textContent=t;}
+function dwEntry(n){var e=DWVIDEO[n];if(!e)return null;if(typeof e==='string')return{mp4:e,hls:''};return e;}
+function playDwFolge(n){
+  var v=document.getElementById('dwPlayer');if(!v)return;
+  var e=dwEntry(n);
+  if(!e||!e.mp4){setHint('这集暂无 DW 直链，切回 YouTube 看。');return;}
+  setHint('DW 直连：官方 MP4，无字幕；想开德文字幕切回 YouTube。');
+  v.onerror=function(){
+    var tried=v.getAttribute('data-try')||'mp4';
+    if(tried==='mp4'&&e.hls){v.setAttribute('data-try','hls');setHint('MP4 播不了，正在试 HLS 备用流…');v.src=e.hls;v.load();var q=v.play();if(q&&q.catch)q.catch(function(){});}
+    else{setHint('DW 直连播不了，切回 YouTube 看，或点下方播放列表链接。');}
+  };
+  if(v.getAttribute('data-folge')!=String(n)){v.setAttribute('data-folge',String(n));v.setAttribute('data-try','mp4');v.src=e.mp4;v.load();}
+  var p=v.play();if(p&&p.catch)p.catch(function(){});
+}
+function setVideoSrc(src){
+  try{localStorage.setItem(SRC_KEY,src);}catch(e){}
+  var dw=document.getElementById('srcDw'),yt=document.getElementById('srcYt');
+  if(dw)dw.classList.toggle('now',src==='dw');
+  if(yt)yt.classList.toggle('now',src==='yt');
+  var v=document.getElementById('dwPlayer'),yp=document.getElementById('ytPlayer');
+  if(src==='dw'){
+    if(yp)yp.style.display='none';
+    if(v)v.style.display='block';
+    try{if(window.ytPlayer&&ytPlayer.pauseVideo)ytPlayer.pauseVideo();}catch(e){}
+    playDwFolge(_curFolge);
+  }else{
+    if(v){v.pause();v.style.display='none';}
+    if(yp)yp.style.display='';
+    setHint('YouTube：播放器里可开德文字幕；打不开时切 DW 直连。');
+    if(ytReady&&ytPlayer&&ytPlayer.loadPlaylist){ytPlayer.loadPlaylist({listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:playIdx(_curFolge),startSeconds:0});}
+    else{pendingFolge=playIdx(_curFolge);}
+  }
+}
+window.setVideoSrc=setVideoSrc;
 var FIDX={"1": 153, "2": 154, "3": 155, "4": 156, "5": 157, "6": 158, "7": 159, "8": 160, "9": 161, "10": 162, "11": 163, "12": 164, "13": 165, "14": 166, "15": 167, "16": 168, "17": 169, "18": 170, "19": 171, "20": 172, "21": 173, "22": 174, "23": 175, "24": 176, "25": 177, "26": 178, "27": 179, "28": 180, "29": 181, "30": 182, "31": 183, "32": 184, "33": 185, "34": 186, "35": 187, "36": 188, "37": 189, "38": 190, "39": 191, "40": 192, "41": 193, "42": 194, "43": 195, "44": 196, "45": 197, "46": 198, "47": 199, "48": 200, "49": 201, "50": 202, "51": 203, "52": 204, "53": 205, "54": 206, "55": 207, "56": 208, "57": 209, "58": 210, "59": 211, "60": 212, "61": 213, "62": 214, "63": 215, "64": 216, "65": 217, "66": 218, "67": 220, "68": 221, "69": 222, "70": 223, "71": 224, "72": 225, "73": 226, "74": 227, "75": 228, "76": 229};
 var ytPlayer=null,ytReady=false,pendingFolge=213;
 var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
@@ -227,25 +272,41 @@ function onYouTubeIframeAPIReady(){
   ytPlayer=new YT.Player('ytPlayer',{
     width:'100%',height:'100%',
     playerVars:{listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:213,rel:0,playsinline:1},
-    events:{onReady:function(){ytReady=true;}}
+    events:{onReady:function(){ytReady=true;if(getVideoSrc()==='yt'){try{var idx=playIdx(_curFolge);if(!ytPlayer.getPlaylistIndex||ytPlayer.getPlaylistIndex()!==idx){ytPlayer.loadPlaylist({listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:idx,startSeconds:0});}}catch(e){}}}}
   });
 }
-/* playlist position: 0=Trailer, 1=Folge 1, 2=Folge 2 ... so Folge n is index n */
-window.playFolge=function(n,btn){ n=FIDX[n]||n;
+/* playlist position: 0=Trailer, 1=Folge 1, 2=Folge 2 ... so Folge n is index n (A1); A2/B1 translate via playIdx/FIDX */
+window.playFolge=function(n,btn){
+  _curFolge=n;
   document.querySelectorAll('.playbtn').forEach(function(b){b.classList.remove('now');});
   if(btn)btn.classList.add('now');
   var box=document.querySelector('.playerbox');
   if(box)box.scrollIntoView({behavior:'smooth',block:'center'});
+  if(getVideoSrc()==='dw'){playDwFolge(n);return;}
+  var idx=playIdx(n);
   if(ytReady&&ytPlayer&&ytPlayer.loadPlaylist){
-    ytPlayer.loadPlaylist({listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:n,startSeconds:0});
+    ytPlayer.loadPlaylist({listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:idx,startSeconds:0});
   }else{
-    pendingFolge=n;
+    pendingFolge=idx;
     var iv=setInterval(function(){
       if(ytReady&&ytPlayer&&ytPlayer.loadPlaylist){clearInterval(iv);ytPlayer.loadPlaylist({listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:pendingFolge,startSeconds:0});}
     },400);
     setTimeout(function(){clearInterval(iv);},8000);
   }
 };
+(function(){
+  var s=getVideoSrc();
+  var dw=document.getElementById('srcDw'),yt=document.getElementById('srcYt');
+  if(dw)dw.classList.toggle('now',s==='dw');
+  if(yt)yt.classList.toggle('now',s==='yt');
+  if(s==='dw'){
+    var yp=document.getElementById('ytPlayer');if(yp)yp.style.display='none';
+    var v=document.getElementById('dwPlayer');if(v)v.style.display='block';
+    playDwFolge(_curFolge);
+  }else{
+    setHint('YouTube：播放器里可开德文字幕；打不开时切 DW 直连。');
+  }
+})();
 var WORDS=[["der Bundeskanzler, die Bundeskanzler / die Bundeskanzlerin, die Bundeskanzlerinnen", "联邦总理", "Federal Chancellor"], ["die Regierung, die Regierungen", "政府", "government"], ["das Parlament, die Parlamente", "议会", "parliament"], ["der/die Abgeordnete, die Abgeordneten", "议员", "member of parliament"], ["die Partei, die Parteien", "政党", "political party"], ["der Kandidat, die Kandidaten / die Kandidatin, die Kandidatinnen", "候选人", "candidate"], ["die Wahl, die Wahlen", "选举；选择", "election; choice"], ["das Wahlrecht (nur Sg.)", "选举权", "right to vote"], ["zur Wahl gehen", "去投票", "to go vote"], ["jemanden wählen", "选举某人", "to elect someone"], ["ab|stimmen", "投票表决", "to vote"], ["jemandem zu|stimmen", "赞同某人", "to agree with someone"], ["die Demokratie, die Demokratien", "民主", "democracy"], ["politisch", "政治的", "political"], ["der Bürger, die Bürger / die Bürgerin, die Bürgerinnen", "公民", "citizen"], ["der Staat, die Staaten", "国家", "state; country"], ["der Bürgermeister, die Bürgermeister / die Bürgermeisterin, die Bürgermeisterinnen", "市长", "mayor"], ["das Gesetz, die Gesetze", "法律", "law"], ["die Verfassung, die Verfassungen", "宪法", "constitution"], ["die Europäische Union (nur Sg.)", "欧盟", "European Union (EU)"], ["europäisch", "欧洲的", "European"], ["der Europäer, die Europäer / die Europäerin, die Europäerinnen", "欧洲人", "European (man/woman)"], ["die Mehrheit, die Mehrheiten", "多数", "majority"], ["die Minderheit, die Minderheiten", "少数群体", "minority"], ["für/gegen etwas demonstrieren", "游行示威", "to demonstrate for/against something"], ["der Protest, die Proteste", "抗议", "protest"], ["die Gewerkschaft, die Gewerkschaften", "工会", "trade union"], ["der Flüchtling, die Flüchtlinge", "难民", "refugee"], ["das Asyl, die Asyle (meist Sg.)", "庇护", "asylum"], ["gerecht", "公正的；公平的", "fair, just"], ["ungerecht", "不公正的", "unfair, unjust"], ["die Verwaltung, die Verwaltungen", "行政管理", "administration"], ["der Antrag, die Anträge", "申请", "application; request"], ["einen Antrag stellen", "提交申请", "to file an application"], ["die Grenze, die Grenzen", "边境", "border"], ["der Frieden (nur Sg.)", "和平", "peace"]];
 var vg=document.getElementById('vgrid');
 vg.innerHTML=WORDS.map(function(w,i){
@@ -257,7 +318,7 @@ var _dwA=null;
 function dwKey(t){t=t.split(',')[0].split(' / ')[0];t=t.replace(/\s*\([^)]*\)/g,'').replace(/\|/g,'');t=t.replace(/[.!?;:]/g,'').trim().toLowerCase();t=t.replace(/^(der\/die|der\/das|der|die|das|den|dem|ein|eine)\s+/,'');return t.trim();}
 function speak(text,btn){
   var _f=DWAUDIO[dwKey(text)];if(_f){try{if(window._dwA){_dwA.pause();}speechSynthesis.cancel();_dwA=new Audio(DWBASE+_f);btn.textContent='🔊';_dwA.onended=function(){btn.textContent='🔈';};_dwA.onerror=function(){btn.textContent='🔈';};_dwA.play();return;}catch(e){}}
-    try{
+  try{
     speechSynthesis.cancel();
     var u=new SpeechSynthesisUtterance(text.replace(/[.!,]/g,''));
     u.lang='de-DE';u.rate=0.85;
@@ -346,6 +407,7 @@ paintDone();
   }catch(e){}
   function pauseVideo(){
     try{if(window.ytPlayer&&ytPlayer.pauseVideo)ytPlayer.pauseVideo();}catch(e){}
+    try{var v=document.getElementById('dwPlayer');if(v)v.pause();}catch(e){}
   }
   function apply(){
     bodies.forEach(function(b,i){

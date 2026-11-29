@@ -32,7 +32,11 @@ td .zh{color:var(--text3);font-size:13px}
 .folge .t{font-size:14px}
 .folge .t small{display:block;color:var(--text3);font-size:12px;line-height:1.5}
 .playerbox{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;margin-bottom:14px}
-.playerbox iframe,.playerbox #ytPlayer{position:absolute;inset:0;width:100%;height:100%;border:0}
+.playerbox iframe,.playerbox #ytPlayer,.playerbox #dwPlayer{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.srcbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;font-size:13px;color:var(--text2)}
+.srcbtn{background:var(--bg-elev);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.srcbtn.now{border-color:var(--green);color:var(--green)}
+.srchint{font-size:12px;color:var(--text3)}
 .playbtn{flex-shrink:0;align-self:center;background:var(--accentdeep);border:1px solid var(--accent);color:var(--text);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 .playbtn:hover{background:var(--accentbg)}
 .playbtn.now{border-color:var(--green);color:var(--green)}
@@ -131,13 +135,14 @@ h2.sec.closed .chev{transform:rotate(-90deg)}
 
 <h2 class="sec">🎬 第一步 · 看视频（DW 原版，页内播放）</h2>
 <div class="card">
-<div class="playerbox"><div id="ytPlayer"></div></div>
-<p style="margin-bottom:10px">播放器已内嵌本课的 DW 官方视频（YouTube 播放列表）。<b class="hl">点每集右边的「▶ 播放」就在本页切换到那一集</b>，不用跳走；播放器里也可以直接点下一集连着看。默认停在 B1 Folge 33，按播放键开始。</p>
+<div class="srcbar"><span>视频源：</span><button class="srcbtn" id="srcDw" onclick="setVideoSrc('dw')">DW 直连</button><button class="srcbtn" id="srcYt" onclick="setVideoSrc('yt')">YouTube</button><span class="srchint" id="srcHint"></span></div>
+<div class="playerbox"><div id="ytPlayer"></div><video id="dwPlayer" controls preload="metadata" playsinline style="display:none"></video></div>
+<p style="margin-bottom:10px">播放器已内嵌本课的 DW 官方视频。<b class="hl">点每集右边的「▶ 播放」就在本页切换到那一集</b>，不用跳走；播放器里也可以直接点下一集连着看。默认停在 B1 Folge 33，按播放键开始。上面可切换视频源：YouTube（播放器里可开德文字幕）或 DW 直连（DW 官方 MP4，无字幕）。</p>
 <div class="folge"><span class="no">Folge 33</span><span class="t">School<small>Emma 上学了：跟着镜头走进德国小学，看德国孩子怎么上学</small></span><button class="playbtn" data-folge="33" onclick="playFolge(33,this)">▶ 播放</button></div>
 <div class="folge"><span class="no">Folge 34</span><span class="t">Schulalltag<small>德国学生的一天：课程表、课间和放学后的安排</small></span><button class="playbtn" data-folge="34" onclick="playFolge(34,this)">▶ 播放</button></div>
 <div class="folge"><span class="no">Folge 35</span><span class="t">Lernen<small>怎么学才有效：聊学习方法、成绩和考试压力</small></span><button class="playbtn" data-folge="35" onclick="playFolge(35,this)">▶ 播放</button></div>
 <div class="folge"><span class="no">Folge 36</span><span class="t">Berufe an der Schule<small>学校里不只有老师：认识校工、幼教等校园职业</small></span><button class="playbtn" data-folge="36" onclick="playFolge(36,this)">▶ 播放</button></div>
-<p style="margin-top:12px">看法：第一遍开德文字幕连着看完 4 集，先抓剧情；第二遍回看重点集，跟着出声读核心句型。播放器加载不出来时，用下面第一个链接去 YouTube 看，效果一样。</p>
+<p style="margin-top:12px">看法：第一遍开德文字幕连着看完 4 集，先抓剧情；第二遍回看重点集，跟着出声读核心句型。YouTube 打不开时切上面 DW 直连；DW 也播不了时，用下面链接去 YouTube 看。</p>
 <div class="btnrow">
 <a class="btn ghost" href="https://www.youtube.com/playlist?list=PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg" target="_blank" rel="noopener">YouTube 官方播放列表（备用）</a>
 <a class="btn ghost" href="https://learngerman.dw.com/en/nicos-weg/c-36519789" target="_blank" rel="noopener">DW Nicos Weg 课程总入口</a>
@@ -220,6 +225,46 @@ h2.sec.closed .chev{transform:rotate(-90deg)}
 <a class="back" href="b1-08.html">← 上一课</a> · <a class="back" href="./">返回课程目录</a> · <a class="back" href="b1-10.html">下一课 →</a>
 </div>
 <script>
+var DWVIDEO={"33": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E8_L1_F33_hd.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E8_L1_F33_,sd,hd,.mp4.csmil/master.m3u8"}, "34": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E8_L2_F34_hd.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E8_L2_F34_,sd,hd,.mp4.csmil/master.m3u8"}, "35": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E8_L3_F35_hd.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E8_L3_F35_,sd,hd,.mp4.csmil/master.m3u8"}, "36": {"mp4": "https://tvdownloaddw-a.akamaihd.net/Events/mp4/nicosweg/B1_E8_L4_F36_hd.mp4", "hls": "https://hlsvod.dw.com/i/Events/mp4/nicosweg/B1_E8_L4_F36_,sd,hd,.mp4.csmil/master.m3u8"}};
+var SRC_KEY='nicosweg-videosrc';
+var _curFolge=33;
+function getVideoSrc(){try{var s=localStorage.getItem(SRC_KEY);if(s==='dw'||s==='yt')return s;}catch(e){}return 'yt';}
+function playIdx(n){return (typeof FIDX!=='undefined'&&FIDX[n])?FIDX[n]:n;}
+function setHint(t){var h=document.getElementById('srcHint');if(h)h.textContent=t;}
+function dwEntry(n){var e=DWVIDEO[n];if(!e)return null;if(typeof e==='string')return{mp4:e,hls:''};return e;}
+function playDwFolge(n){
+  var v=document.getElementById('dwPlayer');if(!v)return;
+  var e=dwEntry(n);
+  if(!e||!e.mp4){setHint('这集暂无 DW 直链，切回 YouTube 看。');return;}
+  setHint('DW 直连：官方 MP4，无字幕；想开德文字幕切回 YouTube。');
+  v.onerror=function(){
+    var tried=v.getAttribute('data-try')||'mp4';
+    if(tried==='mp4'&&e.hls){v.setAttribute('data-try','hls');setHint('MP4 播不了，正在试 HLS 备用流…');v.src=e.hls;v.load();var q=v.play();if(q&&q.catch)q.catch(function(){});}
+    else{setHint('DW 直连播不了，切回 YouTube 看，或点下方播放列表链接。');}
+  };
+  if(v.getAttribute('data-folge')!=String(n)){v.setAttribute('data-folge',String(n));v.setAttribute('data-try','mp4');v.src=e.mp4;v.load();}
+  var p=v.play();if(p&&p.catch)p.catch(function(){});
+}
+function setVideoSrc(src){
+  try{localStorage.setItem(SRC_KEY,src);}catch(e){}
+  var dw=document.getElementById('srcDw'),yt=document.getElementById('srcYt');
+  if(dw)dw.classList.toggle('now',src==='dw');
+  if(yt)yt.classList.toggle('now',src==='yt');
+  var v=document.getElementById('dwPlayer'),yp=document.getElementById('ytPlayer');
+  if(src==='dw'){
+    if(yp)yp.style.display='none';
+    if(v)v.style.display='block';
+    try{if(window.ytPlayer&&ytPlayer.pauseVideo)ytPlayer.pauseVideo();}catch(e){}
+    playDwFolge(_curFolge);
+  }else{
+    if(v){v.pause();v.style.display='none';}
+    if(yp)yp.style.display='';
+    setHint('YouTube：播放器里可开德文字幕；打不开时切 DW 直连。');
+    if(ytReady&&ytPlayer&&ytPlayer.loadPlaylist){ytPlayer.loadPlaylist({listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:playIdx(_curFolge),startSeconds:0});}
+    else{pendingFolge=playIdx(_curFolge);}
+  }
+}
+window.setVideoSrc=setVideoSrc;
 var FIDX={"1": 153, "2": 154, "3": 155, "4": 156, "5": 157, "6": 158, "7": 159, "8": 160, "9": 161, "10": 162, "11": 163, "12": 164, "13": 165, "14": 166, "15": 167, "16": 168, "17": 169, "18": 170, "19": 171, "20": 172, "21": 173, "22": 174, "23": 175, "24": 176, "25": 177, "26": 178, "27": 179, "28": 180, "29": 181, "30": 182, "31": 183, "32": 184, "33": 185, "34": 186, "35": 187, "36": 188, "37": 189, "38": 190, "39": 191, "40": 192, "41": 193, "42": 194, "43": 195, "44": 196, "45": 197, "46": 198, "47": 199, "48": 200, "49": 201, "50": 202, "51": 203, "52": 204, "53": 205, "54": 206, "55": 207, "56": 208, "57": 209, "58": 210, "59": 211, "60": 212, "61": 213, "62": 214, "63": 215, "64": 216, "65": 217, "66": 218, "67": 220, "68": 221, "69": 222, "70": 223, "71": 224, "72": 225, "73": 226, "74": 227, "75": 228, "76": 229};
 var ytPlayer=null,ytReady=false,pendingFolge=185;
 var tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
@@ -227,25 +272,41 @@ function onYouTubeIframeAPIReady(){
   ytPlayer=new YT.Player('ytPlayer',{
     width:'100%',height:'100%',
     playerVars:{listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:185,rel:0,playsinline:1},
-    events:{onReady:function(){ytReady=true;}}
+    events:{onReady:function(){ytReady=true;if(getVideoSrc()==='yt'){try{var idx=playIdx(_curFolge);if(!ytPlayer.getPlaylistIndex||ytPlayer.getPlaylistIndex()!==idx){ytPlayer.loadPlaylist({listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:idx,startSeconds:0});}}catch(e){}}}}
   });
 }
-/* playlist position: 0=Trailer, 1=Folge 1, 2=Folge 2 ... so Folge n is index n */
-window.playFolge=function(n,btn){ n=FIDX[n]||n;
+/* playlist position: 0=Trailer, 1=Folge 1, 2=Folge 2 ... so Folge n is index n (A1); A2/B1 translate via playIdx/FIDX */
+window.playFolge=function(n,btn){
+  _curFolge=n;
   document.querySelectorAll('.playbtn').forEach(function(b){b.classList.remove('now');});
   if(btn)btn.classList.add('now');
   var box=document.querySelector('.playerbox');
   if(box)box.scrollIntoView({behavior:'smooth',block:'center'});
+  if(getVideoSrc()==='dw'){playDwFolge(n);return;}
+  var idx=playIdx(n);
   if(ytReady&&ytPlayer&&ytPlayer.loadPlaylist){
-    ytPlayer.loadPlaylist({listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:n,startSeconds:0});
+    ytPlayer.loadPlaylist({listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:idx,startSeconds:0});
   }else{
-    pendingFolge=n;
+    pendingFolge=idx;
     var iv=setInterval(function(){
       if(ytReady&&ytPlayer&&ytPlayer.loadPlaylist){clearInterval(iv);ytPlayer.loadPlaylist({listType:'playlist',list:'PLs7zUO7VPyJ5DV1iBRgSw2uDl832n0bLg',index:pendingFolge,startSeconds:0});}
     },400);
     setTimeout(function(){clearInterval(iv);},8000);
   }
 };
+(function(){
+  var s=getVideoSrc();
+  var dw=document.getElementById('srcDw'),yt=document.getElementById('srcYt');
+  if(dw)dw.classList.toggle('now',s==='dw');
+  if(yt)yt.classList.toggle('now',s==='yt');
+  if(s==='dw'){
+    var yp=document.getElementById('ytPlayer');if(yp)yp.style.display='none';
+    var v=document.getElementById('dwPlayer');if(v)v.style.display='block';
+    playDwFolge(_curFolge);
+  }else{
+    setHint('YouTube：播放器里可开德文字幕；打不开时切 DW 直连。');
+  }
+})();
 var WORDS=[["das Schulsystem, die Schulsysteme", "学校教育体系", "school system"], ["die Grundschule, die Grundschulen", "小学", "primary school, elementary school"], ["die Hauptschule, die Hauptschulen", "普通中学（主体中学）", "lower secondary school (Hauptschule)"], ["die Realschule, die Realschulen", "实科中学", "intermediate secondary school (Realschule)"], ["das Gymnasium, die Gymnasien", "文理中学", "academic high school (Gymnasium)"], ["die Gesamtschule, die Gesamtschulen", "综合学校", "comprehensive school"], ["die weiterführende Schule, die weiterführenden Schulen", "中学（小学之后）", "secondary school"], ["jemanden ein|schulen", "让某人入学", "to enroll someone in school (for the first time)"], ["die Schulausbildung, die Schulausbildungen", "学校教育（学历）", "school education"], ["die Schulzeit, die Schulzeiten", "上学时期", "school years, time at school"], ["der Schulalltag (nur Sg.)", "学校日常生活", "everyday school life"], ["die Klasse, die Klassen", "班级", "class (at school)"], ["das Fach, die Fächer", "学科", "subject (school/university)"], ["das Lieblingsfach, die Lieblingsfächer", "最喜欢的科目", "favorite subject (at school)"], ["der Stundenplan, die Stundenpläne", "课程表", "timetable; class schedule"], ["die Note, die Noten", "分数；成绩", "grade, mark"], ["das Zeugnis, die Zeugnisse", "证明；成绩单", "certificate; reference"], ["das Schulzeugnis, die Schulzeugnisse", "成绩单", "school report card"], ["die Prüfung, die Prüfungen", "考试", "exam"], ["die Aufnahmeprüfung, die Aufnahmeprüfungen", "入学考试", "entrance examination"], ["das Fachabitur, die Fachabiture (meist Sg.)", "专科高中毕业文凭", "vocational baccalaureate"], ["mangelhaft", "差的（5分）", "poor, deficient (school grade 5)"], ["der Fleiß (nur Sg.)", "勤奋", "diligence"], ["sich an|strengen", "努力；使劲", "to exert oneself"], ["die Leistung, die Leistungen", "成绩；表现", "performance, achievement"], ["der Lernfortschritt, die Lernfortschritte", "学习进步", "learning progress"], ["das Lernprogramm, die Lernprogramme", "学习软件", "learning software"], ["der Einzelunterricht (nur Sg.)", "一对一授课", "one-on-one lessons, private tuition"], ["die Förderstunde, die Förderstunden", "辅导课", "remedial lesson, support class"], ["die Privatstunde, die Privatstunden", "私人授课", "private lesson"], ["das Referat, die Referate", "课堂报告", "oral report, class presentation"], ["die Präsentation, die Präsentationen", "演示；报告", "presentation"], ["der Rechtschreibfehler, die Rechtschreibfehler", "拼写错误", "spelling mistake"], ["der Erzieher, die Erzieher / die Erzieherin, die Erzieherinnen", "幼教", "educator; kindergarten teacher"], ["der Kindergärtner, die Kindergärtner / die Kindergärtnerin, die Kindergärtnerinnen", "幼儿园老师", "kindergarten teacher"], ["der Hausmeister, die Hausmeister / die Hausmeisterin, die Hausmeisterinnen", "看门人；物业管理员", "caretaker, janitor"]];
 var vg=document.getElementById('vgrid');
 vg.innerHTML=WORDS.map(function(w,i){
@@ -257,7 +318,7 @@ var _dwA=null;
 function dwKey(t){t=t.split(',')[0].split(' / ')[0];t=t.replace(/\s*\([^)]*\)/g,'').replace(/\|/g,'');t=t.replace(/[.!?;:]/g,'').trim().toLowerCase();t=t.replace(/^(der\/die|der\/das|der|die|das|den|dem|ein|eine)\s+/,'');return t.trim();}
 function speak(text,btn){
   var _f=DWAUDIO[dwKey(text)];if(_f){try{if(window._dwA){_dwA.pause();}speechSynthesis.cancel();_dwA=new Audio(DWBASE+_f);btn.textContent='🔊';_dwA.onended=function(){btn.textContent='🔈';};_dwA.onerror=function(){btn.textContent='🔈';};_dwA.play();return;}catch(e){}}
-    try{
+  try{
     speechSynthesis.cancel();
     var u=new SpeechSynthesisUtterance(text.replace(/[.!,]/g,''));
     u.lang='de-DE';u.rate=0.85;
@@ -346,6 +407,7 @@ paintDone();
   }catch(e){}
   function pauseVideo(){
     try{if(window.ytPlayer&&ytPlayer.pauseVideo)ytPlayer.pauseVideo();}catch(e){}
+    try{var v=document.getElementById('dwPlayer');if(v)v.pause();}catch(e){}
   }
   function apply(){
     bodies.forEach(function(b,i){
