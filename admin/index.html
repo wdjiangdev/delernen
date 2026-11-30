@@ -46,6 +46,13 @@ code{font-size:15px;font-weight:600}
     <tbody id="tbody"></tbody>
   </table>
   <p class="meta">停用后该码不能再注册新账号；删除同理。已用某码注册的账号数会一直显示，方便你记账。</p>
+  <h1 style="font-size:17px;margin-top:26px">🔑 修改管理员密码</h1>
+  <div class="row">
+    <input id="curPw" type="password" placeholder="当前密码" style="flex:1" autocomplete="current-password">
+    <input id="newPw" type="password" placeholder="新密码（至少 6 位）" style="flex:1" autocomplete="new-password">
+    <button id="pwBtn">修改密码</button>
+  </div>
+  <div class="err" id="pwMsg"></div>
 </div>
 </main>
 <script>
@@ -98,6 +105,13 @@ document.getElementById('addBtn').onclick=function(){
     .catch(showErr);
 };
 document.getElementById('logoutBtn').onclick=function(){sessionStorage.removeItem(KEY);location.reload();};
+document.getElementById('pwBtn').onclick=function(){
+  var msg=document.getElementById('pwMsg');msg.textContent='';
+  api('POST','/admin/password',{current:document.getElementById('curPw').value,new:document.getElementById('newPw').value})
+    .then(function(){msg.style.color='#2f7d4f';msg.textContent='已修改，下次登录用新密码。';
+      document.getElementById('curPw').value='';document.getElementById('newPw').value='';})
+    .catch(function(e){msg.style.color='';msg.textContent=e.message;});
+};
 if(token)showPanel();
 </script>
 </body>

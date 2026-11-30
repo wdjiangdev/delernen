@@ -32,6 +32,8 @@ CREATE TABLE IF NOT EXISTS sessions(
 CREATE TABLE IF NOT EXISTS kv(
   user_id INTEGER NOT NULL, kind TEXT NOT NULL, key TEXT NOT NULL,
   value TEXT, ts INTEGER NOT NULL, PRIMARY KEY(user_id, kind, key));
+CREATE TABLE IF NOT EXISTS settings(
+  key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS invites(
   code TEXT PRIMARY KEY, note TEXT DEFAULT '', created INTEGER NOT NULL,
   disabled INTEGER NOT NULL DEFAULT 0);
@@ -43,6 +45,23 @@ if 'invite_used' not in cols:
 for c in INVITES:
     _db.execute('INSERT OR IGNORE INTO invites(code, created) VALUES(?, ?)', (c, int(time.time() * 1000)))
 _db.commit()
+
+def admin_pw_ok(password):
+    row = _db.execute("SELECT value FROM settings WHERE key='admin_pw'").fetchone()
+    if row:
+        try:
+            salt, h = row[0].split(':', 1)
+            return pw_hash(password, salt) == h
+        except Exception:
+            return False
+    return bool(ADMIN_PASSWORD_SEED) and password == ADMIN_PASSWORD_SEED
+
+def admin_pw_set(password):
+    salt = secrets.token_hex(16)
+    _db.execute("INSERT INTO settings(key, value) VALUES('admin_pw', ?) "
+                "ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                (salt + ':' + pw_hash(password, salt),))
+    _db.commit()
 _db.commit()
 
 _fails = {}  # username -> [timestamps of failed logins]
@@ -112,7 +131,7 @@ def put_data(user_id, payload):
         _db.commit()
         return {'srs': srs, 'srsTs': srs_ts, 'lessons': lessons}
 
-ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', '')
+ADMIN_PASSWORD_SEED = os.environ.get('ADMIN_PASSWORD', '')
 _admin_fails = []
 
 def _is_admin(handler):
@@ -205,7 +224,7 @@ class Handler(BaseHTTPRequestHandler):
                 recent = [t for t in _admin_fails if now - t < 600]
                 if len(recent) >= 10:
                     return self._send(429, {'error': '尝试次数过多，请稍后再试'})
-                if not ADMIN_PASSWORD or (b.get('password') or '') != ADMIN_PASSWORD:
+                if not admin_pw_ok(b.get('password') or ''):
                     _admin_fails.append(now)
                     return self._send(401, {'error': '管理员密码不对'})
                 _admin_fails.clear()
@@ -220,6 +239,15 @@ class Handler(BaseHTTPRequestHandler):
                     return self._send(401, {'error': 'unauthorized'})
                 b = self._body()
                 code = (b.get('code') or '').strip()
+                if self.path == '/api/admin/password':
+                    if not admin_pw_ok(b.get('current') or ''):
+                        return self._send(401, {'error': '当前密码不对'})
+                    new_pw = b.get('new') or ''
+                    if len(new_pw) < 6:
+                        return self._send(400, {'error': '新密码至少 6 位'})
+                    with _lock:
+                        admin_pw_set(new_pw)
+                    return self._send(200, {'ok': True})
                 if self.path == '/api/admin/invites':
                     if not code:
                         code = secrets.choice(['apfel', 'birne', 'sonne', 'mond', 'stern', 'wald', 'fluss', 'berg']) + '-' + str(secrets.randbelow(9000) + 1000)
