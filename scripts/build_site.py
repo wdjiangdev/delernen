@@ -14,7 +14,7 @@
 import hashlib, html, json, os, re, shutil, sys
 
 SITE_ITEMS = ['index.html', 'theme.css', 'manifest.webmanifest', 'pwa.js', 'sw.js', 'sync.js', 'icons', 'search',
-              'a1a2', 'a1b2', 'grammatik', 'kurs', 'nicos', 'memorize', 'alice']
+              'a1a2', 'a1b2', 'grammatik', 'kurs', 'nicos', 'memorize', 'alice', 'admin']
 
 REF_RE = re.compile(r'''(?P<q>["'])(?P<path>(?!https?:|//|data:)[\w./-]+\.(?:js|json|css))(?:\?v=[\w.-]*)?(?P=q)''')
 

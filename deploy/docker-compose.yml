@@ -23,4 +23,5 @@ services:
       PORT: "18096"
       DATA_DIR: /data
       INVITE_CODES: ${INVITE_CODES:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
     command: python3 /app/app.py

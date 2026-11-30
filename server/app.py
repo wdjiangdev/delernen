@@ -32,7 +32,17 @@ CREATE TABLE IF NOT EXISTS sessions(
 CREATE TABLE IF NOT EXISTS kv(
   user_id INTEGER NOT NULL, kind TEXT NOT NULL, key TEXT NOT NULL,
   value TEXT, ts INTEGER NOT NULL, PRIMARY KEY(user_id, kind, key));
+CREATE TABLE IF NOT EXISTS invites(
+  code TEXT PRIMARY KEY, note TEXT DEFAULT '', created INTEGER NOT NULL,
+  disabled INTEGER NOT NULL DEFAULT 0);
 ''')
+# migrate users.invite_used if missing, seed env invites
+cols = [r[1] for r in _db.execute('PRAGMA table_info(users)').fetchall()]
+if 'invite_used' not in cols:
+    _db.execute('ALTER TABLE users ADD COLUMN invite_used TEXT DEFAULT \'\'')
+for c in INVITES:
+    _db.execute('INSERT OR IGNORE INTO invites(code, created) VALUES(?, ?)', (c, int(time.time() * 1000)))
+_db.commit()
 _db.commit()
 
 _fails = {}  # username -> [timestamps of failed logins]
@@ -102,6 +112,23 @@ def put_data(user_id, payload):
         _db.commit()
         return {'srs': srs, 'srsTs': srs_ts, 'lessons': lessons}
 
+ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', '')
+_admin_fails = []
+
+def _is_admin(handler):
+    auth = handler.headers.get('Authorization') or ''
+    if not auth.startswith('Bearer '):
+        return False
+    th = hashlib.sha256(auth[7:].encode()).hexdigest()
+    row = _db.execute('SELECT user_id FROM sessions WHERE token_hash=?', (th,)).fetchone()
+    return bool(row) and row[0] == 0
+
+def list_invites():
+    rows = _db.execute('SELECT code, note, created, disabled FROM invites ORDER BY created').fetchall()
+    counts = dict(_db.execute('SELECT invite_used, COUNT(*) FROM users GROUP BY invite_used').fetchall())
+    return [{'code': c, 'note': n or '', 'created': cr, 'disabled': bool(d), 'used': counts.get(c, 0)}
+            for c, n, cr, d in rows]
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
 
@@ -136,6 +163,8 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if self.path == '/api/health':
                 return self._send(200, {'ok': True})
+            if self.path.startswith('/api/admin/'):
+                return self.do_GET_admin()
             uid = self._user()
             if uid is None:
                 return self._send(401, {'error': 'unauthorized'})
@@ -148,6 +177,14 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, {'error': 'not found'})
         except Exception as e:
             return self._send(500, {'error': str(e)})
+
+    def do_GET_admin(self):
+        if not _is_admin(self):
+            return self._send(401, {'error': 'unauthorized'})
+        if self.path == '/api/admin/invites':
+            with _lock:
+                return self._send(200, {'invites': list_invites()})
+        return self._send(404, {'error': 'not found'})
 
     def do_PUT(self):
         try:
@@ -162,12 +199,56 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         try:
+            if self.path == '/api/admin/login':
+                b = self._body()
+                now = time.time()
+                recent = [t for t in _admin_fails if now - t < 600]
+                if len(recent) >= 10:
+                    return self._send(429, {'error': '尝试次数过多，请稍后再试'})
+                if not ADMIN_PASSWORD or (b.get('password') or '') != ADMIN_PASSWORD:
+                    _admin_fails.append(now)
+                    return self._send(401, {'error': '管理员密码不对'})
+                _admin_fails.clear()
+                token = secrets.token_urlsafe(32)
+                th = hashlib.sha256(token.encode()).hexdigest()
+                with _lock:
+                    _db.execute('INSERT INTO sessions(token_hash,user_id,created) VALUES(?,?,?)', (th, 0, now_ms()))
+                    _db.commit()
+                return self._send(200, {'token': token})
+            if self.path.startswith('/api/admin/'):
+                if not _is_admin(self):
+                    return self._send(401, {'error': 'unauthorized'})
+                b = self._body()
+                code = (b.get('code') or '').strip()
+                if self.path == '/api/admin/invites':
+                    if not code:
+                        code = secrets.choice(['apfel', 'birne', 'sonne', 'mond', 'stern', 'wald', 'fluss', 'berg']) + '-' + str(secrets.randbelow(9000) + 1000)
+                    if not re.match(r'^[^\s]{3,40}$', code):
+                        return self._send(400, {'error': '邀请码需 3–40 个字符且不能有空格'})
+                    with _lock:
+                        if _db.execute('SELECT 1 FROM invites WHERE code=?', (code,)).fetchone():
+                            return self._send(409, {'error': '邀请码已存在'})
+                        _db.execute('INSERT INTO invites(code, note, created) VALUES(?,?,?)', (code, (b.get('note') or '')[:60], now_ms()))
+                        _db.commit()
+                        return self._send(200, {'invites': list_invites()})
+                if self.path == '/api/admin/invites/disable':
+                    with _lock:
+                        _db.execute('UPDATE invites SET disabled=? WHERE code=?', (1 if b.get('disabled') else 0, code))
+                        _db.commit()
+                        return self._send(200, {'invites': list_invites()})
+                if self.path == '/api/admin/invites/delete':
+                    with _lock:
+                        _db.execute('DELETE FROM invites WHERE code=?', (code,))
+                        _db.commit()
+                        return self._send(200, {'invites': list_invites()})
+                return self._send(404, {'error': 'not found'})
             if self.path == '/api/register':
                 b = self._body()
                 invite = (b.get('invite') or '').strip()
                 username = (b.get('username') or '').strip()
                 password = b.get('password') or ''
-                if not INVITES or invite not in INVITES:
+                row_inv = _db.execute('SELECT disabled FROM invites WHERE code=?', (invite,)).fetchone()
+                if not row_inv or row_inv[0]:
                     return self._send(403, {'error': '邀请码无效'})
                 if not USERNAME_RE.match(username):
                     return self._send(400, {'error': '用户名需 2–24 个字符且不能有空格'})
@@ -177,8 +258,8 @@ class Handler(BaseHTTPRequestHandler):
                 with _lock:
                     if _db.execute('SELECT 1 FROM users WHERE username=?', (username,)).fetchone():
                         return self._send(409, {'error': '用户名已被注册'})
-                    _db.execute('INSERT INTO users(username,pw_salt,pw_hash,created) VALUES(?,?,?,?)',
-                                (username, salt, pw_hash(password, salt), now_ms()))
+                    _db.execute('INSERT INTO users(username,pw_salt,pw_hash,created,invite_used) VALUES(?,?,?,?,?)',
+                                (username, salt, pw_hash(password, salt), now_ms(), invite))
                     _db.commit()
                 return self._send(200, {'ok': True})
             if self.path == '/api/login':

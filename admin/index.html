@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>邀请码管理 · DeLernen</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;padding:20px;background:Canvas;color:CanvasText}
+main{max-width:640px;margin:0 auto}
+h1{font-size:20px}
+input,button{font-size:15px;padding:9px 12px;border-radius:8px;border:1px solid #999;background:transparent;color:inherit}
+button{background:#2f7d4f;color:#fff;border:none;cursor:pointer}
+button.ghost{background:transparent;color:inherit;border:1px solid #999}
+button.danger{background:#b03a2e}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.err{color:#c0392b;min-height:18px;font-size:14px}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+th,td{border-bottom:1px solid #8884;padding:8px 6px;text-align:left;vertical-align:top}
+code{font-size:15px;font-weight:600}
+.off{opacity:.45}
+.meta{font-size:12px;opacity:.7}
+</style>
+</head>
+<body>
+<main>
+<h1>🎟️ 邀请码管理</h1>
+<div id="loginBox">
+  <p>输入管理员密码登录。邀请码在这里新建、停用、删除；已注册的账号不受停用影响。</p>
+  <div class="row">
+    <input id="pw" type="password" placeholder="管理员密码" style="flex:1" autocomplete="current-password">
+    <button id="loginBtn">登录</button>
+  </div>
+  <div class="err" id="loginErr"></div>
+</div>
+<div id="panel" style="display:none">
+  <div class="row">
+    <input id="newCode" placeholder="自定义邀请码（留空自动生成）" style="flex:1">
+    <input id="newNote" placeholder="备注（可选）" style="flex:1">
+    <button id="addBtn">＋ 新建邀请码</button>
+    <button id="logoutBtn" class="ghost">退出</button>
+  </div>
+  <div class="err" id="err"></div>
+  <table>
+    <thead><tr><th>邀请码</th><th>已注册</th><th>状态</th><th>操作</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <p class="meta">停用后该码不能再注册新账号；删除同理。已用某码注册的账号数会一直显示，方便你记账。</p>
+</div>
+</main>
+<script>
+var KEY='delernen-admin-token';
+var token=sessionStorage.getItem(KEY)||'';
+function api(method,p,body){
+  var o={method:method,headers:{'Content-Type':'application/json'}};
+  if(token)o.headers['Authorization']='Bearer '+token;
+  if(body!==undefined)o.body=JSON.stringify(body);
+  return fetch('/api'+p,o).then(function(r){return r.json().catch(function(){return{};}).then(function(j){
+    if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j;});});
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function render(list){
+  var tb=document.getElementById('tbody');tb.innerHTML='';
+  list.forEach(function(it){
+    var tr=document.createElement('tr');
+    if(it.disabled)tr.className='off';
+    tr.innerHTML='<td><code>'+esc(it.code)+'</code>'+(it.note?'<div class="meta">'+esc(it.note)+'</div>':'')+
+      '<div class="meta">'+new Date(it.created).toLocaleDateString()+'</div></td>'+
+      '<td>'+it.used+' 人</td><td>'+(it.disabled?'已停用':'可用')+'</td><td></td>';
+    var td=tr.lastChild;
+    var b1=document.createElement('button');b1.className='ghost';b1.textContent=it.disabled?'启用':'停用';
+    b1.onclick=function(){api('POST','/admin/invites/disable',{code:it.code,disabled:!it.disabled}).then(function(r){render(r.invites);}).catch(showErr);};
+    var b2=document.createElement('button');b2.className='danger';b2.textContent='删除';
+    b2.onclick=function(){if(confirm('删除邀请码 '+it.code+'？'))api('POST','/admin/invites/delete',{code:it.code}).then(function(r){render(r.invites);}).catch(showErr);};
+    td.appendChild(b1);td.appendChild(document.createTextNode(' '));td.appendChild(b2);
+    tb.appendChild(tr);
+  });
+}
+function showErr(e){document.getElementById('err').textContent=e.message||'出错了';}
+function showPanel(){
+  document.getElementById('loginBox').style.display='none';
+  document.getElementById('panel').style.display='';
+  api('GET','/admin/invites').then(function(r){render(r.invites);}).catch(function(e){
+    sessionStorage.removeItem(KEY);token='';location.reload();
+  });
+}
+document.getElementById('loginBtn').onclick=function(){
+  var pw=document.getElementById('pw').value;
+  api('POST','/admin/login',{password:pw}).then(function(r){
+    token=r.token;sessionStorage.setItem(KEY,token);showPanel();
+  }).catch(function(e){document.getElementById('loginErr').textContent=e.message;});
+};
+document.getElementById('pw').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('loginBtn').click();});
+document.getElementById('addBtn').onclick=function(){
+  document.getElementById('err').textContent='';
+  api('POST','/admin/invites',{code:document.getElementById('newCode').value.trim(),note:document.getElementById('newNote').value.trim()})
+    .then(function(r){document.getElementById('newCode').value='';document.getElementById('newNote').value='';render(r.invites);})
+    .catch(showErr);
+};
+document.getElementById('logoutBtn').onclick=function(){sessionStorage.removeItem(KEY);location.reload();};
+if(token)showPanel();
+</script>
+</body>
+</html>
