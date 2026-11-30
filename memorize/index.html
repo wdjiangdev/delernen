@@ -23,6 +23,7 @@ header h1{font-size:20px;flex:1}
 .row{display:flex;gap:10px;align-items:center;margin:14px 0;flex-wrap:wrap}
 .row label{font-size:14px;color:var(--text3)}
 select{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 12px;font-size:15px}
+input[type=number]{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 12px;font-size:15px}
 .btn{display:block;width:100%;padding:14px;font-size:17px;font-weight:700;border:none;border-radius:14px;background:var(--accent);color:#fff;cursor:pointer;margin-top:8px}
 .btn:active{transform:scale(.98)}
 .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--border);font-weight:400;font-size:14px;margin-top:12px}
@@ -73,7 +74,7 @@ select{background:var(--card);color:var(--text);border:1px solid var(--border);b
   #srcList .srcitem:last-child{grid-column:1/-1}
   .opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
   .opts .row{margin:0;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
-  .opts select{flex:1;min-width:0}
+  .opts select,.opts input[type=number]{flex:1;min-width:0}
   .stats{gap:12px}
   .stat{padding:16px 4px}
   .stat b{font-size:24px}.stat span{font-size:12px}
@@ -110,12 +111,8 @@ select{background:var(--card);color:var(--text);border:1px solid var(--border);b
 <div class="opts">
 <div class="row">
 <label>每天新词：</label>
-<select id="newPerDay">
-<option value="10">10 个</option>
-<option value="20" selected>20 个</option>
-<option value="30">30 个</option>
-<option value="50">50 个</option>
-</select>
+<input type="number" id="newPerDay" min="1" max="500" step="1" inputmode="numeric" value="20">
+<span style="color:var(--text2);font-size:13px;white-space:nowrap">个（可手动输入，1–500）</span>
 </div>
 <div class="row">
 <label>出题顺序：</label>
@@ -274,7 +271,10 @@ function preloadStats(){
 }
 document.getElementById('newPerDay').value=String(store.newPerDay);
 document.getElementById('newPerDay').addEventListener('change',function(){
-  store.newPerDay=parseInt(this.value,10);saveStore();
+  var n=parseInt(this.value,10);
+  if(!isFinite(n)||n<1)n=store.newPerDay||20;
+  if(n>500)n=500;
+  store.newPerDay=n;this.value=String(n);saveStore();
 });
 document.getElementById('order').value=store.order;
 document.getElementById('order').addEventListener('change',function(){store.order=this.value;saveStore();});
