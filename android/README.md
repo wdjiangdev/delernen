@@ -1,6 +1,7 @@
 # delernen Android
 
 离线德语学习 App（Jetpack Compose + Room SRS）。数据全量打包在 `app/src/main/assets/data/`（15 个 JSON：13 个由 `scripts/build_android_data.py` 生成，加速课的 `weg.json` 与 DW 录音映射 `dw_audio.json` 由 `scripts/build_weg_data.py` 生成），学习数据全量离线；Manifest 申请 INTERNET 供两处：加速课视频用 ExoPlayer 播 DW 官方 HLS 直源（228 集全覆盖，可选清晰度、部分集可切字幕版；YouTube 网页嵌在 App 里会被要求登录验人，故弃用），以及单词点读的 DW 原版录音按需下载（DwAudio：先查缓存 cacheDir/dw-audio，没有才联网下载并缓存，失败回退系统 TTS；整句无录音直接 TTS）。主题两套：蓝色（深色，默认）与白色（浅色），各页签顶栏按钮切换、选择落盘。
+2026-11-30 与网页端对齐：① 背单词「每天新词」可手动输入（1–500，快选保留）；② 账号同步（data/sync/，与网页同一 API 与合并规则：单词逐词 box/next 取优、设置取 srsTs 新侧、课页看完标记逐键取 ts 新者；背单词设置页底部「账号同步」卡片登录/注册，启动与变更后自动同步）；③ 加速课双视频源（DW 直连 ExoPlayer / YouTube WebView 嵌入，选择存 weg_progress 的 videosrc）+ DW 模式外挂 DW 官方 VTT 字幕轨（weg.json 的 vtt 字段，228 集全覆盖，「字幕」开关；字幕版源自带烧录字幕时不挂轨）。
 
 ## 构建
 

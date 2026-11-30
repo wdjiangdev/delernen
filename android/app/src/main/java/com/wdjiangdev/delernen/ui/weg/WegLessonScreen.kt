@@ -52,7 +52,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
+import androidx.media3.common.MimeTypes
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
@@ -202,6 +206,10 @@ private fun VideoSection(les: WegLesson) {
     // 播放源两级：0=Akamai MP4 直链（首选），1=hlsvod HLS（MP4 失败时自动回退）；两级都失败才报错
     var stage by remember(les.level, les.num) { mutableStateOf(0) }
     var errorMsg by remember(les.level, les.num) { mutableStateOf<String?>(null) }
+    // 视频源：dw = DW 直连（ExoPlayer），yt = YouTube（WebView 嵌入）；选择持久化，与网页端口径一致
+    var videoSrc by remember { mutableStateOf(WegProgress.videoSrc()) }
+    // DW 直连模式的字幕轨开关（VTT 外挂字幕；字幕版源自带烧录字幕，不受此开关影响）
+    var ccOn by remember(les.level, les.num) { mutableStateOf(true) }
 
     val player = remember(les.level, les.num) { ExoPlayer.Builder(context).build() }
     DisposableEffect(player) { onDispose { player.release() } }
@@ -228,7 +236,20 @@ private fun VideoSection(les: WegLesson) {
             return
         }
         errorMsg = null
-        player.setMediaItem(MediaItem.fromUri(url))
+        val f = current
+        val builder = MediaItem.Builder().setUri(url)
+        if (ccOn && !useUt && f != null && f.vtt.isNotBlank()) {
+            builder.setSubtitleConfigurations(
+                listOf(
+                    MediaItem.SubtitleConfiguration.Builder(android.net.Uri.parse(f.vtt))
+                        .setMimeType(MimeTypes.TEXT_VTT)
+                        .setLanguage("de")
+                        .setSelectionFlags(C.SELECTION_FLAG_DEFAULT)
+                        .build()
+                )
+            )
+        }
+        player.setMediaItem(builder.build())
         player.prepare()
         if (posMs > 0) player.seekTo(posMs)
     }
@@ -252,8 +273,11 @@ private fun VideoSection(les: WegLesson) {
         stage = 0
         load(0L)
     }
+    LaunchedEffect(videoSrc) {
+        if (videoSrc == "yt") player.pause()
+    }
     val settingsSeen = remember { mutableStateOf(false) }
-    LaunchedEffect(useUt, hdQuality) {
+    LaunchedEffect(useUt, hdQuality, ccOn) {
         // 首次组合不重复加载（切集 effect 已处理）；之后切换保留进度、回到 MP4 首选源
         if (settingsSeen.value) {
             stage = 0
@@ -272,7 +296,7 @@ private fun VideoSection(les: WegLesson) {
     }
     LaunchedEffect(playerView, player) { playerView.player = player }
 
-    if (fullscreen) {
+    if (fullscreen && videoSrc == "dw") {
         Dialog(
             onDismissRequest = { fullscreen = false },
             properties = DialogProperties(usePlatformDefaultWidth = false)
@@ -292,7 +316,29 @@ private fun VideoSection(les: WegLesson) {
                 .background(Color.Black),
             contentAlignment = Alignment.Center
         ) {
-            if (errorMsg != null) {
+            if (videoSrc == "yt") {
+                val ytId = current?.yt.orEmpty()
+                if (ytId.isNotBlank()) {
+                    AndroidView(
+                        factory = { c ->
+                            WebView(c).apply {
+                                settings.javaScriptEnabled = true
+                                settings.domStorageEnabled = true
+                                webViewClient = WebViewClient()
+                            }
+                        },
+                        update = { wv ->
+                            if (wv.tag != ytId) {
+                                wv.tag = ytId
+                                wv.loadUrl("https://www.youtube.com/embed/$ytId?rel=0")
+                            }
+                        },
+                        modifier = Modifier.fillMaxSize()
+                    )
+                } else {
+                    Text("本集没有 YouTube 源", color = Color.White)
+                }
+            } else if (errorMsg != null) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     modifier = Modifier.padding(horizontal = 20.dp)
@@ -331,7 +377,25 @@ private fun VideoSection(les: WegLesson) {
             .horizontalScroll(rememberScrollState()),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        if (!useUt) {
+        Text(
+            "视频源",
+            style = MaterialTheme.typography.labelMedium,
+            color = DelernenColors.Text3
+        )
+        Spacer(Modifier.width(8.dp))
+        FilterChip(
+            selected = videoSrc == "dw",
+            onClick = { videoSrc = "dw"; WegProgress.setVideoSrc("dw") },
+            label = { Text("DW 直连") }
+        )
+        Spacer(Modifier.width(6.dp))
+        FilterChip(
+            selected = videoSrc == "yt",
+            onClick = { videoSrc = "yt"; WegProgress.setVideoSrc("yt") },
+            label = { Text("YouTube") }
+        )
+        if (videoSrc == "dw" && !useUt) {
+            Spacer(Modifier.width(12.dp))
             Text(
                 "清晰度",
                 style = MaterialTheme.typography.labelMedium,
@@ -350,17 +414,25 @@ private fun VideoSection(les: WegLesson) {
                 label = { Text("标清") }
             )
         }
-        if (current?.let { it.mp4Ut.isNotBlank() || it.dwUt.isNotBlank() } == true) {
-            if (!useUt) Spacer(Modifier.width(12.dp))
+        if (videoSrc == "dw" && current?.let { it.mp4Ut.isNotBlank() || it.dwUt.isNotBlank() } == true) {
+            Spacer(Modifier.width(12.dp))
             FilterChip(
                 selected = useUt,
                 onClick = { useUt = !useUt },
                 label = { Text("字幕版") }
             )
         }
+        if (videoSrc == "dw" && !useUt && current?.vtt?.isNotBlank() == true) {
+            Spacer(Modifier.width(12.dp))
+            FilterChip(
+                selected = ccOn,
+                onClick = { ccOn = !ccOn },
+                label = { Text("字幕") }
+            )
+        }
     }
     Text(
-        "DW 官方源，在 App 内播放（需联网）；点下面每集切换，其余内容离线可用。",
+        "两个视频源可切换：DW 直连在 App 内播放（带德语字幕轨），YouTube 为网页嵌入；点下面每集切换，其余内容离线可用。",
         style = MaterialTheme.typography.bodySmall,
         color = DelernenColors.Text3,
         modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp)

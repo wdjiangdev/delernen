@@ -146,7 +146,9 @@ data class WegFolge(
     /** DW 官方 MP4 标清直链（由高清地址推导并逐个验过）。 */
     val mp4Sd: String = "",
     /** DW 字幕版 MP4 直链（Akamai；没有的集为空）。 */
-    val mp4Ut: String = ""
+    val mp4Ut: String = "",
+    /** DW 德语字幕 VTT 地址（228 集全覆盖；DW 直连模式下挂作字幕轨）。 */
+    val vtt: String = ""
 )
 
 data class WegWord(

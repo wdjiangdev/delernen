@@ -24,6 +24,8 @@ class SrsRepository(context: Context) {
 
     suspend fun words(sources: List<String>): List<SrsWord> = dao.getWords(sources)
 
+    suspend fun allWords(): List<SrsWord> = dao.getAll()
+
     suspend fun upsert(word: SrsWord) = dao.upsert(word)
 
     suspend fun delete(source: String, key: String) = dao.delete(source, key)

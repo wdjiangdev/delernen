@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -34,6 +35,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -48,7 +50,15 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.wdjiangdev.delernen.data.SrsCard
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.FilterChip
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import com.wdjiangdev.delernen.data.srs.MemorizeViewModel
+import com.wdjiangdev.delernen.ui.account.AccountSection
 import com.wdjiangdev.delernen.data.srs.SrsRules
 import com.wdjiangdev.delernen.ui.components.CardSurface
 import com.wdjiangdev.delernen.ui.components.PosChip
@@ -120,13 +130,7 @@ private fun SetupView(vm: MemorizeViewModel) {
         }
 
         Spacer(Modifier.height(8.dp))
-        IntDropdown(
-            label = "每天新词",
-            options = listOf(10, 20, 30, 50),
-            selected = newPerDay,
-            onSelect = vm::setNewPerDay,
-            format = { "$it 个" }
-        )
+        NewPerDayField(selected = newPerDay, onSelect = vm::setNewPerDay)
         Spacer(Modifier.height(8.dp))
         StringDropdown(
             label = "出题顺序",
@@ -178,6 +182,74 @@ private fun SetupView(vm: MemorizeViewModel) {
             "💡 三档自评：忘了 = 完全想不起来，打回重学；模糊 = 犹豫/猜对，维持当前进度再巩固一次；" +
                     "记得 = 干脆答对，进入下一间隔。诚实打分效果最好。",
             style = MaterialTheme.typography.bodySmall,
+            color = DelernenColors.Text3
+        )
+
+        Spacer(Modifier.height(16.dp))
+        AccountSection(vm)
+    }
+}
+
+/** 每天新词：快选 + 手动输入（1–500，与网页端口径一致）。 */
+@Composable
+private fun NewPerDayField(selected: Int, onSelect: (Int) -> Unit) {
+    var text by remember { mutableStateOf(selected.toString()) }
+    var focused by remember { mutableStateOf(false) }
+    LaunchedEffect(selected) { if (!focused) text = selected.toString() }
+    val focusManager = LocalFocusManager.current
+    fun commit() {
+        val v = text.trim().toIntOrNull()
+        if (v == null) {
+            text = selected.toString()
+        } else {
+            val c = v.coerceIn(1, 500)
+            text = c.toString()
+            if (c != selected) onSelect(c)
+        }
+    }
+    Column {
+        Text(
+            "每天新词",
+            style = MaterialTheme.typography.labelMedium,
+            color = DelernenColors.Text3
+        )
+        Spacer(Modifier.height(6.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            listOf(10, 20, 30, 50).forEach { v ->
+                FilterChip(
+                    selected = selected == v,
+                    onClick = { onSelect(v) },
+                    label = { Text("$v") }
+                )
+                Spacer(Modifier.width(6.dp))
+            }
+            OutlinedTextField(
+                value = text,
+                onValueChange = { text = it.filter { ch -> ch.isDigit() }.take(3) },
+                singleLine = true,
+                suffix = { Text("个", color = DelernenColors.Text3) },
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Number,
+                    imeAction = ImeAction.Done
+                ),
+                keyboardActions = KeyboardActions(onDone = { commit(); focusManager.clearFocus() }),
+                modifier = Modifier
+                    .weight(1f)
+                    .onFocusChanged { st ->
+                        if (focused && !st.isFocused) commit()
+                        focused = st.isFocused
+                    },
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = DelernenColors.Accent,
+                    unfocusedBorderColor = DelernenColors.Border,
+                    focusedTextColor = DelernenColors.Text,
+                    unfocusedTextColor = DelernenColors.Text
+                )
+            )
+        }
+        Text(
+            "可直接输入 1–500 的任意数字，输入完点其他地方即生效。",
+            style = MaterialTheme.typography.labelSmall,
             color = DelernenColors.Text3
         )
     }

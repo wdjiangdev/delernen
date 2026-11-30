@@ -7,6 +7,7 @@ import com.wdjiangdev.delernen.data.DataRepo
 import com.wdjiangdev.delernen.data.SrsCard
 import com.wdjiangdev.delernen.data.SrsSourceDef
 import com.wdjiangdev.delernen.data.db.SrsWord
+import com.wdjiangdev.delernen.data.sync.SyncEngine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -126,16 +127,35 @@ class MemorizeViewModel(app: Application) : AndroidViewModel(app) {
             withContext(Dispatchers.IO) { repo.selectedSources = cur }
             refreshStats()
         }
+        SyncEngine.noteLocalSrsChange()
     }
 
     fun setNewPerDay(v: Int) {
-        _newPerDay.value = v
-        viewModelScope.launch { repo.newPerDay = v }
+        val c = v.coerceIn(1, 500)
+        _newPerDay.value = c
+        viewModelScope.launch { repo.newPerDay = c }
+        SyncEngine.noteLocalSrsChange()
     }
 
     fun setOrder(v: String) {
         _order.value = v
         viewModelScope.launch { repo.order = v }
+        SyncEngine.noteLocalSrsChange()
+    }
+
+    /** 账号同步把远端数据写回本机后，重读设置与统计（背单词页正打开时调用）。 */
+    fun refreshFromStore() {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                _newPerDay.value = repo.newPerDay
+                _order.value = repo.order
+                val stored = repo.selectedSources
+                if (stored.isNotEmpty()) {
+                    _selectedSources.value = stored.filter { it in DataRepo.srsSourceIds }
+                }
+            }
+            refreshStats()
+        }
     }
 
     fun clearNotice() {
@@ -286,6 +306,7 @@ class MemorizeViewModel(app: Application) : AndroidViewModel(app) {
                 }
                 if (g == SrsRules.GRADE_FORGOT) sessForgot++
                 sessDone++
+                SyncEngine.noteLocalSrsChange()
 
                 if (idx + 1 >= _queue.value.size) {
                     finishSession()
@@ -337,6 +358,7 @@ class MemorizeViewModel(app: Application) : AndroidViewModel(app) {
                 _busy.value = false
             }
         }
+        SyncEngine.noteLocalSrsChange()
     }
 
     fun quitSession() {

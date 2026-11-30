@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import com.wdjiangdev.delernen.data.DataRepo
 import com.wdjiangdev.delernen.data.ThemeStore
 import com.wdjiangdev.delernen.data.WegProgress
+import com.wdjiangdev.delernen.data.sync.SyncEngine
 import com.wdjiangdev.delernen.nav.AppRoot
 import com.wdjiangdev.delernen.ui.theme.DelernenTheme
 import com.wdjiangdev.delernen.ui.theme.ThemeState
@@ -18,6 +19,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         DataRepo.init(applicationContext)
         WegProgress.init(applicationContext)
+        // 账号同步：注册 WegProgress 变更回调，已登录时启动同步一次
+        SyncEngine.init(applicationContext)
         // 主题偏好在首帧前读入（默认蓝色），避免启动时闪一下另一套配色
         ThemeState.light = ThemeStore.isLight(applicationContext)
         DwAudio.init(applicationContext)

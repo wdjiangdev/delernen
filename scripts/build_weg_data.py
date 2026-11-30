@@ -89,6 +89,7 @@ def main() -> int:
                 mv = mp4_verified[level][str(f["n"])]
                 folgen.append({
                     "n": f["n"], "t": f["t"], "d": f["d"],
+                    "vtt": vm.get("vtt", ""),
                     "yt": ids[folge_idx(level, f["n"])],
                     "dw": vm["hls"] if vv.get("hls") else "",
                     "dwUt": vm["hlsUt"] if (vm.get("hlsUt") and vv.get("ut")) else "",
