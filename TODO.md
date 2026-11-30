@@ -2,11 +2,12 @@
 
 更新：2026-11-30。根目录文件不发布到网站，只进仓库。
 
-## 1. DW 视频源字幕不显示（全部 56 课）— 已修复（2026-11-30，f459301）
+## 1. DW 视频源字幕不显示（全部 56 课）— 已修复（根因修法，2026-11-30 全站）
 
-- 修法：走上面第 ② 条稳妥方案里的浮层路线。页面自己 fetch VTT 文本、解析 cues（parseVtt），按播放进度把当前句画在视频画面底部的浮层（#ccOverlay）上，不再依赖浏览器 `<track>` 渲染；原 track 保留但永不 showing，防双字幕。「字幕：开/关」开关改控浮层。
-- 验证：56 页新脚本逐页一致、JS 语法检查通过；2026-11-30 云浏览器打开公网 a1-01 实测：DW 直连 Folge 1 播放约 15 秒时浮层显示德语字幕（黑底白字），关字幕消失、再开恢复。
-- 备注：仓库里没有 generate.py/generate2.py/apply_dw_audio.py，56 页是独立 HTML、共享脚本段逐字一致，本次用精确字符串批量替换 56 页完成。
+- 根因：课页 markup 里 `<track ... default>` 没有 src。带 default 的轨道在页面解析时就被置 showing 并立即尝试加载，空 src 使其 readyState 当场锁死 ERROR(3)；之后旧代码 fetch 回字幕再 setAttribute('src', blob) + 置 showing，Chrome 不会重新加载这条已锁死的轨道，cues 恒 0。无头 Chromium 实测 + 对照实验（去 default / 新建轨道 / 摘除已有 src 后重设 / 换新元素均可正常加载 19–21 条 cues；反复切 mode 无效）已证实。
+- 修法：56 页全部去掉 track 的 default 属性、恢复原生 track 渲染（fetch→blob→track 旧链路不变），浮层方案（f459301）已撤除。a1-01 先行试修（5a57bd5），其余 55 页随后跟进。
+- 验证：56 页 setTrack/toggleCc 逐页一致、JS 语法检查通过；无头 Chromium 实测 a1-06：轨道 readyState=2、21 条 cues，播放到 11.2 秒时 activeCues 为第 1 条「– Nico?」，与时间轴吻合。
+- 备注：仓库里没有 generate.py/generate2.py/apply_dw_audio.py，56 页是独立 HTML、共享脚本段逐字一致，用精确字符串批量替换完成。
 
 ## 2. a2-06 视频内容对不上（用户 2026-11-29 19:30 报）
 
