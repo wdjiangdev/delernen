@@ -281,7 +281,14 @@ function toggleCc(){
   if(tr&&tr.track)tr.track.mode=(_ccOn&&_dwShow)?'showing':'disabled';
 }
 function setTrack(v,e,tier){
-  var tr=document.getElementById('dwTrack');if(!tr)return;
+  // A track element that has already been through a load cycle will not load
+  // again when its src is replaced (Chrome latches it to ERROR), which is why
+  // only the first episode of each lesson ever showed subtitles. Always hand
+  // the new episode a fresh track element with no load history.
+  var oldTr=document.getElementById('dwTrack');if(!oldTr)return;
+  var tr=document.createElement('track');
+  tr.id='dwTrack';tr.kind='subtitles';tr.label='Deutsch';tr.srclang='de';
+  oldTr.replaceWith(tr);
   var show=!tier.ut&&!!(e&&e.vtt);
   _dwShow=show;
   var cc=document.getElementById('ccToggle');if(cc)cc.style.display=show?'':'none';

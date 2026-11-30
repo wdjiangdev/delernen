@@ -6,6 +6,7 @@
 
 - 根因：课页 markup 里 `<track ... default>` 没有 src。带 default 的轨道在页面解析时就被置 showing 并立即尝试加载，空 src 使其 readyState 当场锁死 ERROR(3)；之后旧代码 fetch 回字幕再 setAttribute('src', blob) + 置 showing，Chrome 不会重新加载这条已锁死的轨道，cues 恒 0。无头 Chromium 实测 + 对照实验（去 default / 新建轨道 / 摘除已有 src 后重设 / 换新元素均可正常加载 19–21 条 cues；反复切 mode 无效）已证实。
 - 修法：56 页全部去掉 track 的 default 属性、恢复原生 track 渲染（fetch→blob→track 旧链路不变），浮层方案（f459301）已撤除。a1-01 先行试修（5a57bd5），其余 55 页随后跟进。
+- 后续（2026-11-30 晚，用户复报并定位）：去掉 default 后只有每课第一集有字幕、切集即无——同一类锁死在切集路径上：轨道元素已成功加载过一次后，再 setAttribute 换 src，Chrome 同样锁死 ERROR、cues 归 0（a1-02 实测：Folge 9 正常 19 条，切 Folge 10 后 readyState=3、cues=0）。修法：setTrack 每次都换一个全新的 track 元素（无加载历史）再走原链路；无头实测 F9→F10→F9 来回切均正常（19/24/19 条 cues）。
 - 验证：56 页 setTrack/toggleCc 逐页一致、JS 语法检查通过；无头 Chromium 实测 a1-06：轨道 readyState=2、21 条 cues，播放到 11.2 秒时 activeCues 为第 1 条「– Nico?」，与时间轴吻合。
 - 备注：仓库里没有 generate.py/generate2.py/apply_dw_audio.py，56 页是独立 HTML、共享脚本段逐字一致，用精确字符串批量替换完成。
 
