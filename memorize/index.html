@@ -278,6 +278,15 @@ document.getElementById('newPerDay').addEventListener('change',function(){
 });
 document.getElementById('order').value=store.order;
 document.getElementById('order').addEventListener('change',function(){store.order=this.value;saveStore();});
+window.addEventListener('sync-remote',function(){
+  if(!document.getElementById('vSetup').classList.contains('on'))return;
+  store=loadStore();
+  if(store.sel)selSources=store.sel;
+  document.getElementById('newPerDay').value=String(store.newPerDay);
+  document.getElementById('order').value=store.order;
+  refreshStats();preloadStats();
+});
+
 
 /* 当前词表里的 key 集合（词库加载后才有）；统计只算集合里的，孤立 key（已删词条）不计入 */
 var keySets={};
@@ -507,5 +516,6 @@ window.clearProgress=function(){if(confirm('确定清空所有背单词进度吗
 })();
 </script>
 <script src="/pwa.js"></script>
+<script src="../sync.js"></script>
 </body>
 </html>

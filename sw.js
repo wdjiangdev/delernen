@@ -29,6 +29,7 @@ self.addEventListener('fetch',function(e){
   var url=new URL(req.url);
   if(url.origin!==self.location.origin)return;
   if(url.pathname==='/sw.js')return;
+  if(url.pathname.indexOf('/api/')===0)return;
   // 导航到 /kurs/a1 这类地址：直接 301 到 /kurs/a1/，让地址栏带上斜杠，页面里的相对路径（fetch('x.json')）才能解析对；
   // 也避开“fetch 跟随 301 后拿 redirected 响应回应导航请求”在 Chrome/Safari 上报网络错误的问题。
   if(req.mode==='navigate'&&isDirNoSlash(url.pathname)){
