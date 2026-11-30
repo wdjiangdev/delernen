@@ -210,6 +210,9 @@ private fun VideoSection(les: WegLesson) {
     var videoSrc by remember { mutableStateOf(WegProgress.videoSrc()) }
     // DW 直连模式的字幕轨开关（VTT 外挂字幕；字幕版源自带烧录字幕，不受此开关影响）
     var ccOn by remember(les.level, les.num) { mutableStateOf(true) }
+    // 字幕轨拉取失败过：降级为无字幕播放（字幕文件在部分网络拉不到时，ExoPlayer 会把
+    // 外挂字幕的加载错误上报为播放错误、拖垮整个视频；2026-11-30 真机实测）
+    var subFailed by remember(les.level, les.num) { mutableStateOf(false) }
 
     val player = remember(les.level, les.num) { ExoPlayer.Builder(context).build() }
     DisposableEffect(player) { onDispose { player.release() } }
@@ -238,7 +241,7 @@ private fun VideoSection(les: WegLesson) {
         errorMsg = null
         val f = current
         val builder = MediaItem.Builder().setUri(url)
-        if (ccOn && !useUt && f != null && f.vtt.isNotBlank()) {
+        if (ccOn && !useUt && !subFailed && f != null && f.vtt.isNotBlank()) {
             builder.setSubtitleConfigurations(
                 listOf(
                     MediaItem.SubtitleConfiguration.Builder(android.net.Uri.parse(f.vtt))
@@ -257,7 +260,11 @@ private fun VideoSection(les: WegLesson) {
     DisposableEffect(player) {
         val listener = object : Player.Listener {
             override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
-                if (stage == 0) {
+                if (ccOn && !useUt && !subFailed && current?.vtt?.isNotBlank() == true) {
+                    // 先怀疑字幕轨：去掉字幕、同源同进度重播，视频本身能播就不要报错
+                    subFailed = true
+                    load(player.currentPosition)
+                } else if (stage == 0) {
                     stage = 1
                     load(player.currentPosition)
                 } else {
@@ -271,6 +278,7 @@ private fun VideoSection(les: WegLesson) {
 
     LaunchedEffect(current) {
         stage = 0
+        subFailed = false
         load(0L)
     }
     LaunchedEffect(videoSrc) {
@@ -330,7 +338,18 @@ private fun VideoSection(les: WegLesson) {
                         update = { wv ->
                             if (wv.tag != ytId) {
                                 wv.tag = ytId
-                                wv.loadUrl("https://www.youtube.com/embed/$ytId?rel=0")
+                                // 直接 loadUrl 嵌 YouTube 会报 Error 153（无 Referer/源）；
+                                // 用自家站点作 base URL 生成 iframe 页，口径与网页版嵌入一致
+                                val html = "<html><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
+                                    "<style>html,body{margin:0;padding:0;background:#000;height:100%}iframe{border:0;width:100%;height:100%}</style></head>" +
+                                    "<body><iframe src=\"https://www.youtube.com/embed/$ytId?rel=0&playsinline=1\" allowfullscreen allow=\"autoplay;encrypted-media;picture-in-picture\"></iframe></body></html>"
+                                wv.loadDataWithBaseURL(
+                                    "https://delernen.6668800.xyz/",
+                                    html,
+                                    "text/html",
+                                    "utf-8",
+                                    null
+                                )
                             }
                         },
                         modifier = Modifier.fillMaxSize()
@@ -426,10 +445,18 @@ private fun VideoSection(les: WegLesson) {
             Spacer(Modifier.width(12.dp))
             FilterChip(
                 selected = ccOn,
-                onClick = { ccOn = !ccOn },
+                onClick = { ccOn = !ccOn; if (ccOn) subFailed = false },
                 label = { Text("字幕") }
             )
         }
+    }
+    if (subFailed && videoSrc == "dw") {
+        Text(
+            "本集字幕文件加载失败，先无字幕播放（视频本身正常）。",
+            style = MaterialTheme.typography.bodySmall,
+            color = DelernenColors.Orange,
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 2.dp)
+        )
     }
     Text(
         "两个视频源可切换：DW 直连在 App 内播放（带德语字幕轨），YouTube 为网页嵌入；点下面每集切换，其余内容离线可用。",
