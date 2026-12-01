@@ -294,6 +294,15 @@ private fun VideoSection(les: WegLesson) {
             return@LaunchedEffect
         }
         if (cuesFor == f.n && cues.isNotEmpty()) return@LaunchedEffect
+        // 优先用打包在 App 里的字幕（228 集全量，离线可用、不受手机网络对 static.dw.com 的限制）；
+        // 本地没有才走网络下载兜底
+        val local = DataRepo.subsFor(les.level, f.n)
+        if (local.isNotEmpty()) {
+            cues = local
+            cuesFor = f.n
+            subFailed = false
+            return@LaunchedEffect
+        }
         val loaded = withContext(Dispatchers.IO) { Subtitles.loadCues(context, f.vtt) }
         if (current == f) {
             if (loaded != null) {
@@ -367,23 +376,19 @@ private fun VideoSection(les: WegLesson) {
                             WebView(c).apply {
                                 settings.javaScriptEnabled = true
                                 settings.domStorageEnabled = true
+                                settings.mediaPlaybackRequiresUserGesture = false
                                 webViewClient = WebViewClient()
+                                webChromeClient = android.webkit.WebChromeClient()
                             }
                         },
                         update = { wv ->
                             if (wv.tag != ytId) {
                                 wv.tag = ytId
-                                // 直接 loadUrl 嵌 YouTube 会报 Error 153（无 Referer/源）；
-                                // 用自家站点作 base URL 生成 iframe 页，口径与网页版嵌入一致
-                                val html = "<html><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">" +
-                                    "<style>html,body{margin:0;padding:0;background:#000;height:100%}iframe{border:0;width:100%;height:100%}</style></head>" +
-                                    "<body><iframe src=\"https://www.youtube.com/embed/$ytId?rel=0&playsinline=1\" allowfullscreen allow=\"autoplay;encrypted-media;picture-in-picture\"></iframe></body></html>"
-                                wv.loadDataWithBaseURL(
-                                    "https://delernen.6668800.xyz/",
-                                    html,
-                                    "text/html",
-                                    "utf-8",
-                                    null
+                                // 直加载官方 embed 地址并带 Referer（无 Referer 会报 Error 153）；
+                                // 上一版 loadDataWithBaseURL 套 iframe 在真机上纯黑屏，改回直加载
+                                wv.loadUrl(
+                                    "https://www.youtube.com/embed/$ytId?rel=0&playsinline=1",
+                                    mapOf("Referer" to "https://delernen.6668800.xyz/")
                                 )
                             }
                         },
@@ -425,6 +430,30 @@ private fun VideoSection(les: WegLesson) {
                     CueOverlay(cueText, Modifier.align(Alignment.BottomCenter).padding(bottom = 44.dp))
                 }
             }
+        }
+    }
+    if (videoSrc == "yt") {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                "内嵌黑屏多半是当前网络到不了 YouTube，可直接打开看：",
+                style = MaterialTheme.typography.bodySmall,
+                color = DelernenColors.Text3,
+                modifier = Modifier.weight(1f)
+            )
+            OutlinedButton(onClick = {
+                val yt = current?.yt.orEmpty()
+                if (yt.isNotBlank()) {
+                    context.startActivity(
+                        android.content.Intent(
+                            android.content.Intent.ACTION_VIEW,
+                            android.net.Uri.parse("https://www.youtube.com/watch?v=$yt")
+                        )
+                    )
+                }
+            }) { Text("YouTube 打开") }
         }
     }
     Row(

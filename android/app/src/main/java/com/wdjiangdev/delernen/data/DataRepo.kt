@@ -328,6 +328,37 @@ object DataRepo {
     fun wegLesson(level: String, num: Int): WegLesson? =
         wegLessons.firstOrNull { it.level == level && it.num == num }
 
+    // ---------------- DW 字幕 cues（打包在 assets/data/subs.json，离线可用） ----------------
+
+    private val wegSubs: Map<String, List<com.wdjiangdev.delernen.util.Subtitles.Cue>> by lazy {
+        try {
+            val obj = JSONObject(loadJson("subs.json"))
+            val map = mutableMapOf<String, List<com.wdjiangdev.delernen.util.Subtitles.Cue>>()
+            val keys = obj.keys()
+            while (keys.hasNext()) {
+                val k = keys.next()
+                val arr = obj.getJSONArray(k)
+                val list = ArrayList<com.wdjiangdev.delernen.util.Subtitles.Cue>(arr.length())
+                for (i in 0 until arr.length()) {
+                    val c = arr.getJSONArray(i)
+                    list.add(
+                        com.wdjiangdev.delernen.util.Subtitles.Cue(
+                            c.getLong(0), c.getLong(1), c.getString(2)
+                        )
+                    )
+                }
+                map[k] = list
+            }
+            map
+        } catch (e: Exception) {
+            emptyMap()
+        }
+    }
+
+    /** 某集打包好的字幕 cues（键 "<level>-<folge n>"）；没有返回空列表。 */
+    fun subsFor(level: String, folgeN: Int): List<com.wdjiangdev.delernen.util.Subtitles.Cue> =
+        wegSubs["$level-$folgeN"] ?: emptyList()
+
     // ---------------- 背单词数据源归一化 ----------------
 
     /** 网站 memorize 的 SRS_SOURCES 等价物（不触发 JSON 解析，词数在首次 srsWords() 之后才准确）。 */
