@@ -196,7 +196,6 @@ private fun CandoSection(les: WegLesson) {
 
 // ---------------------------------------------------------------- 视频（DW 官方源 · 原生播放器）
 
-@Composable
 /** 自绘字幕条：半透明黑底白字，显示在视频底部控制条上方。 */
 @Composable
 private fun CueOverlay(text: String, modifier: Modifier = Modifier) {
@@ -212,6 +211,7 @@ private fun CueOverlay(text: String, modifier: Modifier = Modifier) {
     )
 }
 
+@Composable
 private fun VideoSection(les: WegLesson) {
     SectionHeader("🎬 视频（${les.folgen.size} 集，App 内播放）")
     val context = LocalContext.current
