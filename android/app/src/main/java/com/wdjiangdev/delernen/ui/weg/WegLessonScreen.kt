@@ -69,6 +69,7 @@ import com.wdjiangdev.delernen.ui.components.SectionHeader
 import com.wdjiangdev.delernen.ui.components.TtsIconButton
 import com.wdjiangdev.delernen.ui.theme.DelernenColors
 import com.wdjiangdev.delernen.util.DwAudio
+import com.wdjiangdev.delernen.util.Subtitles
 import com.wdjiangdev.delernen.util.TtsHelper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -213,6 +214,9 @@ private fun VideoSection(les: WegLesson) {
     // 字幕轨拉取失败过：降级为无字幕播放（字幕文件在部分网络拉不到时，ExoPlayer 会把
     // 外挂字幕的加载错误上报为播放错误、拖垮整个视频；2026-11-30 真机实测）
     var subFailed by remember(les.level, les.num) { mutableStateOf(false) }
+    // 清洗后的本地字幕文件（DW 原始 VTT 带网页专用设置，ExoPlayer 解析不了，须先经 Subtitles 清洗）
+    var subUri by remember(les.level, les.num) { mutableStateOf<android.net.Uri?>(null) }
+    var subFor by remember(les.level, les.num) { mutableStateOf<Int?>(null) }
 
     val player = remember(les.level, les.num) { ExoPlayer.Builder(context).build() }
     DisposableEffect(player) { onDispose { player.release() } }
@@ -241,10 +245,11 @@ private fun VideoSection(les: WegLesson) {
         errorMsg = null
         val f = current
         val builder = MediaItem.Builder().setUri(url)
-        if (ccOn && !useUt && !subFailed && f != null && f.vtt.isNotBlank()) {
+        val su = subUri
+        if (ccOn && !useUt && !subFailed && su != null && f != null && subFor == f.n) {
             builder.setSubtitleConfigurations(
                 listOf(
-                    MediaItem.SubtitleConfiguration.Builder(android.net.Uri.parse(f.vtt))
+                    MediaItem.SubtitleConfiguration.Builder(su)
                         .setMimeType(MimeTypes.TEXT_VTT)
                         .setLanguage("de")
                         .setSelectionFlags(C.SELECTION_FLAG_DEFAULT)
@@ -283,6 +288,22 @@ private fun VideoSection(les: WegLesson) {
     }
     LaunchedEffect(videoSrc) {
         if (videoSrc == "yt") player.pause()
+    }
+    // 字幕预备：下载 DW 原始 VTT → 清洗成本地文件 → 备好后带字幕重载（保留进度）
+    LaunchedEffect(current, ccOn, useUt, videoSrc) {
+        val f = current ?: return@LaunchedEffect
+        if (videoSrc != "dw" || !ccOn || useUt || f.vtt.isBlank()) return@LaunchedEffect
+        if (subFor == f.n && subUri != null) return@LaunchedEffect
+        val uri = withContext(Dispatchers.IO) { Subtitles.prepare(context, f.vtt) }
+        if (uri != null) {
+            if (current == f) {
+                subUri = uri
+                subFor = f.n
+                load(player.currentPosition)
+            }
+        } else if (current == f) {
+            subFailed = true
+        }
     }
     val settingsSeen = remember { mutableStateOf(false) }
     LaunchedEffect(useUt, hdQuality, ccOn) {

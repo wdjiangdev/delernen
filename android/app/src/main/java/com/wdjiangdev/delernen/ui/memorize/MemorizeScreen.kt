@@ -187,6 +187,22 @@ private fun SetupView(vm: MemorizeViewModel) {
 
         Spacer(Modifier.height(16.dp))
         AccountSection(vm)
+
+        Spacer(Modifier.height(16.dp))
+        val pkgVer = remember {
+            try {
+                context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: ""
+            } catch (e: Exception) {
+                ""
+            }
+        }
+        Text(
+            "delernen 版本 $pkgVer",
+            style = MaterialTheme.typography.labelSmall,
+            color = DelernenColors.Text3,
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+        )
     }
 }
 
