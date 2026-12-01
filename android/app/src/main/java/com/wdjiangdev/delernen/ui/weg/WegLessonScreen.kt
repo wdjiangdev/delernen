@@ -434,7 +434,7 @@ private fun VideoSection(les: WegLesson) {
             Box(Modifier.fillMaxSize().background(Color.Black)) {
                 AndroidView(factory = { playerView }, modifier = Modifier.fillMaxSize())
                 if (cueText.isNotBlank()) {
-                    CueOverlay(cueText, Modifier.align(Alignment.BottomCenter).padding(bottom = 64.dp))
+                    CueOverlay(cueText, Modifier.align(Alignment.BottomCenter).padding(bottom = 24.dp))
                 }
             }
         }
@@ -472,7 +472,7 @@ private fun VideoSection(les: WegLesson) {
             } else {
                 AndroidView(factory = { playerView }, modifier = Modifier.fillMaxSize())
                 if (videoSrc == "dw" && cueText.isNotBlank()) {
-                    CueOverlay(cueText, Modifier.align(Alignment.BottomCenter).padding(bottom = 44.dp))
+                    CueOverlay(cueText, Modifier.align(Alignment.BottomCenter).padding(bottom = 10.dp))
                 }
             }
         }
