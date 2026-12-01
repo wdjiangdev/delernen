@@ -16,7 +16,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -25,7 +24,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.wdjiangdev.delernen.data.srs.MemorizeViewModel
 import com.wdjiangdev.delernen.data.sync.SyncEngine
 import com.wdjiangdev.delernen.ui.components.CardSurface
 import com.wdjiangdev.delernen.ui.theme.DelernenColors
@@ -33,14 +31,10 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/** 背单词设置页底部的「账号同步」卡片：登录/注册/立即同步/退出。同步完成后刷新背单词页的设置与统计。 */
+/** 「账号同步」卡片：登录/注册/立即同步/退出（账号页签专用）。 */
 @Composable
-fun AccountSection(vm: MemorizeViewModel) {
+fun AccountSection() {
     val state by SyncEngine.state.collectAsStateWithLifecycle()
-
-    LaunchedEffect(state.lastSync) {
-        if (state.lastSync > 0) vm.refreshFromStore()
-    }
 
     CardSurface(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
