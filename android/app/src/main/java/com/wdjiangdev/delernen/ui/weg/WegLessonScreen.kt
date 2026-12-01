@@ -270,7 +270,7 @@ private fun VideoSection(les: WegLesson) {
                     stage = 1
                     load(player.currentPosition)
                 } else {
-                    errorMsg = "视频加载失败：当前网络访问不到 DW 的视频源（可先看其他内容，或用 YouTube 打开）"
+                    errorMsg = "视频加载失败：当前网络访问不到 DW 的视频源（可先看其他内容）"
                 }
             }
         }
@@ -410,18 +410,6 @@ private fun VideoSection(les: WegLesson) {
                     Spacer(Modifier.height(10.dp))
                     Row {
                         Button(onClick = { stage = 0; load(0L) }) { Text("重试") }
-                        Spacer(Modifier.width(10.dp))
-                        OutlinedButton(onClick = {
-                            val yt = current?.yt.orEmpty()
-                            if (yt.isNotBlank()) {
-                                context.startActivity(
-                                    android.content.Intent(
-                                        android.content.Intent.ACTION_VIEW,
-                                        android.net.Uri.parse("https://www.youtube.com/watch?v=$yt")
-                                    )
-                                )
-                            }
-                        }) { Text("YouTube 打开") }
                     }
                 }
             } else {
@@ -430,30 +418,6 @@ private fun VideoSection(les: WegLesson) {
                     CueOverlay(cueText, Modifier.align(Alignment.BottomCenter).padding(bottom = 44.dp))
                 }
             }
-        }
-    }
-    if (videoSrc == "yt") {
-        Row(
-            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                "内嵌黑屏多半是当前网络到不了 YouTube，可直接打开看：",
-                style = MaterialTheme.typography.bodySmall,
-                color = DelernenColors.Text3,
-                modifier = Modifier.weight(1f)
-            )
-            OutlinedButton(onClick = {
-                val yt = current?.yt.orEmpty()
-                if (yt.isNotBlank()) {
-                    context.startActivity(
-                        android.content.Intent(
-                            android.content.Intent.ACTION_VIEW,
-                            android.net.Uri.parse("https://www.youtube.com/watch?v=$yt")
-                        )
-                    )
-                }
-            }) { Text("YouTube 打开") }
         }
     }
     Row(
