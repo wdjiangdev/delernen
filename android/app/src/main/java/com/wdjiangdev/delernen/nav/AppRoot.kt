@@ -21,7 +21,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.path
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -56,6 +59,33 @@ private val TOP_LEVEL =
 
 private data class TabItem(val route: String, val label: String, val icon: ImageVector)
 
+/** 账号图标：Material person 轮廓自绘（本工程 material-icons 只有裁剪集，无 Person/AccountCircle）。 */
+private val AccountIcon: ImageVector by lazy {
+    ImageVector.Builder(
+        name = "Account",
+        defaultWidth = 24.dp,
+        defaultHeight = 24.dp,
+        viewportWidth = 24f,
+        viewportHeight = 24f
+    ).apply {
+        path(fill = SolidColor(Color.Black)) {
+            moveTo(12f, 12f)
+            curveTo(14.21f, 12f, 16f, 10.21f, 16f, 8f)
+            curveTo(16f, 5.79f, 14.21f, 4f, 12f, 4f)
+            curveTo(9.79f, 4f, 8f, 5.79f, 8f, 8f)
+            curveTo(8f, 10.21f, 9.79f, 12f, 12f, 12f)
+            close()
+            moveTo(12f, 14f)
+            curveTo(9.33f, 14f, 4f, 15.34f, 4f, 18f)
+            verticalLineTo(20f)
+            horizontalLineTo(20f)
+            verticalLineTo(18f)
+            curveTo(20f, 15.34f, 14.67f, 14f, 12f, 14f)
+            close()
+        }
+    }.build()
+}
+
 private val tabs = listOf(
     TabItem(SCREEN_STAR, "星图", Icons.Default.Star),
     TabItem(SCREEN_VOCAB, "词表", Icons.Default.FormatListBulleted),
@@ -63,7 +93,7 @@ private val tabs = listOf(
     TabItem(SCREEN_COURSE, "课程", Icons.Default.MenuBook),
     TabItem(SCREEN_WEG, "加速课", Icons.Default.PlayCircleFilled),
     TabItem(SCREEN_NOTES, "笔记", Icons.Default.Description),
-    TabItem(SCREEN_ACCOUNT, "账号", Icons.Default.AccountCircle)
+    TabItem(SCREEN_ACCOUNT, "账号", AccountIcon)
 )
 
 @OptIn(ExperimentalLayoutApi::class)
