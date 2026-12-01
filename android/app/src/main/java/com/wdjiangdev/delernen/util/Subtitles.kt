@@ -58,7 +58,7 @@ object Subtitles {
     /** 只保留标准 cue：去掉 STYLE/REGION/NOTE 块、时间轴上的 region/align 等设置、文本里的 HTML 标签。 */
     fun clean(raw: String): String {
         val text = raw.replace("\r\n", "\n").replace('\r', '\n')
-        val blocks = text.split(Regex("\n\s*\n"))
+        val blocks = text.split(Regex("""\n\s*\n"""))
         val out = mutableListOf("WEBVTT")
         val tagRe = Regex("<[^>]+>")
         val tsRe = Regex("""^(\d{2}:\d{2}:\d{2}\.\d{3})\s+-->\s+(\d{2}:\d{2}:\d{2}\.\d{3}).*$""")
