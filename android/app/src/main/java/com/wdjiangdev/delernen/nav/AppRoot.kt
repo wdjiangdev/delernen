@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -92,7 +93,7 @@ private val tabs = listOf(
     TabItem(SCREEN_VOCAB, "词表", Icons.Default.FormatListBulleted),
     TabItem(SCREEN_MEMORIZE, "背单词", Icons.Default.Memory),
     TabItem(SCREEN_COURSE, "课程", Icons.Default.MenuBook),
-    TabItem(SCREEN_WEG, "加速课", Icons.Default.PlayCircleFilled),
+    TabItem(SCREEN_WEG, "加速", Icons.Default.PlayCircleFilled),
     TabItem(SCREEN_NOTES, "笔记", Icons.Default.Description),
     TabItem(SCREEN_ACCOUNT, "账号", AccountIcon)
 )
@@ -127,7 +128,7 @@ fun AppRoot() {
                                 }
                             },
                             icon = { Icon(tab.icon, contentDescription = tab.label) },
-                            label = { Text(tab.label) },
+                            label = { Text(tab.label, maxLines = 1, softWrap = false, fontSize = 11.sp) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = DelernenColors.Accent2,
                                 selectedTextColor = DelernenColors.Accent2,

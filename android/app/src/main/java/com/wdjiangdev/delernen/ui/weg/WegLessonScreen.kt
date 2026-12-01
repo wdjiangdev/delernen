@@ -197,6 +197,21 @@ private fun CandoSection(les: WegLesson) {
 // ---------------------------------------------------------------- 视频（DW 官方源 · 原生播放器）
 
 @Composable
+/** 自绘字幕条：半透明黑底白字，显示在视频底部控制条上方。 */
+@Composable
+private fun CueOverlay(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text,
+        color = Color.White,
+        style = MaterialTheme.typography.bodyMedium,
+        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+        modifier = modifier
+            .padding(horizontal = 16.dp)
+            .background(Color.Black.copy(alpha = 0.65f), MaterialTheme.shapes.small)
+            .padding(horizontal = 10.dp, vertical = 4.dp)
+    )
+}
+
 private fun VideoSection(les: WegLesson) {
     SectionHeader("🎬 视频（${les.folgen.size} 集，App 内播放）")
     val context = LocalContext.current
@@ -211,12 +226,12 @@ private fun VideoSection(les: WegLesson) {
     var videoSrc by remember { mutableStateOf(WegProgress.videoSrc()) }
     // DW 直连模式的字幕轨开关（VTT 外挂字幕；字幕版源自带烧录字幕，不受此开关影响）
     var ccOn by remember(les.level, les.num) { mutableStateOf(true) }
-    // 字幕轨拉取失败过：降级为无字幕播放（字幕文件在部分网络拉不到时，ExoPlayer 会把
-    // 外挂字幕的加载错误上报为播放错误、拖垮整个视频；2026-11-30 真机实测）
+    // 字幕加载失败过（只影响字幕叠加层，视频照常播放）
     var subFailed by remember(les.level, les.num) { mutableStateOf(false) }
-    // 清洗后的本地字幕文件（DW 原始 VTT 带网页专用设置，ExoPlayer 解析不了，须先经 Subtitles 清洗）
-    var subUri by remember(les.level, les.num) { mutableStateOf<android.net.Uri?>(null) }
-    var subFor by remember(les.level, les.num) { mutableStateOf<Int?>(null) }
+    // 自绘字幕：清洗后的 cues + 当前应显示的文本（ExoPlayer 外挂轨在本机不可控，改自绘叠加层）
+    var cues by remember(les.level, les.num) { mutableStateOf<List<com.wdjiangdev.delernen.util.Subtitles.Cue>>(emptyList()) }
+    var cuesFor by remember(les.level, les.num) { mutableStateOf<Int?>(null) }
+    var cueText by remember(les.level, les.num) { mutableStateOf("") }
 
     val player = remember(les.level, les.num) { ExoPlayer.Builder(context).build() }
     DisposableEffect(player) { onDispose { player.release() } }
@@ -243,21 +258,7 @@ private fun VideoSection(les: WegLesson) {
             return
         }
         errorMsg = null
-        val f = current
-        val builder = MediaItem.Builder().setUri(url)
-        val su = subUri
-        if (ccOn && !useUt && !subFailed && su != null && f != null && subFor == f.n) {
-            builder.setSubtitleConfigurations(
-                listOf(
-                    MediaItem.SubtitleConfiguration.Builder(su)
-                        .setMimeType(MimeTypes.TEXT_VTT)
-                        .setLanguage("de")
-                        .setSelectionFlags(C.SELECTION_FLAG_DEFAULT)
-                        .build()
-                )
-            )
-        }
-        player.setMediaItem(builder.build())
+        player.setMediaItem(MediaItem.fromUri(url))
         player.prepare()
         if (posMs > 0) player.seekTo(posMs)
     }
@@ -265,11 +266,7 @@ private fun VideoSection(les: WegLesson) {
     DisposableEffect(player) {
         val listener = object : Player.Listener {
             override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
-                if (ccOn && !useUt && !subFailed && current?.vtt?.isNotBlank() == true) {
-                    // 先怀疑字幕轨：去掉字幕、同源同进度重播，视频本身能播就不要报错
-                    subFailed = true
-                    load(player.currentPosition)
-                } else if (stage == 0) {
+                if (stage == 0) {
                     stage = 1
                     load(player.currentPosition)
                 } else {
@@ -289,24 +286,39 @@ private fun VideoSection(les: WegLesson) {
     LaunchedEffect(videoSrc) {
         if (videoSrc == "yt") player.pause()
     }
-    // 字幕预备：下载 DW 原始 VTT → 清洗成本地文件 → 备好后带字幕重载（保留进度）
+    // 字幕预备：下载 DW 原始 VTT → 清洗 → 解析成 cues（自绘叠加层用，不再挂 ExoPlayer 字幕轨）
     LaunchedEffect(current, ccOn, useUt, videoSrc) {
         val f = current ?: return@LaunchedEffect
-        if (videoSrc != "dw" || !ccOn || useUt || f.vtt.isBlank()) return@LaunchedEffect
-        if (subFor == f.n && subUri != null) return@LaunchedEffect
-        val uri = withContext(Dispatchers.IO) { Subtitles.prepare(context, f.vtt) }
-        if (uri != null) {
-            if (current == f) {
-                subUri = uri
-                subFor = f.n
-                load(player.currentPosition)
+        if (videoSrc != "dw" || !ccOn || useUt || f.vtt.isBlank()) {
+            cueText = ""
+            return@LaunchedEffect
+        }
+        if (cuesFor == f.n && cues.isNotEmpty()) return@LaunchedEffect
+        val loaded = withContext(Dispatchers.IO) { Subtitles.loadCues(context, f.vtt) }
+        if (current == f) {
+            if (loaded != null) {
+                cues = loaded
+                cuesFor = f.n
+                subFailed = false
+            } else {
+                subFailed = true
             }
-        } else if (current == f) {
-            subFailed = true
+        }
+    }
+    // 字幕时钟：按播放进度挑当前 cue 显示到视频底部
+    LaunchedEffect(player, cues, ccOn, useUt, videoSrc) {
+        while (true) {
+            cueText = if (videoSrc == "dw" && ccOn && !useUt && cues.isNotEmpty()) {
+                val pos = player.currentPosition
+                cues.firstOrNull { pos >= it.startMs && pos < it.endMs }?.text ?: ""
+            } else {
+                ""
+            }
+            kotlinx.coroutines.delay(200)
         }
     }
     val settingsSeen = remember { mutableStateOf(false) }
-    LaunchedEffect(useUt, hdQuality, ccOn) {
+    LaunchedEffect(useUt, hdQuality) {
         // 首次组合不重复加载（切集 effect 已处理）；之后切换保留进度、回到 MP4 首选源
         if (settingsSeen.value) {
             stage = 0
@@ -330,10 +342,12 @@ private fun VideoSection(les: WegLesson) {
             onDismissRequest = { fullscreen = false },
             properties = DialogProperties(usePlatformDefaultWidth = false)
         ) {
-            AndroidView(
-                factory = { playerView },
-                modifier = Modifier.fillMaxSize().background(Color.Black)
-            )
+            Box(Modifier.fillMaxSize().background(Color.Black)) {
+                AndroidView(factory = { playerView }, modifier = Modifier.fillMaxSize())
+                if (cueText.isNotBlank()) {
+                    CueOverlay(cueText, Modifier.align(Alignment.BottomCenter).padding(bottom = 64.dp))
+                }
+            }
         }
     } else {
         Box(
@@ -407,6 +421,9 @@ private fun VideoSection(les: WegLesson) {
                 }
             } else {
                 AndroidView(factory = { playerView }, modifier = Modifier.fillMaxSize())
+                if (videoSrc == "dw" && cueText.isNotBlank()) {
+                    CueOverlay(cueText, Modifier.align(Alignment.BottomCenter).padding(bottom = 44.dp))
+                }
             }
         }
     }
@@ -480,7 +497,7 @@ private fun VideoSection(les: WegLesson) {
         )
     }
     Text(
-        "两个视频源可切换：DW 直连在 App 内播放（带德语字幕轨），YouTube 为网页嵌入；点下面每集切换，其余内容离线可用。",
+        "两个视频源可切换：DW 直连在 App 内播放（带德语字幕），YouTube 为网页嵌入；点下面每集切换，其余内容离线可用。",
         style = MaterialTheme.typography.bodySmall,
         color = DelernenColors.Text3,
         modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp)
