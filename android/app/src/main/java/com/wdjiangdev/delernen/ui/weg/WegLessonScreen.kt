@@ -52,6 +52,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import android.view.View
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.media3.common.C
@@ -346,6 +349,83 @@ private fun VideoSection(les: WegLesson) {
     }
     LaunchedEffect(playerView, player) { playerView.player = player }
 
+    // ---- YouTube 源：恢复 1.4 时代已验证的 WebView 实现（00f55cd） ----
+    // 要点：WebView 随课常驻；只放行 embed 自身导航（点 YouTube 标志等跳出动作一律拦下，不离开 App）；
+    // 不能直 loadUrl(embed)（无合法来源报 Error 153），要加载含 iframe 的页面并以网站域名为 baseURL；
+    // HTML 里绝不能出现 % 和 #（loadDataWithBaseURL 明文加载会解析坏 → 黑屏），样式不用百分比、颜色用命名色。
+    var ytFsView by remember { mutableStateOf<View?>(null) }
+    var ytFsCallback by remember { mutableStateOf<WebChromeClient.CustomViewCallback?>(null) }
+    val ytWebView = remember(les.level, les.num) {
+        WebView(context).apply {
+            settings.javaScriptEnabled = true
+            settings.domStorageEnabled = true
+            settings.mediaPlaybackRequiresUserGesture = false
+            webViewClient = object : WebViewClient() {
+                override fun shouldOverrideUrlLoading(
+                    view: WebView?,
+                    request: WebResourceRequest?
+                ): Boolean {
+                    val u = request?.url?.toString() ?: return false
+                    val allowed = u.contains("youtube.com/embed") ||
+                        u.contains("youtube-nocookie.com/embed") ||
+                        u.startsWith("about:blank")
+                    return !allowed
+                }
+            }
+            webChromeClient = object : WebChromeClient() {
+                override fun onShowCustomView(view: View?, callback: CustomViewCallback?) {
+                    ytFsView = view
+                    ytFsCallback = callback
+                }
+
+                override fun onHideCustomView() {
+                    ytFsView = null
+                    ytFsCallback = null
+                }
+            }
+        }
+    }
+    LaunchedEffect(current, videoSrc) {
+        if (videoSrc == "yt") {
+            val ytId = current?.yt.orEmpty()
+            if (ytId.isNotBlank()) {
+                val html = "<!DOCTYPE html><html><head>" +
+                    "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
+                    "<style>html,body{margin:0;padding:0;background:black}" +
+                    "iframe{position:absolute;inset:0;border:0}</style>" +
+                    "</head><body><iframe src=\"https://www.youtube.com/embed/$ytId" +
+                    "?rel=0&playsinline=1\" allow=\"autoplay; encrypted-media; picture-in-picture\" " +
+                    "allowfullscreen></iframe></body></html>"
+                ytWebView.loadDataWithBaseURL(
+                    "https://delernen.6668800.xyz/", html, "text/html", "utf-8", null
+                )
+            }
+        }
+    }
+    DisposableEffect(ytWebView) {
+        onDispose {
+            ytWebView.stopLoading()
+            ytWebView.loadUrl("about:blank")
+            ytWebView.destroy()
+        }
+    }
+    val ytFs = ytFsView
+    if (videoSrc == "yt" && ytFs != null) {
+        Dialog(
+            onDismissRequest = {
+                ytFsCallback?.onCustomViewHidden()
+                ytFsView = null
+                ytFsCallback = null
+            },
+            properties = DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            AndroidView(
+                factory = { ytFs },
+                modifier = Modifier.fillMaxSize().background(Color.Black)
+            )
+        }
+    }
+
     if (fullscreen && videoSrc == "dw") {
         Dialog(
             onDismissRequest = { fullscreen = false },
@@ -369,31 +449,8 @@ private fun VideoSection(les: WegLesson) {
             contentAlignment = Alignment.Center
         ) {
             if (videoSrc == "yt") {
-                val ytId = current?.yt.orEmpty()
-                if (ytId.isNotBlank()) {
-                    AndroidView(
-                        factory = { c ->
-                            WebView(c).apply {
-                                settings.javaScriptEnabled = true
-                                settings.domStorageEnabled = true
-                                settings.mediaPlaybackRequiresUserGesture = false
-                                webViewClient = WebViewClient()
-                                webChromeClient = android.webkit.WebChromeClient()
-                            }
-                        },
-                        update = { wv ->
-                            if (wv.tag != ytId) {
-                                wv.tag = ytId
-                                // 直加载官方 embed 地址并带 Referer（无 Referer 会报 Error 153）；
-                                // 上一版 loadDataWithBaseURL 套 iframe 在真机上纯黑屏，改回直加载
-                                wv.loadUrl(
-                                    "https://www.youtube.com/embed/$ytId?rel=0&playsinline=1",
-                                    mapOf("Referer" to "https://delernen.6668800.xyz/")
-                                )
-                            }
-                        },
-                        modifier = Modifier.fillMaxSize()
-                    )
+                if (current?.yt.orEmpty().isNotBlank()) {
+                    AndroidView(factory = { ytWebView }, modifier = Modifier.fillMaxSize())
                 } else {
                     Text("本集没有 YouTube 源", color = Color.White)
                 }
