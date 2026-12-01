@@ -63,7 +63,7 @@ private val tabs = listOf(
     TabItem(SCREEN_COURSE, "课程", Icons.Default.MenuBook),
     TabItem(SCREEN_WEG, "加速课", Icons.Default.PlayCircleFilled),
     TabItem(SCREEN_NOTES, "笔记", Icons.Default.Description),
-    TabItem(SCREEN_ACCOUNT, "账号", Icons.Default.Person)
+    TabItem(SCREEN_ACCOUNT, "账号", Icons.Default.AccountCircle)
 )
 
 @OptIn(ExperimentalLayoutApi::class)
