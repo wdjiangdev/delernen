@@ -78,7 +78,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * 加速课课详情（路由 weg/{level}/{num}），与网页端课页同结构：
+ * DW课详情（路由 weg/{level}/{num}），与网页端课页同结构：
  * 目标 → 视频（ExoPlayer 播 DW 官方 HLS 直源，App 内播放）→ 核心句型（可朗读/连读）→
  * 对话（可朗读/连读）→ 语法卡（纯文本）→ 核心词（可朗读）→ 自测（点选判分）→
  * 口语任务 → 标记学完（WegProgress 持久化）。除视频外全部内容离线。
@@ -103,7 +103,7 @@ fun WegLessonScreen(level: String, num: Int, onBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(lesson?.let { "第 ${it.num} 课 · ${it.thema}" } ?: "加速课") },
+                title = { Text(lesson?.let { "第 ${it.num} 课 · ${it.thema}" } ?: "DW课") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "返回")

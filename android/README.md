@@ -64,9 +64,11 @@ android/app/src/main/java/com/wdjiangdev/delernen/
 │   ├── star/                  # 页签 1 星图（StarMapScreen / StarVerbScreen）
 │   ├── vocab/                 # 页签 2 词表
 │   ├── memorize/              # 页签 3 背单词（SRS）
-│   ├── course/                # 页签 4 课程列表 + 详情/跟读（本目录）
-│   ├── weg/                   # 页签 5 加速课（WegScreen 课列表 / WegLessonScreen 课详情：句型/对话/语法/核心词/自测/口语，视频 ExoPlayer 播 DW 直源）
-│   ├── notes/                 # 页签 6 笔记列表 + 详情（本目录）
+│   ├── course/                # 参考模块的课程列表 + 详情/跟读（本目录）
+│   ├── reference/             # 页签 4 参考：课程（SharpLingo）/ 笔记（Alice）二合一，顶部切换
+│   ├── weg/                   # 页签 5 DW课（WegScreen 课列表 / WegLessonScreen 课详情：句型/对话/语法/核心词/自测/口语，视频 ExoPlayer 播 DW 直源）
+│   ├── notes/                 # 参考模块的笔记列表 + 详情（本目录）
+│   ├── account/               # 页签 6 账号（登录/注册/同步/原声发音一键缓存/版本号）
 │   ├── components/Common.kt   # 通用组件（CardSurface / SectionHeader / TtsIconButton / SegmentedRow / PosChip）
 │   └── theme/Theme.kt         # DelernenColors 深色配色（对齐网站 theme.css）
 └── util/                      # TtsHelper（德语 TTS）、DeText（词条文本工具）

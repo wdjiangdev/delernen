@@ -40,7 +40,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * 加速课页签：Nicos Weg 56 课（A1 18 / A2 19 / B1 19），与网页端 nicos/weg 同内容。
+ * DW课页签：Nicos Weg 56 课（A1 18 / A2 19 / B1 19），与网页端 nicos/weg 同内容。
  * 分级切换 + 每课一行（主题/中文/集数/学完标记），点行进 weg/{level}/{num}。
  * 「已学完」读 WegProgress（SharedPreferences）；用当前导航条目做 remember 键，
  * 从课详情返回时条目变化会触发重读，标记即时刷新。
@@ -60,7 +60,7 @@ fun WegScreen(navController: NavHostController) {
     val levelLessons = remember(lessons, level) { lessons.filter { it.level == level } }
     val doneCount = levelLessons.count { (it.level to it.num) in doneSet }
 
-    Scaffold(topBar = { TopAppBar(title = { Text("加速课 · Nicos Weg") }, actions = { ThemeToggleButton() }) }) { padding ->
+    Scaffold(topBar = { TopAppBar(title = { Text("DW课 · Nicos Weg") }, actions = { ThemeToggleButton() }) }) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             SegmentedRow(
                 options = listOf("A1", "A2", "B1"),

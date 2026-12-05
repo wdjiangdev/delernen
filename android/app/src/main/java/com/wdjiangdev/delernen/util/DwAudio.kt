@@ -2,12 +2,16 @@ package com.wdjiangdev.delernen.util
 
 import android.content.Context
 import android.media.MediaPlayer
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONObject
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.Locale
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * DW 原版单词录音（与网站同一批 Akamai mp3、同一张映射表 dw_audio.json）：
@@ -18,6 +22,21 @@ import java.util.concurrent.Executors
 object DwAudio {
     private const val BASE =
         "https://radiodownloaddw-a.akamaihd.net/Events/dwelle/deutschkurse/nicosweg/wortschatz/"
+
+    /** 一键缓存进度（账号页展示）。generation 每次开始/结束 +1，供界面刷新缓存统计。 */
+    data class PrecacheState(
+        val running: Boolean = false,
+        val done: Int = 0,
+        val total: Int = 0,
+        val downloaded: Int = 0,
+        val failed: Int = 0,
+        val generation: Int = 0
+    )
+
+    private val _precacheState = MutableStateFlow(PrecacheState())
+    val precacheState: StateFlow<PrecacheState> = _precacheState.asStateFlow()
+    private val precacheCancel = AtomicBoolean(false)
+    private var precacheThread: Thread? = null
 
     @Volatile
     private var appContext: Context? = null
@@ -69,6 +88,96 @@ object DwAudio {
 
     fun hasAudio(text: String): Boolean = audioMap()[dwKey(text)] != null
 
+    /** 原声文件总数（映射表去重后）。 */
+    fun totalAudioCount(): Int = audioMap().values.toSet().size
+
+    /** （总数，已缓存条数，占用字节）。只认映射表里的正式文件，.tmp 不计。 */
+    fun cacheStats(): Triple<Int, Int, Long> {
+        val names = audioMap().values.toSet()
+        val ctx = appContext ?: return Triple(names.size, 0, 0L)
+        val dir = File(ctx.cacheDir, "dw-audio")
+        var cached = 0
+        var bytes = 0L
+        if (dir.isDirectory) {
+            for (f in dir.listFiles().orEmpty()) {
+                if (f.isFile && !f.name.endsWith(".tmp") && f.name in names && f.length() > 0) {
+                    cached++
+                    bytes += f.length()
+                }
+            }
+        }
+        return Triple(names.size, cached, bytes)
+    }
+
+    /**
+     * 一键缓存：把映射表里全部原声文件下载到本地（已缓存的跳过），串行单线程、
+     * 与点读共用同一份缓存。进行中再次调用直接忽略；取消后保留已下载部分，下次继续补。
+     */
+    fun startPrecache() {
+        synchronized(this) {
+            if (_precacheState.value.running) return
+            val ctx = appContext ?: return
+            val files = audioMap().values.toSet()
+            precacheCancel.set(false)
+            _precacheState.value = PrecacheState(
+                running = true, total = files.size,
+                generation = _precacheState.value.generation + 1
+            )
+            precacheThread = Thread {
+                val dir = File(ctx.cacheDir, "dw-audio").apply { mkdirs() }
+                var done = 0
+                var downloaded = 0
+                var failed = 0
+                for (file in files) {
+                    if (precacheCancel.get()) break
+                    val local = File(dir, file)
+                    if (!local.exists() || local.length() == 0L) {
+                        if (fetchFile(file, dir, "$file.pc.tmp")) downloaded++ else failed++
+                    }
+                    done++
+                    val gen = _precacheState.value.generation
+                    _precacheState.value = PrecacheState(
+                        running = true, done = done, total = files.size,
+                        downloaded = downloaded, failed = failed, generation = gen
+                    )
+                }
+                _precacheState.value = PrecacheState(
+                    running = false, done = done, total = files.size,
+                    downloaded = downloaded, failed = failed,
+                    generation = _precacheState.value.generation + 1
+                )
+            }.also { it.start() }
+        }
+    }
+
+    fun cancelPrecache() {
+        precacheCancel.set(true)
+    }
+
+    /** 下载单个录音文件到缓存目录（先写 tmp、再原子改名）；成功返回 true。 */
+    private fun fetchFile(file: String, dir: File, tmpName: String): Boolean {
+        val local = File(dir, file)
+        if (local.exists() && local.length() > 0) return true
+        return try {
+            val tmp = File(dir, tmpName)
+            val conn = URL(BASE + file).openConnection() as HttpURLConnection
+            conn.connectTimeout = 10_000
+            conn.readTimeout = 10_000
+            conn.instanceFollowRedirects = true
+            conn.inputStream.use { input ->
+                tmp.outputStream().use { input.copyTo(it) }
+            }
+            if (!tmp.renameTo(local)) {
+                tmp.delete()
+                false
+            } else {
+                local.exists() && local.length() > 0
+            }
+        } catch (_: Exception) {
+            false
+        }
+    }
+
     /** 点读入口：DW 录音优先（缓存 → 下载），其余情况 TTS。 */
     fun speak(text: String, tts: TtsHelper) {
         val file = audioMap()[dwKey(text)]
@@ -81,24 +190,8 @@ object DwAudio {
         tts.stop()
         executor.execute {
             val dir = File(ctx.cacheDir, "dw-audio").apply { mkdirs() }
-            val local = File(dir, file)
-            if (!local.exists()) {
-                try {
-                    val tmp = File(dir, "$file.tmp")
-                    val conn = URL(BASE + file).openConnection() as HttpURLConnection
-                    conn.connectTimeout = 10_000
-                    conn.readTimeout = 10_000
-                    conn.instanceFollowRedirects = true
-                    conn.inputStream.use { input ->
-                        tmp.outputStream().use { input.copyTo(it) }
-                    }
-                    if (!tmp.renameTo(local)) tmp.delete()
-                } catch (_: Exception) {
-                    // 下载失败：下面走 TTS 兜底
-                }
-            }
-            if (local.exists() && local.length() > 0) {
-                play(local)
+            if (fetchFile(file, dir, "$file.tmp")) {
+                play(File(dir, file))
             } else {
                 tts.speak(text)
             }

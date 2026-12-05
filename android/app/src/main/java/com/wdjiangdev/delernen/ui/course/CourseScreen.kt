@@ -1,5 +1,4 @@
 package com.wdjiangdev.delernen.ui.course
-import com.wdjiangdev.delernen.ui.components.ThemeToggleButton
 
 import android.net.Uri
 import androidx.compose.foundation.layout.Box
@@ -13,11 +12,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -36,33 +32,31 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * 页签 4：课程列表。kurs.json 94 张语法卡按等级分组（A1→C1 保持教学顺序），
+ * 参考模块里的课程列表。kurs.json 94 张语法卡按等级分组（A1→C1 保持教学顺序），
  * 每行显示 num + 中文标题 + 德语标题 + 类别芯片，点行导航到 course/{num}。
+ * 内容整理自 SharpLingo 德语课程。
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CourseScreen(navController: NavHostController) {
+fun CourseListContent(navController: NavHostController, modifier: Modifier = Modifier) {
     val cards by produceState<List<KursCard>>(emptyList()) {
         value = withContext(Dispatchers.Default) { DataRepo.kursCards }
     }
     val grouped = remember(cards) { groupByLevel(cards) }
 
-    Scaffold(topBar = { TopAppBar(title = { Text("课程") }, actions = { ThemeToggleButton() }) }) { padding ->
-        if (cards.isEmpty()) {
-            Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                Text("暂无课程数据", color = DelernenColors.Text3)
-            }
-        } else {
-            LazyColumn(
-                contentPadding = PaddingValues(bottom = 24.dp),
-                modifier = Modifier.fillMaxSize().padding(padding)
-            ) {
-                grouped.forEach { (level, list) ->
-                    item { SectionHeader("$level（${list.size}）") }
-                    items(list, key = { it.num }) { c ->
-                        CourseRow(c) {
-                            navController.navigate("course/${Uri.encode(c.num)}")
-                        }
+    if (cards.isEmpty()) {
+        Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Text("暂无课程数据", color = DelernenColors.Text3)
+        }
+    } else {
+        LazyColumn(
+            contentPadding = PaddingValues(bottom = 24.dp),
+            modifier = modifier.fillMaxSize()
+        ) {
+            grouped.forEach { (level, list) ->
+                item { SectionHeader("$level（${list.size}）") }
+                items(list, key = { it.num }) { c ->
+                    CourseRow(c) {
+                        navController.navigate("course/${Uri.encode(c.num)}")
                     }
                 }
             }

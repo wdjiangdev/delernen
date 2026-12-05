@@ -39,6 +39,8 @@ fun AccountScreen() {
         ) {
             AccountSection()
             Spacer(Modifier.height(16.dp))
+            AudioCacheSection()
+            Spacer(Modifier.height(16.dp))
             Text(
                 "同步内容：背单词进度与设置（每天新词、出题顺序、词表范围、今日新词数）、" +
                     "加速课每课的「学完」标记。与网页版 delernen.6668800.xyz 同一账号、同一套数据，" +

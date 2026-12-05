@@ -1,5 +1,4 @@
 package com.wdjiangdev.delernen.ui.notes
-import com.wdjiangdev.delernen.ui.components.ThemeToggleButton
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,11 +11,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -34,33 +30,31 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * 页签 5：笔记列表。alice.json 17 篇按等级（A2/B1/C1）分组，显示标题；
+ * 参考模块里的笔记列表。alice.json 17 篇按等级（A2/B1/C1）分组，显示标题；
  * 点行导航到 note/{数组下标}——分组展示时保留 alice.json 原数组下标。
+ * 内容整理自 Alice Learn German 笔记。
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun NotesScreen(navController: NavHostController) {
+fun NotesListContent(navController: NavHostController, modifier: Modifier = Modifier) {
     val notes by produceState<List<AliceNote>>(emptyList()) {
         value = withContext(Dispatchers.Default) { DataRepo.aliceNotes }
     }
     val grouped = remember(notes) { groupByLevel(notes) }
 
-    Scaffold(topBar = { TopAppBar(title = { Text("笔记") }, actions = { ThemeToggleButton() }) }) { padding ->
-        if (notes.isEmpty()) {
-            Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                Text("暂无笔记数据", color = DelernenColors.Text3)
-            }
-        } else {
-            LazyColumn(
-                contentPadding = PaddingValues(bottom = 24.dp),
-                modifier = Modifier.fillMaxSize().padding(padding)
-            ) {
-                grouped.forEach { (level, list) ->
-                    item { SectionHeader("$level（${list.size}）") }
-                    items(list, key = { "note-${it.first}" }) { (idx, n) ->
-                        NoteRow(idx, n) {
-                            navController.navigate("note/$idx")
-                        }
+    if (notes.isEmpty()) {
+        Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Text("暂无笔记数据", color = DelernenColors.Text3)
+        }
+    } else {
+        LazyColumn(
+            contentPadding = PaddingValues(bottom = 24.dp),
+            modifier = modifier.fillMaxSize()
+        ) {
+            grouped.forEach { (level, list) ->
+                item { SectionHeader("$level（${list.size}）") }
+                items(list, key = { "note-${it.first}" }) { (idx, n) ->
+                    NoteRow(idx, n) {
+                        navController.navigate("note/$idx")
                     }
                 }
             }

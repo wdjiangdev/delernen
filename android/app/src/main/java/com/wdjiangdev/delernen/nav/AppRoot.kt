@@ -6,9 +6,8 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.FormatListBulleted
-import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.LibraryBooks
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.PlayCircleFilled
 import androidx.compose.material.icons.filled.Star
@@ -36,10 +35,9 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.wdjiangdev.delernen.ui.course.CourseDetailScreen
-import com.wdjiangdev.delernen.ui.course.CourseScreen
 import com.wdjiangdev.delernen.ui.memorize.MemorizeScreen
 import com.wdjiangdev.delernen.ui.notes.NoteDetailScreen
-import com.wdjiangdev.delernen.ui.notes.NotesScreen
+import com.wdjiangdev.delernen.ui.reference.ReferenceScreen
 import com.wdjiangdev.delernen.ui.star.StarMapScreen
 import com.wdjiangdev.delernen.ui.star.StarVerbScreen
 import com.wdjiangdev.delernen.ui.theme.DelernenColors
@@ -51,13 +49,12 @@ import com.wdjiangdev.delernen.ui.weg.WegScreen
 private const val SCREEN_STAR = "star"
 private const val SCREEN_VOCAB = "vocab"
 private const val SCREEN_MEMORIZE = "memorize"
-private const val SCREEN_COURSE = "course"
+private const val SCREEN_REF = "reference"
 private const val SCREEN_WEG = "weg"
-private const val SCREEN_NOTES = "notes"
 private const val SCREEN_ACCOUNT = "account"
 
 private val TOP_LEVEL =
-    setOf(SCREEN_STAR, SCREEN_VOCAB, SCREEN_MEMORIZE, SCREEN_COURSE, SCREEN_WEG, SCREEN_NOTES, SCREEN_ACCOUNT)
+    setOf(SCREEN_STAR, SCREEN_VOCAB, SCREEN_MEMORIZE, SCREEN_REF, SCREEN_WEG, SCREEN_ACCOUNT)
 
 private data class TabItem(val route: String, val label: String, val icon: ImageVector)
 
@@ -92,9 +89,8 @@ private val tabs = listOf(
     TabItem(SCREEN_STAR, "星图", Icons.Default.Star),
     TabItem(SCREEN_VOCAB, "词表", Icons.Default.FormatListBulleted),
     TabItem(SCREEN_MEMORIZE, "背单词", Icons.Default.Memory),
-    TabItem(SCREEN_COURSE, "课程", Icons.Default.MenuBook),
-    TabItem(SCREEN_WEG, "加速", Icons.Default.PlayCircleFilled),
-    TabItem(SCREEN_NOTES, "笔记", Icons.Default.Description),
+    TabItem(SCREEN_REF, "参考", Icons.Default.LibraryBooks),
+    TabItem(SCREEN_WEG, "DW课", Icons.Default.PlayCircleFilled),
     TabItem(SCREEN_ACCOUNT, "账号", AccountIcon)
 )
 
@@ -165,7 +161,7 @@ fun AppRoot() {
 
             composable(SCREEN_VOCAB) { VocabScreen() }
             composable(SCREEN_MEMORIZE) { MemorizeScreen() }
-            composable(SCREEN_COURSE) { CourseScreen(navController) }
+            composable(SCREEN_REF) { ReferenceScreen(navController) }
 
             composable(
                 "course/{num}",
@@ -193,7 +189,6 @@ fun AppRoot() {
                 )
             }
 
-            composable(SCREEN_NOTES) { NotesScreen(navController) }
             composable(SCREEN_ACCOUNT) { AccountScreen() }
 
             composable(
