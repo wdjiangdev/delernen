@@ -3,6 +3,7 @@ import com.wdjiangdev.delernen.ui.components.ThemeToggleButton
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -67,7 +68,7 @@ import com.wdjiangdev.delernen.ui.theme.DelernenColors
 import com.wdjiangdev.delernen.util.DeText
 import com.wdjiangdev.delernen.util.TtsHelper
 
-/** 页签 3：背单词。SRS 规则与网站 memorize 完全一致（见 SrsRules / MemorizeViewModel）。 */
+/** 页签 3：背单词。App 端 Anki 四档打分（见 SrsRules），与网站三档不再一致；同步只合并 box/dueAt。 */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MemorizeScreen() {
@@ -105,8 +106,9 @@ private fun SetupView(vm: MemorizeViewModel) {
             .padding(16.dp)
     ) {
         Text(
-            "艾宾浩斯间隔重复：记得 → 间隔拉长（20分钟 → 1天 → 3天 → 7天 → 15天 → 30天 → 60天）；" +
-                    "忘了 → 打回重学。每天先复习到期的，再学新词。进度保存在本机 Room。",
+            "Anki 式四档打分：重来（<1 分，本轮稍后重现）、困难（10 分钟后）、" +
+                    "良好（进入下一间隔，新词 1 天）、简单（跳一级，新词 5 天）。" +
+                    "每天先复习到期的，再学新词。进度保存在本机 Room。",
             style = MaterialTheme.typography.bodySmall,
             color = DelernenColors.Text3
         )
@@ -178,8 +180,8 @@ private fun SetupView(vm: MemorizeViewModel) {
 
         Spacer(Modifier.height(16.dp))
         Text(
-            "💡 三档自评：忘了 = 完全想不起来，打回重学；模糊 = 犹豫/猜对，维持当前进度再巩固一次；" +
-                    "记得 = 干脆答对，进入下一间隔。诚实打分效果最好。",
+            "💡 四档自评：重来 = 完全想不起来，1 分钟后本轮重现；困难 = 犹豫/猜对，10 分钟后再来；" +
+                    "良好 = 答对了，进下一间隔；简单 = 非常熟，跳一级。诚实打分效果最好。",
             style = MaterialTheme.typography.bodySmall,
             color = DelernenColors.Text3
         )
@@ -373,9 +375,22 @@ private fun StudyView(vm: MemorizeViewModel) {
     val flipped by vm.flipped.collectAsStateWithLifecycle()
     val canUndo by vm.canUndo.collectAsStateWithLifecycle()
     val busy by vm.busy.collectAsStateWithLifecycle()
+    val box by vm.currentBox.collectAsStateWithLifecycle()
     val card = vm.current
+    val options = remember(box) { SrsRules.gradeOptions(box) }
 
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
+    // 整片区域点按即显示释义（Anki 式）；卡片内发音按钮、打分按钮、底部按钮
+    // 各自消费点击，不会触发显示；显示后整片点按失效，只剩打分。
+    Column(
+        Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+            .clickable(
+                enabled = !flipped,
+                indication = null,
+                interactionSource = remember { MutableInteractionSource() }
+            ) { vm.reveal() }
+    ) {
         val progress = if (queue.isEmpty()) 0f else index.toFloat() / queue.size
         LinearProgressIndicator(
             progress = { progress },
@@ -391,16 +406,19 @@ private fun StudyView(vm: MemorizeViewModel) {
         )
 
         if (card != null) {
-            StudyCard(card, flipped, onFlip = { vm.flip() })
+            StudyCard(card, flipped)
         }
 
         Spacer(Modifier.weight(1f))
 
         if (flipped) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                GradeButton("忘了", DelernenColors.Red, enabled = !busy, onClick = { vm.grade(SrsRules.GRADE_FORGOT) })
-                GradeButton("模糊", DelernenColors.Orange, enabled = !busy, onClick = { vm.grade(SrsRules.GRADE_FUZZY) })
-                GradeButton("记得", DelernenColors.Green, enabled = !busy, onClick = { vm.grade(SrsRules.GRADE_GOT) })
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                options.forEach { opt ->
+                    GradeButton(
+                        opt.interval, opt.label, gradeTint(opt.grade),
+                        enabled = !busy, onClick = { vm.grade(opt.grade) }
+                    )
+                }
             }
         }
 
@@ -418,61 +436,55 @@ private fun StudyView(vm: MemorizeViewModel) {
     }
 }
 
+private fun gradeTint(grade: Int): Color = when (grade) {
+    SrsRules.GRADE_AGAIN -> DelernenColors.Red
+    SrsRules.GRADE_HARD -> DelernenColors.Orange
+    SrsRules.GRADE_GOOD -> DelernenColors.Green
+    else -> DelernenColors.Accent2
+}
+
 @Composable
-private fun ColumnScope.StudyCard(card: SrsCard, flipped: Boolean, onFlip: () -> Unit) {
+private fun ColumnScope.StudyCard(card: SrsCard, flipped: Boolean) {
     CardSurface(
         modifier = Modifier
             .fillMaxWidth()
             .weight(1f, fill = false)
-            .heightIn(min = 280.dp),
-        onClick = onFlip
+            .heightIn(min = 280.dp)
     ) {
-        if (!flipped) {
-            // 正面：de + tip
-            Column(
-                Modifier.fillMaxSize().padding(16.dp),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
+        // 德语原文固定在顶部，两种状态位置、字号完全一致；释义只在下方补充出现。
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Spacer(Modifier.height(8.dp))
+            Text(
+                DeText.annotatedDe(card.de),
+                style = MaterialTheme.typography.displaySmall,
+                color = DelernenColors.Text
+            )
+            if (card.tip.isNotBlank()) {
                 Text(
-                    DeText.annotatedDe(card.de),
-                    style = MaterialTheme.typography.displaySmall,
-                    color = DelernenColors.Text
+                    card.tip,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = DelernenColors.Orange,
+                    modifier = Modifier.padding(top = 10.dp)
                 )
-                if (card.tip.isNotBlank()) {
-                    Text(
-                        card.tip,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = DelernenColors.Orange,
-                        modifier = Modifier.padding(top = 10.dp)
-                    )
-                }
-                TtsIconButton(DeText.sayText(card.de), Modifier.padding(top = 16.dp))
+            }
+            TtsIconButton(DeText.sayText(card.de), Modifier.padding(top = 16.dp))
+            if (!flipped) {
                 Text(
-                    "点击卡片翻面",
+                    "点击任意位置显示释义",
                     style = MaterialTheme.typography.labelSmall,
                     color = DelernenColors.Text3,
                     modifier = Modifier.padding(top = 12.dp)
                 )
-            }
-        } else {
-            // 翻面：en / zh / past / pp
-            Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(
-                    DeText.annotatedDe(card.de),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = DelernenColors.Text
-                )
+            } else {
                 if (card.past.isNotEmpty() || card.pp.isNotEmpty()) {
                     Text(
                         "${card.past} · ${card.pp}",
                         style = MaterialTheme.typography.titleSmall,
                         color = DelernenColors.Accent2,
-                        modifier = Modifier.padding(top = 6.dp)
+                        modifier = Modifier.padding(top = 14.dp)
                     )
                 }
                 if (card.en.isNotBlank()) {
@@ -492,26 +504,10 @@ private fun ColumnScope.StudyCard(card: SrsCard, flipped: Boolean, onFlip: () ->
                         modifier = Modifier.padding(top = 4.dp)
                     )
                 }
-                if (card.tip.isNotBlank()) {
-                    Surface(
-                        color = DelernenColors.Chip,
-                        shape = MaterialTheme.shapes.small,
-                        modifier = Modifier.padding(top = 10.dp)
-                    ) {
-                        Text(
-                            card.tip,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = DelernenColors.Orange,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
-                        )
+                if (posLabel(card.pos).isNotBlank()) {
+                    Box(Modifier.padding(top = 10.dp)) {
+                        PosChip(posLabel(card.pos))
                     }
-                }
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(top = 8.dp)
-                ) {
-                    PosChip(posLabel(card.pos))
-                    TtsIconButton(DeText.sayText(card.de))
                 }
             }
         }
@@ -519,16 +515,21 @@ private fun ColumnScope.StudyCard(card: SrsCard, flipped: Boolean, onFlip: () ->
 }
 
 @Composable
-private fun RowScope.GradeButton(label: String, tint: Color, enabled: Boolean, onClick: () -> Unit) {
+private fun RowScope.GradeButton(interval: String, label: String, tint: Color, enabled: Boolean, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
         enabled = enabled,
         shape = MaterialTheme.shapes.medium,
         border = BorderStroke(1.dp, tint),
         color = tint.copy(alpha = 0.15f),
-        modifier = Modifier.weight(1f).height(52.dp)
+        modifier = Modifier.weight(1f).height(60.dp)
     ) {
-        Box(contentAlignment = Alignment.Center) {
+        Column(
+            Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text(interval, style = MaterialTheme.typography.labelSmall, color = tint)
             Text(label, fontWeight = FontWeight.Bold, color = tint)
         }
     }
@@ -556,7 +557,7 @@ private fun DoneView(vm: MemorizeViewModel) {
         SummaryRow("本轮完成", summary.done)
         SummaryRow("其中复习", summary.dueReviewed)
         SummaryRow("其中新学", summary.freshLearned)
-        SummaryRow("没记住", summary.forgot)
+        SummaryRow("重来", summary.forgot)
         SummaryRow("未来24小时到期", summary.dueTomorrow)
         Spacer(Modifier.height(20.dp))
         Button(

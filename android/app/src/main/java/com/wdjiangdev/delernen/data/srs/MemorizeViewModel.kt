@@ -16,9 +16,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * 背单词页签。SRS 规则与网站 memorize/index.html 完全一致（见 SrsRules）：
- * 记得 → box+1 进入下一间隔（封顶 Box 7）；忘了 → box=0、10 分钟后重来；
- * 模糊 → box 维持、按当前间隔再巩固。每天先复习到期的，再学新词（受每日新词上限约束）。
+ * 背单词页签。App 端 Anki 四档打分（见 SrsRules）：重来 → box=0、1 分钟后到期、
+ * 本轮内稍后重现；困难 → box 不变、10 分钟后到期、本轮队尾重现；
+ * 良好 → box+1（新词 1 天）；简单 → box+2（新词 5 天）。
+ * 每天先复习到期的，再学新词（受每日新词上限约束）。
  */
 class MemorizeViewModel(app: Application) : AndroidViewModel(app) {
 
@@ -39,7 +40,9 @@ class MemorizeViewModel(app: Application) : AndroidViewModel(app) {
         val newCount: Int,
         val index: Int,
         val done: Int,
-        val forgot: Int
+        val forgot: Int,
+        /** 打分时重插进队列的位置（重来/困难才有），-1 表示没重插；撤销时删掉该副本。 */
+        val reinsertedAt: Int = -1
     )
 
     private val repo = SrsRepository(app)
@@ -77,6 +80,10 @@ class MemorizeViewModel(app: Application) : AndroidViewModel(app) {
 
     private val _flipped = MutableStateFlow(false)
     val flipped: StateFlow<Boolean> = _flipped.asStateFlow()
+
+    /** 当前卡片的 box（决定良好/简单按钮上显示的间隔）。 */
+    private val _currentBox = MutableStateFlow(0)
+    val currentBox: StateFlow<Int> = _currentBox.asStateFlow()
 
     private val _canUndo = MutableStateFlow(false)
     val canUndo: StateFlow<Boolean> = _canUndo.asStateFlow()
@@ -253,18 +260,31 @@ class MemorizeViewModel(app: Application) : AndroidViewModel(app) {
                 _flipped.value = false
                 _mode.value = "study"
                 _notice.value = null
+                refreshCurrentBox()
             }
         }
     }
 
-    fun flip() {
-        _flipped.value = !_flipped.value
+    /** 显示释义（只开不合；打分后下一张自动收起）。 */
+    fun reveal() {
+        _flipped.value = true
+    }
+
+    /** 读当前卡片的 box，供打分按钮显示良好/简单的实际间隔。 */
+    private fun refreshCurrentBox() {
+        val card = current ?: return
+        viewModelScope.launch {
+            val row = withContext(Dispatchers.IO) { repo.word(card.source, card.key) }
+            _currentBox.value = row?.box ?: 0
+        }
     }
 
     /**
-     * g: 0=忘了 1=模糊 2=记得（与网站 grade() 一致）。
-     * 防连点：[busy] 为 true 时直接忽略（主线程上同步判断+置位，协程跑完才放开），
-     * 因此每次有效打分只压一条撤销记录、index 只前进一次。
+     * g: 0=重来 1=困难 2=良好 3=简单。
+     * 重来/困难本轮内重现：重来插到 3 张后，困难插到队尾（最后一张不重插，
+     * 1/10 分钟后到期，下次会话再见）。防连点：[busy] 为 true 时直接忽略
+     * （主线程上同步判断+置位，协程跑完才放开），因此每次有效打分只压一条撤销记录、
+     * index 只前进一次。
      */
     fun grade(g: Int) {
         if (_busy.value || _mode.value != "study") return
@@ -276,6 +296,13 @@ class MemorizeViewModel(app: Application) : AndroidViewModel(app) {
                 val now = System.currentTimeMillis()
                 val prev = withContext(Dispatchers.IO) { repo.word(card.source, card.key) }
                 val newCount = withContext(Dispatchers.IO) { repo.newCountToday }
+                val qSize = _queue.value.size
+                val reinsertAt = when {
+                    idx + 1 >= qSize -> -1
+                    g == SrsRules.GRADE_AGAIN -> minOf(idx + 4, qSize)
+                    g == SrsRules.GRADE_HARD -> qSize
+                    else -> -1
+                }
                 undoStack.addLast(
                     UndoEntry(
                         source = card.source,
@@ -284,7 +311,8 @@ class MemorizeViewModel(app: Application) : AndroidViewModel(app) {
                         newCount = newCount,
                         index = idx,
                         done = sessDone,
-                        forgot = sessForgot
+                        forgot = sessForgot,
+                        reinsertedAt = reinsertAt
                     )
                 )
                 _canUndo.value = true
@@ -304,15 +332,21 @@ class MemorizeViewModel(app: Application) : AndroidViewModel(app) {
                     )
                     if (prev == null) repo.newCountToday = newCount + 1
                 }
-                if (g == SrsRules.GRADE_FORGOT) sessForgot++
+                if (g == SrsRules.GRADE_AGAIN) sessForgot++
                 sessDone++
                 SyncEngine.noteLocalSrsChange()
 
+                if (reinsertAt >= 0) {
+                    val q = _queue.value.toMutableList()
+                    q.add(reinsertAt, card)
+                    _queue.value = q
+                }
                 if (idx + 1 >= _queue.value.size) {
                     finishSession()
                 } else {
                     _index.value = idx + 1
                     _flipped.value = false
+                    refreshCurrentBox()
                 }
                 refreshStats()
             } finally {
@@ -347,12 +381,18 @@ class MemorizeViewModel(app: Application) : AndroidViewModel(app) {
                     if (u.prev == null) repo.delete(u.source, u.key) else repo.upsert(u.prev)
                     repo.newCountToday = u.newCount
                 }
+                if (u.reinsertedAt >= 0) {
+                    val q = _queue.value.toMutableList()
+                    if (u.reinsertedAt < q.size) q.removeAt(u.reinsertedAt)
+                    _queue.value = q
+                }
                 _index.value = u.index
                 sessDone = u.done
                 sessForgot = u.forgot
                 _flipped.value = false
                 _mode.value = "study"
                 _canUndo.value = undoStack.isNotEmpty()
+                refreshCurrentBox()
                 refreshStats()
             } finally {
                 _busy.value = false
