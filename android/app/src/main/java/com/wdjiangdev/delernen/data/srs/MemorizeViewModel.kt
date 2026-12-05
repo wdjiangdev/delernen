@@ -20,6 +20,9 @@ import kotlinx.coroutines.withContext
  * 本轮内稍后重现；困难 → box 不变、10 分钟后到期、本轮队尾重现；
  * 良好 → box+1（新词 1 天）；简单 → box+2（新词 5 天）。
  * 每天先复习到期的，再学新词（受每日新词上限约束）。
+ * 会话常驻：ViewModel 随 Activity 存在，切到别的页签再回来接着刚才的进度；
+ * 同一天重开会话抽词顺序固定（按当天随机位次排序），已打分的卡自然退出，
+ * 剩下的按同一顺序继续，不会重抽。
  */
 class MemorizeViewModel(app: Application) : AndroidViewModel(app) {
 
@@ -196,6 +199,10 @@ class MemorizeViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---------------- 会话 ----------------
 
+    /** 当天每张卡一个固定随机位次（种子=日期+卡键），供 startSession 排序用。 */
+    private fun dayRank(source: String, key: String, daySeed: Long): Int =
+        kotlin.random.Random(daySeed * 31L + (source + "|" + key).hashCode()).nextInt()
+
     fun startSession() {
         viewModelScope.launch {
             val sel = _selectedSources.value
@@ -211,6 +218,10 @@ class MemorizeViewModel(app: Application) : AndroidViewModel(app) {
 
             // 构建队列放在 Default 上（遍历数千词条）
             val built = withContext(Dispatchers.Default) {
+                // 当天每张卡一个固定随机位次（种子=日期+卡键）：同一天里无论哪些卡已被打分，
+                // 剩下卡的相对顺序不变，重开会话也不会重抽（Anki 式：当天的队列是稳定的）。
+                val daySeed = System.currentTimeMillis() / 86_400_000L
+                val rank = { c: SrsCard -> dayRank(c.source, c.key, daySeed) }
                 val dbMap = dbRows.associateBy { "${it.source}|${it.key}" }
                 val dueList = mutableListOf<Pair<SrsCard, Long>>()
                 val freshList = mutableListOf<SrsCard>()
@@ -229,17 +240,17 @@ class MemorizeViewModel(app: Application) : AndroidViewModel(app) {
                     }
                 }
                 val allowed = maxOf(0, newPerDay - newCountToday)
-                // 与网站一致：list 按词表顺序取前 N；mix/split 从全部新词里随机抽 N 个
+                // 与网站一致：list 按词表顺序取前 N；mix/split 按当天固定随机位次取 N 个
                 val fresh = if (order == "list") {
                     freshList.take(allowed)
                 } else {
-                    freshList.shuffled().take(allowed)
+                    freshList.sortedBy(rank).take(allowed)
                 }
 
                 val queue = when (order) {
-                    "split" -> dueList.map { it.first }.shuffled() + fresh
+                    "split" -> dueList.sortedBy { rank(it.first) }.map { it.first } + fresh
                     "list" -> dueList.map { it.first } + fresh
-                    else -> (dueList.map { it.first } + fresh).shuffled()
+                    else -> (dueList.map { it.first } + fresh).sortedBy(rank)
                 }
                 Triple(queue, dueList.size, fresh.size)
             }

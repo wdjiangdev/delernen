@@ -1,6 +1,7 @@
 package com.wdjiangdev.delernen.ui.memorize
 import com.wdjiangdev.delernen.ui.components.ThemeToggleButton
 
+import androidx.activity.ComponentActivity
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -72,7 +73,10 @@ import com.wdjiangdev.delernen.util.TtsHelper
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MemorizeScreen() {
-    val vm: MemorizeViewModel = viewModel()
+    // ViewModel 随 Activity 常驻：切到别的页签再回来，会话（队列、进度、翻面状态）
+    // 都还在，不会重开一局；只有进程被系统回收才重建（那时按当天固定顺序重抽）。
+    val activity = LocalContext.current as ComponentActivity
+    val vm: MemorizeViewModel = viewModel(viewModelStoreOwner = activity)
     val mode by vm.mode.collectAsStateWithLifecycle()
     // 和其他页签一致：用 TopAppBar 处理状态栏 insets，避免内容画到状态栏下面
     Scaffold(topBar = { TopAppBar(title = { Text("背单词") }, actions = { ThemeToggleButton() }) }) { padding ->
@@ -108,7 +112,8 @@ private fun SetupView(vm: MemorizeViewModel) {
         Text(
             "Anki 式四档打分：重来（<1 分，本轮稍后重现）、困难（10 分钟后）、" +
                     "良好（进入下一间隔，新词 1 天）、简单（跳一级，新词 5 天）。" +
-                    "每天先复习到期的，再学新词。进度保存在本机 Room。",
+                    "每天先复习到期的，再学新词。切到别的页签再回来接着刚才的进度继续，" +
+                    "同一天重开也是同一顺序，不会重抽。进度保存在本机 Room。",
             style = MaterialTheme.typography.bodySmall,
             color = DelernenColors.Text3
         )
