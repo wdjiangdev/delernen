@@ -409,10 +409,11 @@ private fun StudyView(vm: MemorizeViewModel) {
             StudyCard(card, flipped)
         }
 
-        Spacer(Modifier.weight(1f))
-
         if (flipped) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                Modifier.fillMaxWidth().padding(top = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 options.forEach { opt ->
                     GradeButton(
                         opt.interval, opt.label, gradeTint(opt.grade),
@@ -445,10 +446,13 @@ private fun gradeTint(grade: Int): Color = when (grade) {
 
 @Composable
 private fun ColumnScope.StudyCard(card: SrsCard, flipped: Boolean) {
+    // 卡片占满中间整块区域（fill=true）：之前卡片只按内容取高、又被 Spacer 分走一半
+    // 空间，动词的过去式+释义超出卡高被裁在卡片里，看着像没释义。现在卡片有多高
+    // 内容就有多高，仍放不下时卡内可滚。
     CardSurface(
         modifier = Modifier
             .fillMaxWidth()
-            .weight(1f, fill = false)
+            .weight(1f)
             .heightIn(min = 280.dp)
     ) {
         // 德语原文固定在顶部，两种状态位置、字号完全一致；释义只在下方补充出现。
