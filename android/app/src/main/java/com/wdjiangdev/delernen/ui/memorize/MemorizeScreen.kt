@@ -411,7 +411,7 @@ private fun StudyView(vm: MemorizeViewModel) {
         )
 
         if (card != null) {
-            StudyCard(card, flipped)
+            StudyCard(card, flipped, onReveal = vm::reveal)
         }
 
         if (flipped) {
@@ -450,15 +450,17 @@ private fun gradeTint(grade: Int): Color = when (grade) {
 }
 
 @Composable
-private fun ColumnScope.StudyCard(card: SrsCard, flipped: Boolean) {
+private fun ColumnScope.StudyCard(card: SrsCard, flipped: Boolean, onReveal: () -> Unit) {
     // 卡片占满中间整块区域（fill=true）：之前卡片只按内容取高、又被 Spacer 分走一半
     // 空间，动词的过去式+释义超出卡高被裁在卡片里，看着像没释义。现在卡片有多高
-    // 内容就有多高，仍放不下时卡内可滚。
+    // 内容就有多高，仍放不下时卡内可滚。未显示释义时整卡可点，不能只靠外层 Column
+    // 的 clickable 透过卡片内容接收点击；发音按钮作为内层按钮仍单独响应。
     CardSurface(
         modifier = Modifier
             .fillMaxWidth()
             .weight(1f)
-            .heightIn(min = 280.dp)
+            .heightIn(min = 280.dp),
+        onClick = if (flipped) null else onReveal
     ) {
         // 德语原文固定在顶部，两种状态位置、字号完全一致；释义只在下方补充出现。
         Column(

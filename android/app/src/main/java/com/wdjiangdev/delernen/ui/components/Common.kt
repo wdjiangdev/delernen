@@ -154,7 +154,7 @@ fun PosChip(text: String) {
     }
 }
 
-/** 与网站卡片一致的深色卡片容器；传 onClick 时整卡可点。 */
+/** 与网站卡片一致的深色卡片容器；传 onClick 时整卡可点，不传时不挂 clickable，避免禁用态 clickable 吞掉父级点击。 */
 @Composable
 fun CardSurface(
     modifier: Modifier = Modifier,
@@ -165,7 +165,7 @@ fun CardSurface(
         color = DelernenColors.BgCard,
         border = BorderStroke(1.dp, DelernenColors.Border2),
         shape = MaterialTheme.shapes.medium,
-        modifier = modifier.clickable(enabled = onClick != null, onClick = onClick ?: {})
+        modifier = if (onClick == null) modifier else modifier.clickable(onClick = onClick)
     ) {
         content()
     }
