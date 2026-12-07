@@ -47,6 +47,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -469,15 +470,17 @@ private fun ColumnScope.StudyCard(card: SrsCard, flipped: Boolean, onReveal: () 
         onClick = if (flipped) null else onReveal
     ) {
         // 德语原文固定在顶部，两种状态位置、字号完全一致；释义只在下方补充出现。
+        // 单词下方的内容（发音按钮 / 提示 / 释义）占满剩余高度并垂直居中：短卡不再
+        // 下面留大片空白，长内容仍可在下半区滚动，点出释义时单词位置不动。
         Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+            Modifier.fillMaxSize().padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(Modifier.height(8.dp))
             Text(
                 DeText.annotatedDe(card.de),
                 style = MaterialTheme.typography.displaySmall,
-                color = DelernenColors.Text
+                color = DelernenColors.Text,
+                textAlign = TextAlign.Center
             )
             if (card.tip.isNotBlank()) {
                 Text(
@@ -487,7 +490,15 @@ private fun ColumnScope.StudyCard(card: SrsCard, flipped: Boolean, onReveal: () 
                     modifier = Modifier.padding(top = 10.dp)
                 )
             }
-            TtsIconButton(DeText.sayText(card.de), Modifier.padding(top = 16.dp))
+            Column(
+                Modifier
+                    .weight(1f)
+                    .verticalScroll(rememberScrollState())
+                    .padding(top = 16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+            TtsIconButton(DeText.sayText(card.de))
             if (!flipped) {
                 Text(
                     "点击任意位置显示释义",
@@ -530,6 +541,7 @@ private fun ColumnScope.StudyCard(card: SrsCard, flipped: Boolean, onReveal: () 
                         PosChip(posLabel(card.pos))
                     }
                 }
+            }
             }
         }
     }
