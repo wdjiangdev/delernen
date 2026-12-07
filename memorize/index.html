@@ -448,7 +448,7 @@ function renderCard(){
   if(cur.w.tip){tip.textContent='💡 '+cur.w.tip;tip.style.display='block';}else{tip.style.display='none';}
   /* 德语助手助记（与词表页共用 /nicos/mnemonic.json） */
   var mnEl=document.getElementById('cMn');
-  var mn=MN[(cur.k||'').toLowerCase()];
+  var mn=MN[dwKey(cur.w.de)];
   if(mn){mnEl.innerHTML='<b>💡 助记 · 德语助手</b><br>'+esc(mn).replace(/\n/g,'<br>');mnEl.style.display='block';}else{mnEl.style.display='none';}
   document.getElementById('grades').classList.add('hide');
   /* 打分按钮显示实际间隔（与 App 一致：新词良好 1天、简单 5天） */
