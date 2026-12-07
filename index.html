@@ -18,6 +18,10 @@ h1{font-size:32px;margin-bottom:8px;letter-spacing:.5px}
 .gsearch{max-width:640px;margin:0 auto 6px}
 .gsearch input{width:100%;padding:13px 15px;font-size:16px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);outline:none}
 .gsearch input:focus{border-color:var(--accent)}
+.umlauts{max-width:640px;margin:0 auto 8px;font-size:13px;color:var(--text3);display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.umlauts button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:8px;font-size:15px;line-height:1;padding:6px 9px;cursor:pointer}
+.umlauts button:hover{border-color:var(--accent);color:var(--accent2)}
+.umlauts button:active{transform:scale(.94)}
 .sec{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:2px;color:var(--text3);margin:28px 0 12px}
 .sec::after{content:"";flex:1;border-top:1px solid var(--border2)}
 .grid{display:grid;gap:14px;grid-template-columns:1fr}
@@ -65,7 +69,8 @@ footer{margin-top:36px;text-align:center;font-size:12px;color:var(--text3);line-
 <span><b>94</b>课程卡片 A1–C1</span>
 </div>
 </header>
-<form class="gsearch" action="search/" method="get"><input name="q" type="search" placeholder="🔍 搜索全站：单词、语法、笔记" autocomplete="off" aria-label="搜索全站"></form>
+<div class="umlauts">常用字符：<button type="button" data-c="Ä">Ä</button><button type="button" data-c="ä">ä</button><button type="button" data-c="Ö">Ö</button><button type="button" data-c="ö">ö</button><button type="button" data-c="Ü">Ü</button><button type="button" data-c="ü">ü</button><button type="button" data-c="ß">ß</button><button type="button" data-c="ẞ">ẞ</button></div>
+<form class="gsearch" action="search/" method="get"><input id="gq" name="q" type="search" placeholder="🔍 搜索全站：单词、语法、笔记" autocomplete="off" aria-label="搜索全站"></form>
 
 <h2 class="sec">今日学习</h2>
 <a class="card hero" href="memorize/">
@@ -138,6 +143,21 @@ footer{margin-top:36px;text-align:center;font-size:12px;color:var(--text3);line-
       txt.textContent=(due>0?due+' 个到期':'所选范围暂无到期')+' · '+learn+' 个学习中 · '+done+' 个已掌握（范围：背单词页所选词表）';
     }
   }catch(e){}
+})();
+/* 首页搜索框：点特殊字符插入到光标处 */
+(function(){
+  var q=document.getElementById('gq');
+  if(!q)return;
+  document.querySelectorAll('.umlauts button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var c=b.getAttribute('data-c');
+      q.focus();
+      if(typeof q.setRangeText==='function'){
+        var s=q.selectionStart==null?q.value.length:q.selectionStart;
+        q.setRangeText(c,s,q.selectionEnd==null?q.value.length:q.selectionEnd,'end');
+      }else{q.value+=c;}
+    });
+  });
 })();
 </script>
 <script src="/pwa.js"></script>
