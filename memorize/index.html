@@ -48,6 +48,8 @@ input[type=number]{background:var(--card);color:var(--text);border:1px solid var
 .face .en{font-size:21px;color:var(--green);font-weight:700;margin-bottom:6px}
 .face .zh{font-size:19px;margin-bottom:10px}
 .face .tip{font-size:13px;color:var(--orange);background:var(--chip);border-radius:8px;padding:8px 10px;margin-top:8px;line-height:1.6;max-width:100%}
+.mn{font-size:13px;color:var(--text2);background:var(--chip);border-radius:8px;padding:8px 10px;margin-top:8px;line-height:1.6;max-width:100%;text-align:left}
+.mn b{color:var(--accent)}
 .face .tag{font-size:12px;color:var(--text3);margin-top:8px}
 .speak{background:none;border:1px solid var(--border);border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer;color:var(--text);margin-top:12px}
 .grades{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:4px}
@@ -157,6 +159,7 @@ input[type=number]{background:var(--card);color:var(--text);border:1px solid var
 <div class="en" id="cEn"></div>
 <div class="zh" id="cZh"></div>
 <div class="tip" id="cTip" style="display:none"></div>
+<div class="mn" id="cMn" style="display:none"></div>
 </div>
 </div>
 </div>
@@ -218,6 +221,14 @@ var LSKEY='delernen-srs-v1';
 var ALIAS={"nicos_a1|der Weg, die Wege": "nicos_a1|weg", "nicos_a2|feste": "nicos_a2|Fest", "nicos_b1|Erde (f., hier nur Singular)": "nicos_b1|Erde, -n (f., meist Singular)", "nicos_b1|Asyl (n., selten im Plural)": "nicos_b1|Asyl, -e (n., meist Singular)"};
 var store=loadStore();saveStore();
 var dataCache={};   // srcId -> array
+/* 德语助手助记：词表页与背单词页共用 */
+var MN={};
+if(typeof fetch==='function'){fetch('/nicos/mnemonic.json?v=1').then(function(r){return r.json();}).then(function(d){MN=d||{};}).catch(function(){});}
+/* DW 原声发音：与词表页同一份映射，优先播 mp3，缺失才回退浏览器 TTS */
+var DWBASE='https://radiodownloaddw-a.akamaihd.net/Events/dwelle/deutschkurse/nicosweg/wortschatz/';
+var DWAUDIO={};
+if(typeof fetch==='function'){fetch('/nicos/dw-audio.json?v=1').then(function(r){return r.json();}).then(function(d){DWAUDIO=d||{};}).catch(function(){});}
+function dwKey(t){t=String(t||'').split(',')[0].split(' / ')[0];t=t.replace(/\s*\([^)]*\)/g,'').replace(/\|/g,'');t=t.replace(/[.!?;:]/g,'').trim().toLowerCase();t=t.replace(/^(der\/die|der\/das|der|die|das|den|dem|ein|eine)\s+/,'');return t.trim();}
 var selSources=(store.sel&&store.sel.length?store.sel:['nicos_a1']).filter(function(id){return SOURCES.some(function(s){return s.id===id;});});
 if(!selSources.length)selSources=['nicos_a1'];
 var queue=[],qIdx=0,sessStats={due:0,fresh:0,forgot:0,done:0,rev:0,nw:0},undoStack=[];
@@ -436,6 +447,10 @@ function renderCard(){
   document.getElementById('cZh').textContent=cur.w.zh;
   var tip=document.getElementById('cTip');
   if(cur.w.tip){tip.textContent='💡 '+cur.w.tip;tip.style.display='block';}else{tip.style.display='none';}
+  /* 德语助手助记（与词表页共用 /nicos/mnemonic.json） */
+  var mnEl=document.getElementById('cMn');
+  var mn=MN[(cur.k||'').toLowerCase()];
+  if(mn){mnEl.innerHTML='<b>💡 助记 · 德语助手</b><br>'+esc(mn).replace(/\n/g,'<br>');mnEl.style.display='block';}else{mnEl.style.display='none';}
   document.getElementById('grades').classList.add('hide');
   /* 打分按钮显示实际间隔（与 App 一致：新词良好 1天、简单 5天） */
   var box=cur.st?cur.st.box:(store.words[cur.k]?store.words[cur.k].box:0);
@@ -458,9 +473,14 @@ window.revealAnswer=function(){
   document.getElementById('grades').classList.remove('hide');
 };
 function speakWord(){
+  var t=sayText(cur.w.de);
+  var f=DWAUDIO[dwKey(t)];
+  if(f){try{if(window._dwA){_dwA.pause();}speechSynthesis.cancel();_dwA=new Audio(DWBASE+f);_dwA.onerror=function(){speakTTS(t);};_dwA.play();return;}catch(e){}}
+  speakTTS(t);
+}
+function speakTTS(t){
   try{
     speechSynthesis.cancel();
-    var t=sayText(cur.w.de);
     var u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=0.85;
     var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf('de')===0;});
     if(vs.length)u.voice=vs[0];
