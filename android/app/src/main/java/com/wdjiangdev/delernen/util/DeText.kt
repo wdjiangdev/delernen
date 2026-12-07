@@ -56,4 +56,16 @@ object DeText {
         s = Regex("^(der/die|der/das|der|die|das)\\s+").replace(s, "")
         return s.trim()
     }
+
+    /** 网站 dwKey 同款归一化：取第一个释义，去括号注释与 |、去句末标点、去冠词、小写。 */
+    fun dwKey(de: String): String {
+        var s = de.split(",").firstOrNull() ?: de
+        s = s.split(" / ").firstOrNull() ?: s
+        s = Regex("\\s*\\([^)]*\\)").replace(s, "")
+        s = s.replace("|", "")
+        s = Regex("[.!?;:]").replace(s, "")
+        s = s.trim().lowercase()
+        s = Regex("^(der/die|der/das|der|die|das|den|dem|ein|eine)\\s+").replace(s, "")
+        return s.trim()
+    }
 }

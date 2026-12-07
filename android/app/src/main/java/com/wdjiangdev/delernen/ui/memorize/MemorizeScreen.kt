@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.wdjiangdev.delernen.data.DataRepo
 import com.wdjiangdev.delernen.data.SrsCard
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -62,6 +63,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import com.wdjiangdev.delernen.data.srs.MemorizeViewModel
 import com.wdjiangdev.delernen.data.srs.SrsRules
 import com.wdjiangdev.delernen.ui.components.CardSurface
+import com.wdjiangdev.delernen.ui.components.MnemonicBlock
 import com.wdjiangdev.delernen.ui.components.PosChip
 import com.wdjiangdev.delernen.ui.components.StatCard
 import com.wdjiangdev.delernen.ui.components.TtsIconButton
@@ -78,6 +80,10 @@ fun MemorizeScreen() {
     val activity = LocalContext.current as ComponentActivity
     val vm: MemorizeViewModel = viewModel(viewModelStoreOwner = activity)
     val mode by vm.mode.collectAsStateWithLifecycle()
+    // 助记数据后台预热（点出释义时直接取，不卡 UI）
+    LaunchedEffect(Unit) {
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { DataRepo.mnemonic }
+    }
     // 和其他页签一致：用 TopAppBar 处理状态栏 insets，避免内容画到状态栏下面
     Scaffold(topBar = { TopAppBar(title = { Text("背单词") }, actions = { ThemeToggleButton() }) }) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
@@ -515,6 +521,10 @@ private fun ColumnScope.StudyCard(card: SrsCard, flipped: Boolean, onReveal: () 
                         modifier = Modifier.padding(top = 4.dp)
                     )
                 }
+                MnemonicBlock(
+                    DataRepo.mnemonicFor(card.de),
+                    Modifier.padding(top = 12.dp)
+                )
                 if (posLabel(card.pos).isNotBlank()) {
                     Box(Modifier.padding(top = 10.dp)) {
                         PosChip(posLabel(card.pos))

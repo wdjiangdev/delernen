@@ -29,12 +29,17 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -42,6 +47,7 @@ import androidx.compose.ui.unit.sp
 import com.wdjiangdev.delernen.data.DataRepo
 import com.wdjiangdev.delernen.data.NicosWord
 import com.wdjiangdev.delernen.ui.components.CardSurface
+import com.wdjiangdev.delernen.ui.components.MnemonicBlock
 import com.wdjiangdev.delernen.ui.components.PosChip
 import com.wdjiangdev.delernen.ui.components.SectionHeader
 import com.wdjiangdev.delernen.ui.components.SegmentedRow
@@ -58,7 +64,15 @@ import kotlinx.coroutines.withContext
 fun VocabScreen() {
     var level by rememberSaveable { mutableStateOf("a1") }
     var query by rememberSaveable { mutableStateOf("") }
+    // 光标位置单独记（remember 即可，旋转后回到文末不影响搜索）
+    var selection by remember { mutableStateOf(TextRange.Zero) }
     var selected by remember { mutableStateOf<NicosWord?>(null) }
+    val focusRequester = remember { FocusRequester() }
+
+    // 助记数据后台预热（点开词条详情时直接取，不卡 UI）
+    LaunchedEffect(Unit) {
+        withContext(Dispatchers.Default) { DataRepo.mnemonic }
+    }
 
     // 每册只算一次检索串（de/zh/en 小写 + ä/ö/ü/ß 折叠），不再每次按键对每条做 3 次 lowercase()
     val indexed by produceState<List<Pair<NicosWord, String>>>(emptyList(), key1 = level) {
@@ -89,11 +103,34 @@ fun VocabScreen() {
                 selected = level.uppercase()
             ) { level = it.lowercase() }
 
+            // 特殊字符：点一下插到搜索框光标处（与网站首页同款）
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("常用字符：", style = MaterialTheme.typography.bodySmall, color = DelernenColors.Text3)
+                listOf("Ä", "ä", "Ö", "ö", "Ü", "ü", "ß", "ẞ").forEach { c ->
+                    TextButton(
+                        onClick = {
+                            val s = selection.start.coerceIn(0, query.length)
+                            val e = selection.end.coerceIn(0, query.length)
+                            val from = minOf(s, e)
+                            val to = maxOf(s, e)
+                            query = query.replaceRange(from, to, c)
+                            selection = TextRange(from + c.length)
+                            focusRequester.requestFocus()
+                        },
+                        contentPadding = PaddingValues(horizontal = 2.dp, vertical = 0.dp)
+                    ) { Text(c, fontSize = 16.sp) }
+                }
+            }
+
             OutlinedTextField(
-                value = query,
-                onValueChange = { query = it },
+                value = TextFieldValue(query, selection),
+                onValueChange = { query = it.text; selection = it.selection },
                 modifier = Modifier
                     .fillMaxWidth()
+                    .focusRequester(focusRequester)
                     .padding(horizontal = 16.dp, vertical = 6.dp),
                 singleLine = true,
                 placeholder = { Text("搜索 de / zh / en", color = DelernenColors.Text3) },
@@ -102,7 +139,7 @@ fun VocabScreen() {
                 },
                 trailingIcon = {
                     if (query.isNotEmpty()) {
-                        IconButton(onClick = { query = "" }) {
+                        IconButton(onClick = { query = ""; selection = TextRange.Zero }) {
                             Icon(Icons.Default.Close, contentDescription = "清空", tint = DelernenColors.Text3)
                         }
                     }
@@ -210,6 +247,10 @@ private fun WordDetailDialog(w: NicosWord, onDismiss: () -> Unit) {
                         color = DelernenColors.Orange
                     )
                 }
+                MnemonicBlock(
+                    DataRepo.mnemonicFor(w.de, w.k),
+                    Modifier.padding(top = 8.dp)
+                )
             }
         },
         confirmButton = {

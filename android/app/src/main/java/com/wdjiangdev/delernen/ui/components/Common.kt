@@ -21,7 +21,11 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -151,6 +155,36 @@ fun PosChip(text: String) {
             color = DelernenColors.Text3,
             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
         )
+    }
+}
+
+/** 助记块（德语助手，网站同款）：默认只显示 3 行，点一下展开全文；无内容时不占位。 */
+@Composable
+fun MnemonicBlock(text: String?, modifier: Modifier = Modifier) {
+    if (text.isNullOrBlank()) return
+    var expanded by remember { mutableStateOf(false) }
+    Surface(
+        color = DelernenColors.Chip,
+        shape = MaterialTheme.shapes.medium,
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable { expanded = !expanded }
+    ) {
+        androidx.compose.foundation.layout.Column(Modifier.padding(10.dp)) {
+            Text(
+                "💡 助记 · 德语助手",
+                style = MaterialTheme.typography.labelMedium,
+                color = DelernenColors.Accent2
+            )
+            Text(
+                text,
+                style = MaterialTheme.typography.bodySmall,
+                color = DelernenColors.Text2,
+                maxLines = if (expanded) Int.MAX_VALUE else 3,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 4.dp)
+            )
+        }
     }
 }
 

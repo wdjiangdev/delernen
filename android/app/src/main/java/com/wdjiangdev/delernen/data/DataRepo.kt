@@ -328,6 +328,31 @@ object DataRepo {
     fun wegLesson(level: String, num: Int): WegLesson? =
         wegLessons.firstOrNull { it.level == level && it.num == num }
 
+    // ---------------- 德语助手助记（与网站 nicos/mnemonic.json 同一份数据，精简版） ----------------
+
+    /** 助记映射（键为小写词元）；缺失或损坏时为空，不崩溃。首次访问会解析 JSON，请在后台线程预热。 */
+    val mnemonic: Map<String, String> by lazy {
+        try {
+            val obj = JSONObject(loadJson("mnemonic.json"))
+            val map = mutableMapOf<String, String>()
+            val keys = obj.keys()
+            while (keys.hasNext()) {
+                val k = keys.next()
+                val v = obj.optString(k, "")
+                if (v.isNotBlank()) map[k] = v
+            }
+            map
+        } catch (e: Exception) {
+            emptyMap()
+        }
+    }
+
+    /** 某词条的助记（按网站同款 dwKey 归一化查）；没有返回 null。 */
+    fun mnemonicFor(de: String, k: String = ""): String? {
+        val key = com.wdjiangdev.delernen.util.DeText.dwKey(k.ifBlank { de })
+        return mnemonic[key]
+    }
+
     // ---------------- DW 字幕 cues（打包在 assets/data/subs.json，离线可用） ----------------
 
     private val wegSubs: Map<String, List<com.wdjiangdev.delernen.util.Subtitles.Cue>> by lazy {
