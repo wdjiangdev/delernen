@@ -38,7 +38,7 @@ input[type=number]{background:var(--card);color:var(--text);border:1px solid var
 .stage{perspective:1200px;margin:6px 0 16px}
 .cinner{position:relative;min-height:300px;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
 .cinner.flipped{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--border);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 20px;text-align:center}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--border);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 20px;text-align:center;overflow-y:auto}
 .face.back{transform:rotateY(180deg)}
 .g-x{color:var(--purple)}.g-p{color:var(--text3)}.g-note{color:var(--text3);font-weight:400;font-size:.75em}
 .face .de{font-size:32px;font-weight:800;line-height:1.3;margin-bottom:10px}
@@ -51,12 +51,13 @@ input[type=number]{background:var(--card);color:var(--text);border:1px solid var
 .face .tip{font-size:13px;color:var(--orange);background:var(--chip);border-radius:8px;padding:8px 10px;margin-top:8px;line-height:1.6;max-width:100%}
 .face .tag{font-size:12px;color:var(--text3);margin-top:8px}
 .speak{background:none;border:1px solid var(--border);border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer;color:var(--text);margin-top:12px}
-.grades{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:4px}
+.grades{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:4px}
 .grades button{padding:14px 4px;font-size:15px;font-weight:700;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer}
 .grades button:active{transform:scale(.95)}
-#gForgot{border-color:var(--red);color:var(--red)}
-#gFuzzy{border-color:var(--orange);color:var(--orange)}
-#gGot{border-color:var(--green);color:var(--green)}
+#gAgain{border-color:var(--red);color:var(--red)}
+#gHard{border-color:var(--orange);color:var(--orange)}
+#gGood{border-color:var(--green);color:var(--green)}
+#gEasy{border-color:var(--accent);color:var(--accent)}
 .grades.hide{display:none}
 .donebox{text-align:center;padding:30px 10px}
 .donebox .big{font-size:52px;margin-bottom:12px}
@@ -106,7 +107,7 @@ input[type=number]{background:var(--card);color:var(--text);border:1px solid var
 
 <!-- 设置视图 -->
 <div class="view on" id="vSetup">
-<div class="sub">艾宾浩斯间隔重复：记得 → 间隔拉长（20分钟 → 1天 → 3天 → 7天 → 15天 → 30天 → 60天）；忘了 → 打回重学。每天先复习到期的，再学新词。进度保存在本机浏览器，可导出备份或导入到其他设备。</div>
+<div class="sub">Anki 四档间隔重复：重来 → 1 分钟后本轮重现；困难 → 10 分钟后队尾重现；良好 → 间隔拉长（新词 1 天起）；简单 → 间隔再翻倍（新词 5 天起）。每天先复习到期的，再学新词。进度保存在本机浏览器，可导出备份或导入到其他设备；同一天抽词顺序固定，切走或刷新回来都接着背。</div>
 <div id="srcList"></div>
 <div class="opts">
 <div class="row">
@@ -138,7 +139,7 @@ input[type=number]{background:var(--card);color:var(--text);border:1px solid var
 </div>
 <div id="ioMsg" style="display:none;font-size:13px;line-height:1.6;margin-top:4px"></div>
 <button class="btn ghost" onclick="clearProgress()">清空本机进度</button>
-<div class="note">💡 三档自评：<b style="color:var(--red)">忘了</b> = 完全想不起来，打回重学；<b style="color:var(--orange)">模糊</b> = 犹豫/猜对，维持当前进度再巩固一次；<b style="color:var(--green)">记得</b> = 干脆答对，进入下一间隔。诚实打分效果最好。</div>
+<div class="note">💡 四档自评（与 App 一致）：<b style="color:var(--red)">重来</b> = 完全想不起来，1 分钟后本轮重现；<b style="color:var(--orange)">困难</b> = 犹豫/猜对，10 分钟后队尾重现；<b style="color:var(--green)">良好</b> = 干脆答对，进入下一间隔（新词 1 天）；<b style="color:var(--accent)">简单</b> = 太容易了，间隔再拉长（新词 5 天）。诚实打分效果最好。</div>
 </div>
 
 <!-- 背诵视图 -->
@@ -151,7 +152,7 @@ input[type=number]{background:var(--card);color:var(--text);border:1px solid var
 <div class="de" id="cDe"></div>
 <div class="tag" id="cTag"></div>
 <button class="speak" id="cSpeak" onclick="event.stopPropagation();speakWord()" title="朗读">🔈</button>
-<div class="hint">点击卡片翻面，再点可翻回</div>
+<div class="hint">点击任意位置显示释义</div>
 </div>
 <div class="face back">
 <div class="de" id="cDe2"></div>
@@ -164,9 +165,10 @@ input[type=number]{background:var(--card);color:var(--text);border:1px solid var
 </div>
 </div>
 <div class="grades hide" id="grades">
-<button id="gForgot" onclick="grade(0)">忘了</button>
-<button id="gFuzzy" onclick="grade(1)">模糊</button>
-<button id="gGot" onclick="grade(2)">记得</button>
+<button id="gAgain" onclick="grade(0)">重来</button>
+<button id="gHard" onclick="grade(1)">困难</button>
+<button id="gGood" onclick="grade(2)">良好</button>
+<button id="gEasy" onclick="grade(3)">简单</button>
 </div>
 <div style="text-align:center;margin-top:10px"><a href="#" id="undoBtn" onclick="undoGrade();return false;" style="display:none;color:var(--text3);font-size:13px">↩ 撤销上次打分</a></div>
 <div style="text-align:center;margin-top:14px"><a href="#" onclick="quitSession();return false;" style="color:var(--text3);font-size:13px">结束本次</a></div>
@@ -198,6 +200,23 @@ var SOURCES=[
 /* 艾宾浩斯间隔（记得后进入下一级时的等待时间） */
 var NEXT=[0,20*60*1000,86400*1000,3*86400*1000,7*86400*1000,15*86400*1000,30*86400*1000,60*86400*1000];
 var MASTER_BOX=7;
+/* Anki 四档（与 App 端 SrsRules.kt 一致） */
+var AGAIN_DELAY=1*60*1000, HARD_DELAY=10*60*1000, GOOD_MIN=86400*1000, EASY_MIN=5*86400*1000;
+var LSSESS='delernen-srs-session-v1';
+function fmtInterval(ms){
+  if(ms>=86400*1000)return Math.floor(ms/(86400*1000))+'天';
+  if(ms>=3600*1000)return Math.floor(ms/(3600*1000))+'小时';
+  return Math.floor(ms/(60*1000))+'分';
+}
+/* 当天固定随机位次：种子=天数+卡键，与 App 的 dayRank 同口径 */
+function javaHash(s){var h=0;for(var i=0;i<s.length;i++){h=(31*h+s.charCodeAt(i))|0;}return h;}
+function dayRank(k){
+  var seed=((Math.floor(Date.now()/86400000)*31+javaHash(k))|0)>>>0;
+  var a=seed; a=(a+0x6D2B79F5)|0;
+  var t=Math.imul(a^(a>>>15),1|a);
+  t=(t+Math.imul(t^(t>>>7),61|t))^t;
+  return ((t^(t>>>14))>>>0);
+}
 var LSKEY='delernen-srs-v1';
 var ALIAS={"nicos_a1|der Weg, die Wege": "nicos_a1|weg", "nicos_a2|feste": "nicos_a2|Fest", "nicos_b1|Erde (f., hier nur Singular)": "nicos_b1|Erde, -n (f., meist Singular)", "nicos_b1|Asyl (n., selten im Plural)": "nicos_b1|Asyl, -e (n., meist Singular)"};
 var store=loadStore();saveStore();
@@ -267,6 +286,7 @@ function preloadStats(){
     refreshStats();
     // 词表加载后用真实条数更新“N 词”
     srcList.querySelectorAll('.srcitem').forEach(function(l){var id=l.querySelector('input').value,c=l.querySelector('.cnt');if(dataCache[id]&&c)c.textContent=dataCache[id].length+' 词';});
+    restoreSession();
   });
 }
 document.getElementById('newPerDay').value=String(store.newPerDay);
@@ -318,7 +338,38 @@ function refreshStats(){
 }
 
 /* ---------- 会话 ---------- */
-function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+/* 会话持久化：切走/刷新回来接着背（只在同一天、同一批词源内恢复） */
+function saveSession(){
+  if(!queue.length)return;
+  try{localStorage.setItem(LSSESS,JSON.stringify({
+    date:new Date().toDateString(),
+    sel:selSources, order:store.order, newPerDay:store.newPerDay,
+    queue:queue.map(function(c){return {src:c.src,k:c.k};}),
+    qIdx:qIdx, stats:sessStats
+  }));}catch(e){}
+}
+function clearSession(){try{localStorage.removeItem(LSSESS);}catch(e){}}
+function restoreSession(){
+  var raw;try{raw=localStorage.getItem(LSSESS);}catch(e){}
+  if(!raw)return;
+  var s;try{s=JSON.parse(raw);}catch(e){return;}
+  if(!s||s.date!==new Date().toDateString()||!s.queue||!s.queue.length)return;
+  Promise.all(s.sel.map(loadSource)).then(function(){
+    var q=[];
+    s.queue.forEach(function(item){
+      var arr=dataCache[item.src];if(!arr)return;
+      for(var i=0;i<arr.length;i++){
+        var w=arr[i];
+        if(key(item.src,w.k||w.de)===item.k){q.push({src:item.src,w:w,k:item.k,isNew:!store.words[item.k]});break;}
+      }
+    });
+    if(!q.length||s.qIdx>=q.length){clearSession();return;}
+    selSources=s.sel;store.sel=s.sel;saveStore();
+    queue=q;qIdx=s.qIdx;sessStats=s.stats||{due:0,fresh:0,forgot:0,done:0,rev:0,nw:0};undoStack=[];
+    showView('vStudy');
+    renderCard();
+  }).catch(function(){});
+}
 
 function startSession(){
   if(!selSources.length){alert('请至少选择一个单词范围');return;}
@@ -334,21 +385,28 @@ function startSession(){
       });
     });
     var allowed=Math.max(0,store.newPerDay-store.newCount);
+    /* 同一天固定顺序：已打分的卡退出，剩下卡相对顺序不变，重开也不重抽 */
+    var rank=function(c){return dayRank(c.k);};
+    var byRank=function(a,b){return rank(a)-rank(b);};
+    var freshPick;
     if(store.order==='list'){
-      due.sort(function(a,b){return a.st.next-b.st.next;});
-      queue=due.concat(fresh.slice(0,allowed));
+      freshPick=fresh.slice(0,allowed);
+      queue=due.concat(freshPick);
     }else if(store.order==='split'){
-      queue=shuffle(due).concat(shuffle(fresh).slice(0,allowed));
+      freshPick=fresh.slice().sort(byRank).slice(0,allowed);
+      queue=due.slice().sort(byRank).concat(freshPick);
     }else{
-      queue=shuffle(due.concat(shuffle(fresh).slice(0,allowed)));
+      freshPick=fresh.slice().sort(byRank).slice(0,allowed);
+      queue=due.concat(freshPick).sort(byRank);
     }
     if(!queue.length){
       alert('🎉 太棒了！所选范围内今日没有到期的单词。');
       return;
     }
-    qIdx=0;sessStats={due:due.length,fresh:Math.min(allowed,fresh.length),forgot:0,done:0,rev:0,nw:0};undoStack=[];
+    qIdx=0;sessStats={due:due.length,fresh:freshPick.length,forgot:0,done:0,rev:0,nw:0};undoStack=[];
     showView('vStudy');
     renderCard();
+    saveSession();
   }).catch(function(e){
     var el=document.getElementById('loadErr');
     el.style.display='block';
@@ -384,15 +442,23 @@ function renderCard(){
   var tip=document.getElementById('cTip');
   if(cur.w.tip){tip.textContent='💡 '+cur.w.tip;tip.style.display='block';}else{tip.style.display='none';}
   document.getElementById('grades').classList.add('hide');
+  /* 打分按钮显示实际间隔（与 App 一致：新词良好 1天、简单 5天） */
+  var box=cur.st?cur.st.box:(store.words[cur.k]?store.words[cur.k].box:0);
+  var goodBox=Math.min(MASTER_BOX,box+1), easyBox=Math.min(MASTER_BOX,box+2);
+  document.getElementById('gAgain').textContent='重来 <1分';
+  document.getElementById('gHard').textContent='困难 <10分';
+  document.getElementById('gGood').textContent='良好 '+fmtInterval(Math.max(NEXT[goodBox],GOOD_MIN));
+  document.getElementById('gEasy').textContent='简单 '+fmtInterval(Math.max(NEXT[easyBox],EASY_MIN));
   updateUndoBtn();
   var pct=Math.round(qIdx/queue.length*100);
   document.getElementById('progBar').style.width=pct+'%';
   document.getElementById('progText').textContent=(qIdx+1)+' / '+queue.length;
 }
 window.flipCard=function(){
-  flipped=!flipped;
-  document.getElementById('card').classList.toggle('flipped',flipped);
-  if(flipped)document.getElementById('grades').classList.remove('hide');
+  if(flipped)return; /* 只显示释义，不翻回（与 App 一致） */
+  flipped=true;
+  document.getElementById('card').classList.add('flipped');
+  document.getElementById('grades').classList.remove('hide');
 };
 function speakWord(){
   try{
@@ -410,21 +476,31 @@ if('speechSynthesis' in window){speechSynthesis.getVoices();}
 window.grade=function(g){
   var now=Date.now(),k=cur.k;
   var prev=store.words[k]?{box:store.words[k].box,next:store.words[k].next}:null;
-  undoStack.push({qIdx:qIdx,k:k,prev:prev,newCount:store.newCount,done:sessStats.done,forgot:sessStats.forgot,rev:sessStats.rev,nw:sessStats.nw});
+  var qSize=queue.length;
+  /* 重来插到 3 张后、困难插到队尾（最后一张不重插）；与 App 一致 */
+  var reinsertAt=-1;
+  if(qIdx+1<qSize){
+    if(g===0)reinsertAt=Math.min(qIdx+4,qSize);
+    else if(g===1)reinsertAt=qSize;
+  }
+  undoStack.push({qIdx:qIdx,k:k,prev:prev,newCount:store.newCount,done:sessStats.done,forgot:sessStats.forgot,rev:sessStats.rev,nw:sessStats.nw,reinsertAt:reinsertAt});
   var st=store.words[k]||{box:0,next:0};
   var isNew=!store.words[k];
-  if(g===0){st.box=0;st.next=now+10*60*1000;sessStats.forgot++;}
-  else if(g===1){st.next=now+(st.box>0?NEXT[st.box]:10*60*1000);}
-  else{st.box=Math.min(MASTER_BOX,st.box+1);st.next=now+NEXT[st.box];}
+  var box=st.box;
+  if(g===0){st.box=0;st.next=now+AGAIN_DELAY;sessStats.forgot++;}
+  else if(g===1){st.next=now+HARD_DELAY;}
+  else if(g===2){st.box=Math.min(MASTER_BOX,box+1);st.next=now+Math.max(NEXT[st.box],GOOD_MIN);}
+  else{st.box=Math.min(MASTER_BOX,box+2);st.next=now+Math.max(NEXT[st.box],EASY_MIN);}
   store.words[k]=st;
   if(isNew){store.newCount++;}
   sessStats.done++;
   if(cur.isNew)sessStats.nw++;else sessStats.rev++;
   saveStore();
+  if(reinsertAt>=0)queue.splice(reinsertAt,0,cur);
   qIdx++;
   updateUndoBtn();
-  if(qIdx<queue.length)renderCard();
-  else finishSession();
+  if(qIdx<queue.length){renderCard();saveSession();}
+  else{clearSession();finishSession();}
 };
 window.undoGrade=function(){
   var u=undoStack.pop();
@@ -432,10 +508,12 @@ window.undoGrade=function(){
   if(u.prev)store.words[u.k]=u.prev; else delete store.words[u.k];
   store.newCount=u.newCount;
   sessStats.done=u.done;sessStats.forgot=u.forgot;sessStats.rev=u.rev||0;sessStats.nw=u.nw||0;
+  if(u.reinsertAt>=0&&u.reinsertAt<queue.length&&queue[u.reinsertAt].k===u.k)queue.splice(u.reinsertAt,1);
   saveStore();
   qIdx=u.qIdx;
   showView('vStudy');
   renderCard();
+  saveSession();
 };
 function updateUndoBtn(){
   var b=document.getElementById('undoBtn');
@@ -445,6 +523,7 @@ window.quitSession=function(){finishSession(true);};
 
 function boxName(b){return b>=MASTER_BOX?'已掌握':'Box '+b;}
 function finishSession(quit){
+  clearSession();
   var s=sessStats;
   document.getElementById('doneTitle').textContent=quit?'本次结束':'本轮完成！🎉';
   document.getElementById('doneSub').textContent=quit?'进度已保存，下次继续。':'今日任务完成，记得明天回来复习！';
