@@ -160,9 +160,9 @@ fun PosChip(text: String) {
 
 /** 助记块（德语助手，网站同款）：默认只显示 3 行，点一下展开全文；无内容时不占位。 */
 @Composable
-fun MnemonicBlock(text: String?, modifier: Modifier = Modifier) {
+fun MnemonicBlock(text: String?, modifier: Modifier = Modifier, initiallyExpanded: Boolean = false) {
     if (text.isNullOrBlank()) return
-    var expanded by remember { mutableStateOf(false) }
+    var expanded by remember(text) { mutableStateOf(initiallyExpanded) }
     Surface(
         color = DelernenColors.Chip,
         shape = MaterialTheme.shapes.medium,

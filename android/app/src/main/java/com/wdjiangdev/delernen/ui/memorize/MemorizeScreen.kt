@@ -545,9 +545,11 @@ private fun ColumnScope.StudyCard(card: SrsCard, flipped: Boolean, onReveal: () 
                         modifier = Modifier.padding(top = 4.dp)
                     )
                 }
+                // 背单词卡默认全文显示助记（不截三行）：卡片本身可滚，点一下仍可收起。
                 MnemonicBlock(
                     DataRepo.mnemonicFor(card.de),
-                    Modifier.padding(top = 12.dp)
+                    Modifier.padding(top = 12.dp),
+                    initiallyExpanded = true
                 )
                 if (posLabel(card.pos).isNotBlank()) {
                     Box(Modifier.padding(top = 10.dp)) {
