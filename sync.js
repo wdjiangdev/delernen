@@ -1,5 +1,5 @@
 /* DeLernen 账号同步：登录后把背单词进度（delernen-srs-v1）与课页学习记录
-   （nicosweg-<课>-done / -steps / -videosrc）与服务器合并同步。
+   （nicosweg-<课>-done / -steps / -srs / -videosrc）与服务器合并同步。
    未登录时除右下角登录按钮外不做任何事；所有错误静默，绝不影响页面功能。 */
 (function () {
   'use strict';
@@ -25,6 +25,7 @@
   if (lessonMatch) {
     watched.push('nicosweg-' + lessonMatch[1] + '-done');
     watched.push('nicosweg-' + lessonMatch[1] + '-steps');
+    watched.push('nicosweg-' + lessonMatch[1] + '-srs');
     watched.push('nicosweg-videosrc');
   }
   function isWatched(k) { return watched.indexOf(k) >= 0; }
