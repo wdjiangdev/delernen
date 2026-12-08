@@ -3,7 +3,11 @@ import com.wdjiangdev.delernen.ui.components.ThemeToggleButton
 
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -470,8 +474,10 @@ private fun ColumnScope.StudyCard(card: SrsCard, flipped: Boolean, onReveal: () 
         onClick = if (flipped) null else onReveal
     ) {
         // 德语原文固定在顶部，两种状态位置、字号完全一致；释义只在下方补充出现。
-        // 单词下方的内容（发音按钮 / 提示 / 释义）占满剩余高度并垂直居中：短卡不再
-        // 下面留大片空白，长内容仍可在下半区滚动，点出释义时单词位置不动。
+        // 下半区（发音按钮 / 提示 / 释义 / 助记）占满剩余高度：内容不足时垂直居中，
+        // 超长时整区可滚，右侧有滚动条；换卡时回到顶部。1.5.39 的 weight + verticalScroll
+        // + Arrangement.Center 在内容超长时滚不动，助记和词性被裁在卡底，改用
+        // BoxWithConstraints 量出可用高度、滚动列 min 高取满：短内容居中、长内容可滚。
         Column(
             Modifier.fillMaxSize().padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -490,11 +496,18 @@ private fun ColumnScope.StudyCard(card: SrsCard, flipped: Boolean, onReveal: () 
                     modifier = Modifier.padding(top = 10.dp)
                 )
             }
+        val scrollState = rememberScrollState()
+        LaunchedEffect(card) { scrollState.scrollTo(0) }
+        BoxWithConstraints(
+            Modifier
+                .weight(1f)
+                .padding(top = 16.dp)
+        ) {
+            val viewportH = maxHeight
             Column(
                 Modifier
-                    .weight(1f)
-                    .verticalScroll(rememberScrollState())
-                    .padding(top = 16.dp),
+                    .verticalScroll(scrollState)
+                    .heightIn(min = viewportH),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
@@ -543,6 +556,27 @@ private fun ColumnScope.StudyCard(card: SrsCard, flipped: Boolean, onReveal: () 
                 }
             }
             }
+            // 右侧细滚动条：内容超长时才出现，提示下半区可以上下滑。
+            if (scrollState.maxValue > 0) {
+                val density = LocalDensity.current
+                val trackHpx = with(density) { viewportH.toPx() }
+                val thumbHpx = (trackHpx * trackHpx / (trackHpx + scrollState.maxValue))
+                    .coerceAtLeast(with(density) { 24.dp.toPx() })
+                val thumbOffsetPx = scrollState.value.toFloat() / scrollState.maxValue *
+                    (trackHpx - thumbHpx)
+                Box(
+                    Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(top = with(density) { thumbOffsetPx.toDp() })
+                        .width(4.dp)
+                        .height(with(density) { thumbHpx.toDp() })
+                        .background(
+                            DelernenColors.Text3.copy(alpha = 0.4f),
+                            RoundedCornerShape(2.dp)
+                        )
+                )
+            }
+        }
         }
     }
 }
