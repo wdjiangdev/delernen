@@ -8361,5 +8361,2007 @@
   "pos": "verb",
   "tip": "",
   "topic": "工作学习·日常作息"
+ },
+ {
+  "de": "angestellt",
+  "en": "employed (with a permanent contract)",
+  "zh": "受雇的；有正式工作的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "angestellt"
+ },
+ {
+  "de": "Achtung!",
+  "en": "Attention! Watch out!",
+  "zh": "注意！小心！",
+  "pos": "other",
+  "tip": "",
+  "topic": "旅行休闲·天气自然",
+  "k": "Achtung!"
+ },
+ {
+  "de": "die Betriebswirtschaft (nur Sg.)",
+  "en": "business administration; business economics",
+  "zh": "企业经济学；工商管理",
+  "pos": "noun",
+  "tip": "",
+  "topic": "旅行休闲·天气自然",
+  "k": "Betriebswirtschaft (f., nur Singular)"
+ },
+ {
+  "de": "etwas ein|leiten",
+  "en": "to initiate; to introduce; to set in motion",
+  "zh": "引入；启动；着手",
+  "pos": "verb",
+  "tip": "",
+  "topic": "旅行休闲·天气自然",
+  "k": "etwas ein|leiten",
+  "past": "leitete ein",
+  "pp": "eingeleitet"
+ },
+ {
+  "de": "der Geschäftsmann, die Geschäftsmänner / die Geschäftsfrau, die Geschäftsfrauen",
+  "en": "businessman; businesswoman",
+  "zh": "商人；生意人",
+  "pos": "noun",
+  "tip": "",
+  "topic": "旅行休闲·天气自然",
+  "k": "Geschäftsmann, -männer/Geschäftsfrau, -en"
+ },
+ {
+  "de": "handwerklich",
+  "en": "manual; craft; by hand",
+  "zh": "手工的；手艺上的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "旅行休闲·天气自然",
+  "k": "handwerklich"
+ },
+ {
+  "de": "heimlich",
+  "en": "secret; secretly",
+  "zh": "秘密的；偷偷的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "旅行休闲·天气自然",
+  "k": "heimlich"
+ },
+ {
+  "de": "sich küssen",
+  "en": "to kiss (each other)",
+  "zh": "接吻；亲吻",
+  "pos": "verb",
+  "tip": "",
+  "topic": "旅行休闲·天气自然",
+  "k": "sich küssen",
+  "past": "küsste sich",
+  "pp": "sich geküsst"
+ },
+ {
+  "de": "optimistisch",
+  "en": "optimistic",
+  "zh": "乐观的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "旅行休闲·天气自然",
+  "k": "optimistisch"
+ },
+ {
+  "de": "unabhängig",
+  "en": "independent",
+  "zh": "独立的；自主的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "旅行休闲·天气自然",
+  "k": "unabhängig"
+ },
+ {
+  "de": "das Vorbild, die Vorbilder",
+  "en": "role model; example",
+  "zh": "榜样；楷模",
+  "pos": "noun",
+  "tip": "",
+  "topic": "旅行休闲·天气自然",
+  "k": "Vorbild, -er (n.)"
+ },
+ {
+  "de": "der Zweiradmechatroniker, die Zweiradmechatroniker / die Zweiradmechantronikerin, die Zweiradmechantronikerinnen",
+  "en": "two-wheeler mechatronics technician",
+  "zh": "两轮车机电技师",
+  "pos": "noun",
+  "tip": "",
+  "topic": "旅行休闲·天气自然",
+  "k": "Zweiradmechatroniker, -/Zweiradmechantronikerin, -nen"
+ },
+ {
+  "de": "gestresst",
+  "en": "stressed",
+  "zh": "有压力的；紧张的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "gestresst"
+ },
+ {
+  "de": "das Grafikprogramm, die Grafikprogramme",
+  "en": "graphics program; image editing software",
+  "zh": "图形程序；绘图软件",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Grafikprogramm, -e (n.)"
+ },
+ {
+  "de": "aufeinander|treffen",
+  "en": "to meet (each other); to run into each other",
+  "zh": "相遇；碰见",
+  "pos": "verb",
+  "tip": "",
+  "topic": "家庭人物·身体健康",
+  "k": "aufeinander|treffen",
+  "past": "traf aufeinander",
+  "pp": "aufeinandergetroffen"
+ },
+ {
+  "de": "etwas als etwas empfinden",
+  "en": "to perceive something as something; to feel something to be something",
+  "zh": "把某事看作／感觉为某样",
+  "pos": "verb",
+  "tip": "",
+  "topic": "家庭人物·身体健康",
+  "k": "etwas als etwas empfinden",
+  "past": "empfand etwas als etwas",
+  "pp": "etwas als etwas empfunden"
+ },
+ {
+  "de": "interkulturell",
+  "en": "intercultural",
+  "zh": "跨文化的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "家庭人物·身体健康",
+  "k": "interkulturell"
+ },
+ {
+  "de": "respektlos",
+  "en": "disrespectful",
+  "zh": "不尊敬的；无礼的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "家庭人物·身体健康",
+  "k": "respektlos"
+ },
+ {
+  "de": "die Unpünktlichkeit (nur Sg.)",
+  "en": "unpunctuality",
+  "zh": "不守时",
+  "pos": "noun",
+  "tip": "",
+  "topic": "家庭人物·身体健康",
+  "k": "Unpünktlichkeit (f., nur Singular)"
+ },
+ {
+  "de": "wirken",
+  "en": "to seem; to appear; to make an impression",
+  "zh": "显得；看起来像",
+  "pos": "verb",
+  "tip": "",
+  "topic": "家庭人物·身体健康",
+  "k": "wirken",
+  "past": "wirkte",
+  "pp": "gewirkt"
+ },
+ {
+  "de": "das Hochzeitsfoto, die Hochzeitsfotos",
+  "en": "wedding photo",
+  "zh": "婚礼照片",
+  "pos": "noun",
+  "tip": "",
+  "topic": "旅行休闲·天气自然",
+  "k": "Hochzeitsfoto, -s (n.)"
+ },
+ {
+  "de": "sich ein neues Leben auf|bauen",
+  "en": "to start a new life; to build a new life",
+  "zh": "开始新生活；重建生活",
+  "pos": "verb",
+  "tip": "",
+  "topic": "旅行休闲·天气自然",
+  "k": "sich ein neues Leben auf|bauen",
+  "past": "baute sich ein neues Leben auf",
+  "pp": "sich ein neues Leben aufgebaut"
+ },
+ {
+  "de": "die Gemeinsamkeit, die Gemeinsamkeiten",
+  "en": "something in common; common ground",
+  "zh": "共同点；共同之处",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Gemeinsamkeit, -en (f.)"
+ },
+ {
+  "de": "der Schritt, die Schritte",
+  "en": "step (towards a goal)",
+  "zh": "步骤；一步",
+  "pos": "noun",
+  "tip": "",
+  "topic": "家庭人物·身体健康",
+  "k": "Schritt, -e (m.)"
+ },
+ {
+  "de": "jemanden ärgern",
+  "en": "to annoy someone",
+  "zh": "惹恼某人；使某人生气",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "jemanden ärgern",
+  "past": "ärgerte",
+  "pp": "geärgert"
+ },
+ {
+  "de": "jemanden stressen",
+  "en": "to stress someone (out)",
+  "zh": "使某人有压力",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "jemanden stressen",
+  "past": "stresste",
+  "pp": "gestresst"
+ },
+ {
+  "de": "etwas verpassen",
+  "en": "to miss (a bus, train, flight)",
+  "zh": "错过（车、飞机等）",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "etwas verpassen",
+  "past": "verpasste",
+  "pp": "verpasst"
+ },
+ {
+  "de": "etwas mit etwas verbinden",
+  "en": "to connect something with something; to combine",
+  "zh": "把某物与某物联系／结合起来",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "etwas mit etwas verbinden",
+  "past": "verband",
+  "pp": "verbunden"
+ },
+ {
+  "de": "der Ausgleich, die Ausgleiche",
+  "en": "balance; compensation; something to balance things out",
+  "zh": "平衡；调剂；补偿",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Ausgleich, -e (m., meist Singular)"
+ },
+ {
+  "de": "die Empfehlung, die Empfehlungen",
+  "en": "recommendation",
+  "zh": "推荐；建议",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Empfehlung, -en (f.)"
+ },
+ {
+  "de": "sich entspannen",
+  "en": "to relax",
+  "zh": "放松；休息",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "sich entspannen",
+  "past": "entspannte sich",
+  "pp": "sich entspannt"
+ },
+ {
+  "de": "die Klinik, die Kliniken",
+  "en": "clinic",
+  "zh": "诊所；专科医院",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Klinik, -en (f.)"
+ },
+ {
+  "de": "körperlich",
+  "en": "physical; bodily",
+  "zh": "身体的；肉体的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "körperlich"
+ },
+ {
+  "de": "der Nachtdienst, die Nachtdienste",
+  "en": "night shift; night duty",
+  "zh": "夜班",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Nachtdienst, -e (m.)"
+ },
+ {
+  "de": "psychisch",
+  "en": "psychological; mental",
+  "zh": "心理的；精神的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "psychisch"
+ },
+ {
+  "de": "der Sinn (nur Sg.)",
+  "en": "meaning; sense",
+  "zh": "意义；意思",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Sinn (m., hier nur Singular)"
+ },
+ {
+  "de": "die Work-Life-Balance, die Work-Life-Balances",
+  "en": "work-life balance",
+  "zh": "工作与生活的平衡",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Work-Life-Balance, -s (f., aus dem Englischen)"
+ },
+ {
+  "de": "roh",
+  "en": "raw; uncooked",
+  "zh": "生的；未加工的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "家庭人物·身体健康",
+  "k": "roh"
+ },
+ {
+  "de": "der Ansprechpartner, die Ansprechpartner / die Ansprechpartnerin, die Ansprechpartnerinnen",
+  "en": "contact person",
+  "zh": "联系人；负责人",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Ansprechpartner, -/Ansprechpartnerin, -nen"
+ },
+ {
+  "de": "etwas an|treten",
+  "en": "to start (something); to begin",
+  "zh": "开始（某事）；着手",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "etwas an|treten",
+  "past": "trat an",
+  "pp": "angetreten"
+ },
+ {
+  "de": "sich aus|kennen",
+  "en": "to know one's way around; to be knowledgeable about something",
+  "zh": "熟悉；了解；精通",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "sich aus|kennen",
+  "past": "kannte sich aus",
+  "pp": "sich ausgekannt"
+ },
+ {
+  "de": "die Bewerbungsunterlagen (nur Pl.)",
+  "en": "application documents",
+  "zh": "求职申请材料",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Bewerbungsunterlagen (nur Plural)"
+ },
+ {
+  "de": "Erfahrungen sammeln",
+  "en": "to gain experience",
+  "zh": "积累经验",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Erfahrungen sammeln",
+  "past": "sammelte Erfahrungen",
+  "pp": "Erfahrungen gesammelt"
+ },
+ {
+  "de": "das Programm, die Programme",
+  "en": "program; software",
+  "zh": "程序；软件",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Programm, -e (n.)"
+ },
+ {
+  "de": "fließend in Wort und Schrift",
+  "en": "fluent in speech and writing",
+  "zh": "口头和书面都流利的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "fließend in Wort und Schrift"
+ },
+ {
+  "de": "die Grundkenntnisse (nur Pl.)",
+  "en": "basic knowledge",
+  "zh": "基础知识",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Grundkenntnisse (nur Plural)"
+ },
+ {
+  "de": "die Kommunikation (nur Sg.)",
+  "en": "communication",
+  "zh": "沟通；交流",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Kommunikation (f., nur Singular)"
+ },
+ {
+  "de": "das Marketing (nur Sg.)",
+  "en": "marketing",
+  "zh": "营销；市场推广",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Marketing (n., nur Singular)"
+ },
+ {
+  "de": "die Presse (nur Sg.)",
+  "en": "the press; the media",
+  "zh": "新闻界；报刊",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Presse (f., nur Singular)"
+ },
+ {
+  "de": "jemanden/etwas zeichnen",
+  "en": "to draw; to sketch",
+  "zh": "画（画）；描绘",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "(jemanden/etwas) zeichnen",
+  "past": "zeichnete",
+  "pp": "gezeichnet"
+ },
+ {
+  "de": "die Kosmetik (nur Sg.)",
+  "en": "cosmetics",
+  "zh": "化妆品；美容用品",
+  "pos": "noun",
+  "tip": "",
+  "topic": "家庭人物·身体健康",
+  "k": "Kosmetik (f., nur Singular)"
+ },
+ {
+  "de": "die Puppe, die Puppen",
+  "en": "doll",
+  "zh": "玩偶；娃娃",
+  "pos": "noun",
+  "tip": "",
+  "topic": "家庭人物·身体健康",
+  "k": "Puppe, -n (f.)"
+ },
+ {
+  "de": "der Sportwagen, die Sportwagen",
+  "en": "sports car",
+  "zh": "跑车；运动型汽车",
+  "pos": "noun",
+  "tip": "",
+  "topic": "家庭人物·身体健康",
+  "k": "Sportwagen, - (m.)"
+ },
+ {
+  "de": "attraktiv",
+  "en": "attractive",
+  "zh": "有吸引力的；好看的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "家庭人物·身体健康",
+  "k": "attraktiv"
+ },
+ {
+  "de": "schlank",
+  "en": "slim; slender",
+  "zh": "苗条的；瘦的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "家庭人物·身体健康",
+  "k": "schlank"
+ },
+ {
+  "de": "der Anteil, die Anteile",
+  "en": "share; part; proportion",
+  "zh": "份额；部分；比例",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Anteil, -e (m.)"
+ },
+ {
+  "de": "die Rente, die Renten",
+  "en": "pension",
+  "zh": "养老金；退休金",
+  "pos": "noun",
+  "tip": "",
+  "topic": "家庭人物·身体健康",
+  "k": "Rente, -n (f.)"
+ },
+ {
+  "de": "die Verschwendung, die Verschwendungen",
+  "en": "waste",
+  "zh": "浪费",
+  "pos": "noun",
+  "tip": "",
+  "topic": "家庭人物·身体健康",
+  "k": "Verschwendung, -en (f., meist Singular)"
+ },
+ {
+  "de": "das Date, die Dates",
+  "en": "date",
+  "zh": "约会",
+  "pos": "noun",
+  "tip": "",
+  "topic": "旅行休闲·天气自然",
+  "k": "Date, -s (n., aus dem Englischen)"
+ },
+ {
+  "de": "intelligent",
+  "en": "intelligent",
+  "zh": "聪明的；智慧的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "旅行休闲·天气自然",
+  "k": "intelligent"
+ },
+ {
+  "de": "loyal",
+  "en": "loyal",
+  "zh": "忠诚的；忠实的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "旅行休闲·天气自然",
+  "k": "loyal"
+ },
+ {
+  "de": "Siehst du!",
+  "en": "See! Told you so!",
+  "zh": "你看吧！（早就告诉你了）",
+  "pos": "other",
+  "tip": "",
+  "topic": "家庭人物·身体健康",
+  "k": "Siehst du!"
+ },
+ {
+  "de": "ab|warten",
+  "en": "to wait (for something to happen)",
+  "zh": "等待；等到……发生",
+  "pos": "verb",
+  "tip": "",
+  "topic": "问候介绍·数字时间",
+  "k": "ab|warten",
+  "past": "wartete ab",
+  "pp": "abgewartet"
+ },
+ {
+  "de": "die Aufforderung, die Aufforderungen",
+  "en": "request; demand",
+  "zh": "要求；请求",
+  "pos": "noun",
+  "tip": "",
+  "topic": "问候介绍·数字时间",
+  "k": "Aufforderung, -en (f.)"
+ },
+ {
+  "de": "die Aussage, die Aussagen",
+  "en": "statement; what someone says",
+  "zh": "陈述；说法；内容",
+  "pos": "noun",
+  "tip": "",
+  "topic": "问候介绍·数字时间",
+  "k": "Aussage, -n (f.)"
+ },
+ {
+  "de": "die Äußerung, die Äußerungen",
+  "en": "utterance; remark",
+  "zh": "言论；表态",
+  "pos": "noun",
+  "tip": "",
+  "topic": "问候介绍·数字时间",
+  "k": "Äußerung, -en (f.)"
+ },
+ {
+  "de": "sich beeilen",
+  "en": "to hurry (up)",
+  "zh": "赶快；抓紧",
+  "pos": "verb",
+  "tip": "",
+  "topic": "问候介绍·数字时间",
+  "k": "sich beeilen",
+  "past": "beeilte sich",
+  "pp": "sich beeilt"
+ },
+ {
+  "de": "die Beziehungskrise, die Beziehungskrisen",
+  "en": "relationship crisis",
+  "zh": "感情危机",
+  "pos": "noun",
+  "tip": "",
+  "topic": "问候介绍·数字时间",
+  "k": "Beziehungskrise, -n (f.)"
+ },
+ {
+  "de": "Das ist doch Unsinn!",
+  "en": "That's nonsense!; I don't believe it!",
+  "zh": "这根本是胡说！",
+  "pos": "other",
+  "tip": "",
+  "topic": "问候介绍·数字时间",
+  "k": "Das ist doch Unsinn!"
+ },
+ {
+  "de": "Du hast doch keine Ahnung!",
+  "en": "You have no idea!; You don't know anything about it!",
+  "zh": "你根本不懂！",
+  "pos": "other",
+  "tip": "",
+  "topic": "问候介绍·数字时间",
+  "k": "Du hast doch keine Ahnung!"
+ },
+ {
+  "de": "die Ebene, die Ebenen",
+  "en": "level; area",
+  "zh": "层面；方面",
+  "pos": "noun",
+  "tip": "",
+  "topic": "问候介绍·数字时间",
+  "k": "Ebene, -n (f.)"
+ },
+ {
+  "de": "Jetzt fang nicht wieder damit an!",
+  "en": "Don't start that again!",
+  "zh": "别又提这事了！",
+  "pos": "other",
+  "tip": "",
+  "topic": "问候介绍·数字时间",
+  "k": "Jetzt fang nicht wieder damit an!"
+ },
+ {
+  "de": "komisch",
+  "en": "strange; odd",
+  "zh": "奇怪的；古怪的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "问候介绍·数字时间",
+  "k": "komisch"
+ },
+ {
+  "de": "das Kommunikationsproblem, die Kommunikationsprobleme",
+  "en": "communication problem",
+  "zh": "沟通问题",
+  "pos": "noun",
+  "tip": "",
+  "topic": "问候介绍·数字时间",
+  "k": "Kommunikationsproblem, -e (n.)"
+ },
+ {
+  "de": "in einer Krise stecken",
+  "en": "to be in a crisis; to be stuck in a difficult situation",
+  "zh": "陷入危机；处于困境",
+  "pos": "verb",
+  "tip": "",
+  "topic": "问候介绍·数字时间",
+  "k": "in einer Krise stecken",
+  "past": "steckte in einer Krise",
+  "pp": "in einer Krise gesteckt"
+ },
+ {
+  "de": "das Modell, die Modelle",
+  "en": "model; concept",
+  "zh": "模式；概念；模型",
+  "pos": "noun",
+  "tip": "",
+  "topic": "问候介绍·数字时间",
+  "k": "Modell, -e (n.)"
+ },
+ {
+  "de": "jemandem etwas raten",
+  "en": "to advise someone (to do something)",
+  "zh": "给某人出主意；建议某人做某事",
+  "pos": "verb",
+  "tip": "",
+  "topic": "问候介绍·数字时间",
+  "k": "jemandem etwas raten",
+  "past": "riet",
+  "pp": "geraten"
+ },
+ {
+  "de": "sachlich",
+  "en": "factual; objective; matter-of-fact",
+  "zh": "客观的；就事论事的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "问候介绍·数字时间",
+  "k": "sachlich"
+ },
+ {
+  "de": "So ein Quatsch!",
+  "en": "What nonsense!; Rubbish!",
+  "zh": "胡说八道！",
+  "pos": "other",
+  "tip": "",
+  "topic": "问候介绍·数字时间",
+  "k": "So ein Quatsch!"
+ },
+ {
+  "de": "So ein Unsinn!",
+  "en": "What nonsense!",
+  "zh": "简直是胡说！",
+  "pos": "other",
+  "tip": "",
+  "topic": "问候介绍·数字时间",
+  "k": "So ein Unsinn!"
+ },
+ {
+  "de": "jemanden verunsichern",
+  "en": "to unsettle someone; to make someone insecure",
+  "zh": "使某人不安；动摇某人",
+  "pos": "verb",
+  "tip": "",
+  "topic": "问候介绍·数字时间",
+  "k": "jemanden verunsichern",
+  "past": "verunsicherte",
+  "pp": "verunsichert"
+ },
+ {
+  "de": "die Produktion, die Produktionen",
+  "en": "production (department)",
+  "zh": "生产部门",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Produktion, -en (f.)"
+ },
+ {
+  "de": "für etwas/jemanden verantwortlich sein",
+  "en": "to be responsible for something/someone",
+  "zh": "对某事／某人负责",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "für etwas/jemanden verantwortlich sein",
+  "past": "war",
+  "pp": "gewesen"
+ },
+ {
+  "de": "der Vertrieb, die Vertriebe",
+  "en": "sales; distribution",
+  "zh": "销售；分销",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Vertrieb, -e (m.)"
+ },
+ {
+  "de": "der Abzug, die Abzüge",
+  "en": "deduction (from gross pay)",
+  "zh": "扣除；扣款",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Abzug, Abzüge (m.)"
+ },
+ {
+  "de": "die Einkommenssteuer, die Einkommenssteuern",
+  "en": "income tax",
+  "zh": "所得税",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Einkommenssteuer, -n (f.)"
+ },
+ {
+  "de": "die Kirchensteuer, die Kirchensteuern",
+  "en": "church tax",
+  "zh": "教会税",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Kirchensteuer, -n (f.)"
+ },
+ {
+  "de": "der Verdienst, die Verdienste",
+  "en": "earnings; income; pay",
+  "zh": "收入；报酬",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Verdienst, -e (m., meist Singular)"
+ },
+ {
+  "de": "etwas/jemanden an|fahren",
+  "en": "to hit/collide with something/someone (while driving)",
+  "zh": "撞上某物／某人",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "etwas/jemanden an|fahren",
+  "past": "fuhr an",
+  "pp": "angefahren"
+ },
+ {
+  "de": "atmen",
+  "en": "to breathe",
+  "zh": "呼吸",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "atmen",
+  "past": "atmete",
+  "pp": "geatmet"
+ },
+ {
+  "de": "bei Bewusstsein sein",
+  "en": "to be conscious",
+  "zh": "有意识；清醒",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "bei Bewusstsein sein",
+  "past": "war",
+  "pp": "gewesen"
+ },
+ {
+  "de": "brennen",
+  "en": "to burn; to be on fire",
+  "zh": "着火；燃烧",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "brennen; es brennt",
+  "past": "brannte",
+  "pp": "gebrannt"
+ },
+ {
+  "de": "der Fußgängerüberweg, die Fußgängerüberwege",
+  "en": "pedestrian crossing; crosswalk",
+  "zh": "人行横道；斑马线",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Fußgängerüberweg, -e (m.)"
+ },
+ {
+  "de": "der Fußgängerweg, die Fußgängerwege",
+  "en": "footpath; sidewalk",
+  "zh": "人行道",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Fußgängerweg, -e (m.)"
+ },
+ {
+  "de": "giftig",
+  "en": "poisonous; toxic",
+  "zh": "有毒的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "giftig"
+ },
+ {
+  "de": "herunter|kommen",
+  "en": "to come down",
+  "zh": "下来；降下来",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "herunter|kommen",
+  "past": "kam herunter",
+  "pp": "heruntergekommen"
+ },
+ {
+  "de": "das Loch, die Löcher",
+  "en": "hole",
+  "zh": "洞；坑；窟窿",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Loch, Löcher (n.)"
+ },
+ {
+  "de": "jemandem etwas melden",
+  "en": "to report (something to the authorities)",
+  "zh": "报告；通报",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "(jemandem) etwas melden",
+  "past": "meldete",
+  "pp": "gemeldet"
+ },
+ {
+  "de": "der Notfall, die Notfälle",
+  "en": "emergency",
+  "zh": "紧急情况；急诊",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Notfall, -fälle (m.)"
+ },
+ {
+  "de": "der Notruf, die Notrufe",
+  "en": "emergency call; emergency number",
+  "zh": "紧急呼救电话",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Notruf, -e (m.)"
+ },
+ {
+  "de": "die Notrufzentrale, die Notrufzentralen",
+  "en": "emergency call centre",
+  "zh": "急救调度中心",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Notrufzentrale, -n (f.)"
+ },
+ {
+  "de": "ohnmächtig",
+  "en": "unconscious; fainted",
+  "zh": "昏迷的；失去知觉的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "ohnmächtig"
+ },
+ {
+  "de": "retten",
+  "en": "to save; to rescue",
+  "zh": "救；拯救",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "retten",
+  "past": "rettete",
+  "pp": "gerettet"
+ },
+ {
+  "de": "tief",
+  "en": "deep",
+  "zh": "深的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "tief"
+ },
+ {
+  "de": "die Überschwemmung, die Überschwemmungen",
+  "en": "flood",
+  "zh": "洪水；水灾",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Überschwemmung, -en (f.)"
+ },
+ {
+  "de": "um|kippen",
+  "en": "to tip over; to fall over",
+  "zh": "翻倒；倒下",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "um|kippen",
+  "past": "kippte um",
+  "pp": "umgekippt"
+ },
+ {
+  "de": "der Verkehrsunfall, die Verkehrsunfälle",
+  "en": "traffic accident",
+  "zh": "交通事故",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Verkehrsunfall, -unfälle (m.)"
+ },
+ {
+  "de": "der Herzinfarkt, die Herzinfarkte",
+  "en": "heart attack",
+  "zh": "心肌梗死；心脏病发作",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Herzinfarkt, -e (m.)"
+ },
+ {
+  "de": "die Reha, die Rehas",
+  "en": "rehab; rehabilitation",
+  "zh": "康复治疗",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Reha, -s (f.)"
+ },
+ {
+  "de": "das Werkzeug, die Werkzeuge",
+  "en": "tool",
+  "zh": "工具",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Werkzeug, -e (n.)"
+ },
+ {
+  "de": "ätzend",
+  "en": "awful; terrible (slang)",
+  "zh": "糟透了的；讨厌的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "ätzend"
+ },
+ {
+  "de": "das Bundesland, die Bundesländer",
+  "en": "federal state",
+  "zh": "联邦州",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Bundesland, -länder (n.)"
+ },
+ {
+  "de": "die Erdkunde (nur Sg.)",
+  "en": "geography (school subject)",
+  "zh": "地理（课）",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Erdkunde (f., nur Singular)"
+ },
+ {
+  "de": "das Feld, die Felder",
+  "en": "field",
+  "zh": "田地；田野",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Feld, -er (n.)"
+ },
+ {
+  "de": "jemanden schlagen",
+  "en": "to hit/beat someone",
+  "zh": "打某人",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "jemanden schlagen",
+  "past": "schlug",
+  "pp": "geschlagen"
+ },
+ {
+  "de": "die Wiese, die Wiesen",
+  "en": "meadow",
+  "zh": "草地；草坪",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Wiese, -n (f.)"
+ },
+ {
+  "de": "die Option, die Optionen",
+  "en": "option",
+  "zh": "选择；可能性",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Option, -en (f.)"
+ },
+ {
+  "de": "das E-Learning (nur Sg.)",
+  "en": "e-learning",
+  "zh": "在线学习；电子学习",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "E-Learning (n., nur Singular, aus dem Englischen)"
+ },
+ {
+  "de": "jemandem etwas zu|schicken",
+  "en": "to send something to someone (by post/email)",
+  "zh": "给某人寄送某物",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "jemandem etwas zu|schicken",
+  "past": "schickte zu",
+  "pp": "zugeschickt"
+ },
+ {
+  "de": "das Austauschprogramm, die Austauschprogramme",
+  "en": "exchange programme",
+  "zh": "交流项目；交换生项目",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Austauschprogramm, -e (n.)"
+ },
+ {
+  "de": "der Master, die Master",
+  "en": "master's degree",
+  "zh": "硕士（学位）",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Master, - (m., aus dem Englischen)"
+ },
+ {
+  "de": "die Hitze (nur Sg.)",
+  "en": "heat",
+  "zh": "炎热；高温",
+  "pos": "noun",
+  "tip": "",
+  "topic": "旅行休闲·天气自然",
+  "k": "Hitze (f., nur Singular)"
+ },
+ {
+  "de": "die Region, die Regionen",
+  "en": "region",
+  "zh": "地区；区域",
+  "pos": "noun",
+  "tip": "",
+  "topic": "旅行休闲·天气自然",
+  "k": "Region, -en (f.)"
+ },
+ {
+  "de": "schmerzen",
+  "en": "to hurt; to ache",
+  "zh": "疼痛",
+  "pos": "verb",
+  "tip": "",
+  "topic": "家庭人物·身体健康",
+  "k": "schmerzen",
+  "past": "schmerzte",
+  "pp": "geschmerzt"
+ },
+ {
+  "de": "etwas spüren",
+  "en": "to feel; to sense something",
+  "zh": "感觉到；察觉到",
+  "pos": "verb",
+  "tip": "",
+  "topic": "家庭人物·身体健康",
+  "k": "etwas spüren",
+  "past": "spürte",
+  "pp": "gespürt"
+ },
+ {
+  "de": "die Durchsage, die Durchsagen",
+  "en": "announcement (over loudspeaker)",
+  "zh": "（广播）通知",
+  "pos": "noun",
+  "tip": "",
+  "topic": "旅行休闲·天气自然",
+  "k": "Durchsage, -n (f.)"
+ },
+ {
+  "de": "gefrieren",
+  "en": "to freeze",
+  "zh": "结冰；冻住",
+  "pos": "verb",
+  "tip": "",
+  "topic": "旅行休闲·天气自然",
+  "k": "gefrieren",
+  "past": "gefror",
+  "pp": "gefroren"
+ },
+ {
+  "de": "glatt",
+  "en": "icy; slippery (with ice)",
+  "zh": "结冰打滑的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "旅行休闲·天气自然",
+  "k": "glatt"
+ },
+ {
+  "de": "das öffentliche Verkehrsmittel, die öffentlichen Verkehrsmittel",
+  "en": "public transport",
+  "zh": "公共交通工具",
+  "pos": "noun",
+  "tip": "",
+  "topic": "旅行休闲·天气自然",
+  "k": "öffentliches Verkehrsmittel, öffentliche Verkehrsmittel (n.)"
+ },
+ {
+  "de": "das Abgas, die Abgase",
+  "en": "exhaust fumes",
+  "zh": "废气；尾气",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Abgas, -e (n.)"
+ },
+ {
+  "de": "ab|nehmen",
+  "en": "to decrease; to go down",
+  "zh": "减少；下降",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "ab|nehmen",
+  "past": "nahm ab",
+  "pp": "abgenommen"
+ },
+ {
+  "de": "etwas ab|stellen",
+  "en": "to switch off; to turn off",
+  "zh": "关掉；关闭",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "etwas ab|stellen",
+  "past": "stellte ab",
+  "pp": "abgestellt"
+ },
+ {
+  "de": "an|steigen",
+  "en": "to rise; to increase",
+  "zh": "上升；增加",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "an|steigen",
+  "past": "stieg an",
+  "pp": "angestiegen"
+ },
+ {
+  "de": "die Belastung, die Belastungen",
+  "en": "burden; harmful effect; pollution",
+  "zh": "负担；危害；污染",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Belastung, -en (f.)"
+ },
+ {
+  "de": "sich erhöhen",
+  "en": "to increase; to rise",
+  "zh": "升高；增加",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "sich erhöhen",
+  "past": "erhöhte sich",
+  "pp": "sich erhöht"
+ },
+ {
+  "de": "sich erwärmen",
+  "en": "to warm up; to get warmer",
+  "zh": "变暖；升温",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "sich erwärmen",
+  "past": "erwärmte sich",
+  "pp": "sich erwärmt"
+ },
+ {
+  "de": "der Experte, die Experten / die Expertin, die Expertinnen",
+  "en": "expert",
+  "zh": "专家",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Experte, -n/Expertin, -nen"
+ },
+ {
+  "de": "der Forscher, die Forscher / die Forscherin, die Forscherinnen",
+  "en": "researcher; scientist",
+  "zh": "研究者；科研人员",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Forscher, - /Forscherin, -nen"
+ },
+ {
+  "de": "der Gletscher, die Gletscher",
+  "en": "glacier",
+  "zh": "冰川",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Gletscher, - (m.)"
+ },
+ {
+  "de": "global",
+  "en": "global; worldwide",
+  "zh": "全球的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "global"
+ },
+ {
+  "de": "die globale Erwärmung (nur Sg.)",
+  "en": "global warming",
+  "zh": "全球变暖",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "globale Erwärmung (f., nur Singular)"
+ },
+ {
+  "de": "die Klimaprognose, die Klimaprognosen",
+  "en": "climate forecast",
+  "zh": "气候预测",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Klimaprognose, -n (f.)"
+ },
+ {
+  "de": "der Klimawandel (nur Sg.)",
+  "en": "climate change",
+  "zh": "气候变化",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Klimawandel (m., nur Singular)"
+ },
+ {
+  "de": "der Meeresspiegel (nur Sg.)",
+  "en": "sea level",
+  "zh": "海平面",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Meeresspiegel (m., nur Singular)"
+ },
+ {
+  "de": "der Motor, die Motoren",
+  "en": "motor; engine",
+  "zh": "发动机；马达",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Motor, -en (m.)"
+ },
+ {
+  "de": "die Periode, die Perioden",
+  "en": "period",
+  "zh": "时期；阶段",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Periode, -n (f.)"
+ },
+ {
+  "de": "die Prognose, die Prognosen",
+  "en": "forecast; prognosis",
+  "zh": "预测；预言",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Prognose, -n (f.)"
+ },
+ {
+  "de": "schmelzen",
+  "en": "to melt",
+  "zh": "融化",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "schmelzen",
+  "past": "schmolz",
+  "pp": "geschmolzen"
+ },
+ {
+  "de": "die Umwelt (nur Sg.)",
+  "en": "environment",
+  "zh": "环境",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Umwelt (f., nur Singular)"
+ },
+ {
+  "de": "die Umweltbelastung, die Umweltbelastungen",
+  "en": "environmental pollution; environmental impact",
+  "zh": "环境污染；环境负担",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Umweltbelastung, -en (f.)"
+ },
+ {
+  "de": "die Vermutung, die Vermutungen",
+  "en": "assumption; guess",
+  "zh": "猜测；推测",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Vermutung, -en (f.)"
+ },
+ {
+  "de": "der Vorsatz, die Vorsätze",
+  "en": "resolution; intention",
+  "zh": "决心；打算",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Vorsatz, Vorsätze (m.)"
+ },
+ {
+  "de": "zu|nehmen",
+  "en": "to increase; to grow",
+  "zh": "增加；增多",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "zu|nehmen",
+  "past": "nahm zu",
+  "pp": "zugenommen"
+ },
+ {
+  "de": "der Ausstoß, die Ausstöße",
+  "en": "emission",
+  "zh": "排放",
+  "pos": "noun",
+  "tip": "",
+  "topic": "住房方位·交通",
+  "k": "Ausstoß, Ausstöße (m.)"
+ },
+ {
+  "de": "für etwas verantwortlich sein",
+  "en": "to be responsible for something; to be to blame for something",
+  "zh": "对某事负责；是某事的原因",
+  "pos": "verb",
+  "tip": "",
+  "topic": "住房方位·交通",
+  "k": "für etwas verantwortlich sein",
+  "past": "war",
+  "pp": "gewesen"
+ },
+ {
+  "de": "etwas verbrennen",
+  "en": "to burn (something for energy)",
+  "zh": "燃烧（以获取能量）",
+  "pos": "verb",
+  "tip": "",
+  "topic": "住房方位·交通",
+  "k": "etwas verbrennen",
+  "past": "verbrannte",
+  "pp": "verbrannt"
+ },
+ {
+  "de": "etwas aus|stoßen",
+  "en": "to emit; to discharge",
+  "zh": "排放（废气等）",
+  "pos": "verb",
+  "tip": "",
+  "topic": "住房方位·交通",
+  "k": "etwas aus|stoßen",
+  "past": "stieß aus",
+  "pp": "ausgestoßen"
+ },
+ {
+  "de": "etwas aus etwas gewinnen",
+  "en": "to obtain something from something; to extract",
+  "zh": "从某物中获得／提取某物",
+  "pos": "verb",
+  "tip": "",
+  "topic": "住房方位·交通",
+  "k": "etwas aus etwas gewinnen",
+  "past": "gewann",
+  "pp": "gewonnen"
+ },
+ {
+  "de": "eine Rolle spielen",
+  "en": "to play an important role; to matter",
+  "zh": "起重要作用",
+  "pos": "verb",
+  "tip": "",
+  "topic": "住房方位·交通",
+  "k": "eine Rolle spielen",
+  "past": "spielte eine Rolle",
+  "pp": "eine Rolle gespielt"
+ },
+ {
+  "de": "die Attraktion, die Attraktionen",
+  "en": "attraction",
+  "zh": "吸引人的地方；景点",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "Attraktion, -en (f.)"
+ },
+ {
+  "de": "der Bär, die Bären",
+  "en": "bear",
+  "zh": "熊",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "Bär, -en (m.)"
+ },
+ {
+  "de": "der Bund (nur Sg.)",
+  "en": "the Federation (Germany); the federal state",
+  "zh": "联邦（德国）",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "Bund (m., nur Singular)"
+ },
+ {
+  "de": "der Bundestag (nur Sg.)",
+  "en": "Bundestag; German parliament",
+  "zh": "联邦议院",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "Bundestag (m., nur Singular)"
+ },
+ {
+  "de": "gültig",
+  "en": "valid",
+  "zh": "有效的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "",
+  "k": "gültig"
+ },
+ {
+  "de": "die Landkarte, die Landkarten",
+  "en": "map",
+  "zh": "地图",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "Landkarte, -n (f.)"
+ },
+ {
+  "de": "der Politiker, die Politiker / die Politikerin, die Politikerinnen",
+  "en": "politician",
+  "zh": "政治家；政客",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "Politiker, -/Politikerin, -nen"
+ },
+ {
+  "de": "touristisch",
+  "en": "touristic; tourist",
+  "zh": "旅游的；观光的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "",
+  "k": "touristisch"
+ },
+ {
+  "de": "der Vertreter, die Vertreter / die Vertreterin, die Vertreterinnen",
+  "en": "representative",
+  "zh": "代表",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "Vertreter, -/Vertreterin, -nen"
+ },
+ {
+  "de": "das Video, die Videos",
+  "en": "video",
+  "zh": "视频",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "das Video, die Videos"
+ },
+ {
+  "de": "ein Video drehen",
+  "en": "to shoot/film a video",
+  "zh": "拍视频",
+  "pos": "verb",
+  "tip": "",
+  "topic": "",
+  "k": "ein Video drehen",
+  "past": "drehte ein Video",
+  "pp": "ein Video gedreht"
+ },
+ {
+  "de": "der/die Einzige, die Einzigen",
+  "en": "the only one",
+  "zh": "唯一的一个人",
+  "pos": "noun",
+  "tip": "",
+  "topic": "家庭人物·身体健康",
+  "k": "Einzige, -n (m./f.)"
+ },
+ {
+  "de": "frustriert",
+  "en": "frustrated",
+  "zh": "沮丧的；受挫的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "家庭人物·身体健康",
+  "k": "frustriert"
+ },
+ {
+  "de": "der Migrationshintergrund (nur Sg.)",
+  "en": "migration background",
+  "zh": "移民背景",
+  "pos": "noun",
+  "tip": "",
+  "topic": "家庭人物·身体健康",
+  "k": "Migrationshintergrund (m., nur Singular)"
+ },
+ {
+  "de": "mutig",
+  "en": "brave; courageous",
+  "zh": "勇敢的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "家庭人物·身体健康",
+  "k": "mutig"
+ },
+ {
+  "de": "jemanden an|werben",
+  "en": "to recruit someone; to hire someone",
+  "zh": "招募某人；聘用某人",
+  "pos": "verb",
+  "tip": "",
+  "topic": "",
+  "k": "jemanden an|werben",
+  "past": "warb an",
+  "pp": "angeworben"
+ },
+ {
+  "de": "die Arbeitskraft, die Arbeitskräfte",
+  "en": "worker; workforce; labour",
+  "zh": "劳动力；工人",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "Arbeitskraft, -kräfte (f.)"
+ },
+ {
+  "de": "deren",
+  "en": "whose (feminine/plural, genitive relative pronoun)",
+  "zh": "她的／她们的（属格关系代词）",
+  "pos": "other",
+  "tip": "",
+  "topic": "",
+  "k": "deren"
+ },
+ {
+  "de": "dessen",
+  "en": "whose (masculine/neuter, genitive relative pronoun)",
+  "zh": "他的／它的（属格关系代词）",
+  "pos": "other",
+  "tip": "",
+  "topic": "",
+  "k": "dessen"
+ },
+ {
+  "de": "die Einführung (nur Sg.)",
+  "en": "introduction; implementation",
+  "zh": "引入；实行；采用",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "Einführung (f., nur Singular)"
+ },
+ {
+  "de": "der Lebensweg, die Lebenswege",
+  "en": "life path; course of life",
+  "zh": "人生道路；人生历程",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "Lebensweg, -e (m.)"
+ },
+ {
+  "de": "sich schwierig gestalten",
+  "en": "to turn out difficult; to be complicated",
+  "zh": "变得困难；进展艰难",
+  "pos": "verb",
+  "tip": "",
+  "topic": "",
+  "k": "sich schwierig gestalten",
+  "past": "gestaltete sich schwierig",
+  "pp": "sich schwierig gestaltet"
+ },
+ {
+  "de": "jemanden irgendwohin verschlagen",
+  "en": "to end up somewhere (due to circumstances)",
+  "zh": "某人因某种境遇来到某地",
+  "pos": "verb",
+  "tip": "",
+  "topic": "",
+  "k": "es verschlägt jemanden irgendwohin (verschlagen)",
+  "past": "verschlug jemanden irgendwohin",
+  "pp": "jemanden irgendwohin verschlagen"
+ },
+ {
+  "de": "etwas belegen",
+  "en": "to prove; to substantiate",
+  "zh": "证明；证实",
+  "pos": "verb",
+  "tip": "",
+  "topic": "",
+  "k": "etwas belegen",
+  "past": "belegte",
+  "pp": "belegt"
+ },
+ {
+  "de": "für jemanden bürgen",
+  "en": "to vouch for someone; to stand surety for someone",
+  "zh": "为某人担保",
+  "pos": "verb",
+  "tip": "",
+  "topic": "",
+  "k": "für jemanden bürgen",
+  "past": "bürgte",
+  "pp": "gebürgt"
+ },
+ {
+  "de": "das Dokument, die Dokumente",
+  "en": "document",
+  "zh": "文件；证件",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "Dokument, -e (n.)"
+ },
+ {
+  "de": "die Einschränkung, die Einschränkungen",
+  "en": "restriction; limitation; exception",
+  "zh": "限制；例外",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "Einschränkung, -en (f.)"
+ },
+ {
+  "de": "mit etwas/jemandem einverstanden sein",
+  "en": "to agree with something/someone",
+  "zh": "同意某事／某人；赞成",
+  "pos": "verb",
+  "tip": "",
+  "topic": "",
+  "k": "mit etwas/jemandem einverstanden sein",
+  "past": "war",
+  "pp": "gewesen"
+ },
+ {
+  "de": "die Existenzgründung, die Existenzgründungen",
+  "en": "starting a business; founding a company",
+  "zh": "创业；创办企业",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "Existenzgründung, -en (f.)"
+ },
+ {
+  "de": "jedoch",
+  "en": "however; but",
+  "zh": "然而；不过",
+  "pos": "adv",
+  "tip": "",
+  "topic": "",
+  "k": "jedoch"
+ },
+ {
+  "de": "die Kondition, die Konditionen",
+  "en": "condition; term",
+  "zh": "条件",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "Kondition, -en (f.)"
+ },
+ {
+  "de": "die Liquidität (nur Sg.)",
+  "en": "liquidity",
+  "zh": "流动性；偿付能力",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "Liquidität (f., nur Singular)"
+ },
+ {
+  "de": "die Unterlage, die Unterlagen",
+  "en": "document; supporting document",
+  "zh": "文件资料；证明材料",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "Unterlage, -n (f., meist Plural)"
+ },
+ {
+  "de": "der Antragsteller, die Antragsteller / die Antragstellerin, die Antragstellerinnen",
+  "en": "applicant",
+  "zh": "申请人",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Antragsteller, - / Antragstellerin, -nen"
+ },
+ {
+  "de": "das Erscheinungsbild, die Erscheinungsbilder",
+  "en": "appearance",
+  "zh": "外观；形象",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Erscheinungsbild, -er (n.)"
+ },
+ {
+  "de": "das Finanzierungskonzept, die Finanzierungskonzepte",
+  "en": "financing concept; funding plan",
+  "zh": "融资方案",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Finanzierungskonzept, -e (n.)"
+ },
+ {
+  "de": "der Händedruck (nur Sg.)",
+  "en": "handshake",
+  "zh": "握手",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Händedruck (m., nur Singular)"
+ },
+ {
+  "de": "jemals",
+  "en": "ever",
+  "zh": "曾经；任何时候",
+  "pos": "adv",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "jemals"
+ },
+ {
+  "de": "kompetent",
+  "en": "competent",
+  "zh": "有能力的；胜任的",
+  "pos": "adj",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "kompetent"
+ },
+ {
+  "de": "die Kreditverhandlung, die Kreditverhandlungen",
+  "en": "loan negotiation",
+  "zh": "贷款谈判",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Kreditverhandlung, -en (f.)"
+ },
+ {
+  "de": "etwas vereinbaren",
+  "en": "to agree on something",
+  "zh": "约定；商定",
+  "pos": "verb",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "etwas vereinbaren",
+  "past": "vereinbarte",
+  "pp": "vereinbart"
+ },
+ {
+  "de": "der Zulassungsbescheid, die Zulassungsbescheide",
+  "en": "admission notice; letter of acceptance",
+  "zh": "录取通知书",
+  "pos": "noun",
+  "tip": "",
+  "topic": "工作学习·日常作息",
+  "k": "Zulassungsbescheid, -e (m.)"
+ },
+ {
+  "de": "die Begegnung, die Begegnungen",
+  "en": "encounter; meeting",
+  "zh": "相遇；邂逅",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "Begegnung, -en (f.)"
+ },
+ {
+  "de": "der Betrüger, die Betrüger / die Betrügerin, die Betrügerinnen",
+  "en": "fraudster; cheat",
+  "zh": "骗子",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "Betrüger, -/Betrügerin, -nen"
+ },
+ {
+  "de": "der Eindruck, die Eindrücke",
+  "en": "impression",
+  "zh": "印象；感受",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "Eindruck, Eindrücke (m.)"
+ },
+ {
+  "de": "etwas ermöglichen",
+  "en": "to make something possible; to enable",
+  "zh": "使可能；提供可能",
+  "pos": "verb",
+  "tip": "",
+  "topic": "",
+  "k": "etwas ermöglichen",
+  "past": "ermöglichte",
+  "pp": "ermöglicht"
+ },
+ {
+  "de": "heim|kehren",
+  "en": "to return home",
+  "zh": "回家；归来",
+  "pos": "verb",
+  "tip": "",
+  "topic": "",
+  "k": "heim|kehren",
+  "past": "kehrte heim",
+  "pp": "heimgekehrt"
+ },
+ {
+  "de": "der Heiratsantrag, die Heiratsanträge",
+  "en": "marriage proposal",
+  "zh": "求婚",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "Heiratsantrag, -anträge (m.)"
+ },
+ {
+  "de": "die Lüge, die Lügen",
+  "en": "lie",
+  "zh": "谎言",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "Lüge, -n (f.)"
+ },
+ {
+  "de": "ohnehin",
+  "en": "anyway; in any case",
+  "zh": "反正；无论如何",
+  "pos": "adv",
+  "tip": "",
+  "topic": "",
+  "k": "ohnehin"
+ },
+ {
+  "de": "die Unwahrheit, die Unwahrheiten",
+  "en": "untruth; falsehood",
+  "zh": "不真实的话；谎言",
+  "pos": "noun",
+  "tip": "",
+  "topic": "",
+  "k": "Unwahrheit, -en (f.)"
  }
 ]

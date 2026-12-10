@@ -28,7 +28,7 @@ OUT_DIR = ROOT / "android" / "app" / "src" / "main" / "assets" / "data"
 EXPECTED = {
     "nicos_a1": 1725,
     "nicos_a2": 1731,
-    "nicos_b1": 961,
+    "nicos_b1": 1171,
     "sep_a1a2": 27,
     "sep_a1b2": 49,
     "kurs_total": 94,
