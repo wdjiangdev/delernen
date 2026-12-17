@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nicos Weg 德语词类变化规律 · Deutsch Lernen</title>
+<link rel="stylesheet" href="/theme.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 14px 60px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+header h1{font-size:20px;flex:1}
+#themeBtn{background:var(--card);border:1px solid var(--border);border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer;color:var(--text)}
+.back{color:var(--accent);text-decoration:none;font-size:14px}
+.sub{color:var(--text3);font-size:13px;margin:6px 0 14px;line-height:1.6}
+.section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
+.section h2{font-size:17px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.section h2 .num{font-size:14px;color:var(--text3);font-weight:400}
+details.section>summary{cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+details.section>summary::-webkit-details-marker{display:none}
+details.section>summary h2{margin-bottom:0;border-bottom:none}
+details.section[open]>summary h2{margin-bottom:10px;border-bottom:1px solid var(--border)}
+details.section>summary h2::after{content:"▸";margin-left:auto;color:var(--text3);font-size:15px;flex-shrink:0}
+details.section[open]>summary h2::after{content:"▾"}
+details.section>summary:hover h2{color:var(--accent2)}
+details.section>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.toc .toc-btn{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--chip);color:var(--text);cursor:pointer;font-family:inherit}
+.toc .toc-btn:hover{border-color:var(--accent);color:var(--accent2)}
+.rule-grid{display:grid;gap:12px}
+@media(min-width:700px){.rule-grid{grid-template-columns:1fr 1fr}}
+.rule-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px}
+.rule-card h3{font-size:14px;font-weight:700;margin-bottom:8px;color:var(--accent)}
+.verb-row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0;font-size:14px;line-height:1.6}
+.verb-form{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--chip);padding:2px 8px;border-radius:6px}
+.verb-form.de{color:var(--text);font-weight:600}
+.verb-form.past{color:var(--accent)}
+.verb-form.pp{color:var(--green)}
+.verb-form.zh{color:var(--text3);background:transparent;padding:2px 0;font-family:inherit}
+.vowel-highlight{color:var(--accent2);font-weight:700}
+p{margin:8px 0;line-height:1.7}
+.small{font-size:13px;color:var(--text3)}
+.note{background:var(--chip);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:13px;color:var(--orange);line-height:1.6}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:12px}
+.toc a{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text);text-decoration:none}
+.toc a:hover{border-color:var(--accent);color:var(--accent2)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.chip{padding:7px 13px;border-radius:20px;border:1px solid var(--border);background:var(--chip);color:var(--text);font-size:13px;cursor:pointer;user-select:none}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.search{margin:10px 0}
+.search input{width:100%;padding:12px 14px;font-size:16px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);outline:none}
+.search input:focus{border-color:var(--accent)}
+.count{color:var(--text3);font-size:13px;margin:8px 0}
+.verb-table{display:flex;flex-direction:column;gap:8px}
+.verb-card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 14px}
+.verb-card .top{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.verb-card .de{font-size:16px;font-weight:700;flex:1;min-width:0;line-height:1.4}
+.verb-card .forms{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:var(--accent);display:flex;gap:6px;flex-wrap:wrap}
+.verb-card .forms .past{color:var(--accent)}
+.verb-card .forms .pp{color:var(--green)}
+.verb-card .zh{font-size:14px;color:var(--text)}
+.verb-card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{background:var(--chip);border-radius:6px;padding:2px 8px;font-size:11px}
+.empty{text-align:center;color:var(--text3);padding:40px 0;font-size:14px}
+.hidden{display:none!important}
+@media(max-width:560px){header{flex-wrap:wrap}header h1{font-size:18px;order:3;flex:1 1 100%}#themeBtn{margin-left:auto}}
+.g-x{color:var(--purple)}.g-p{color:var(--text3)}.g-note{color:var(--text3);font-weight:400;font-size:.75em}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px}
+th,td{border:1px solid var(--border);padding:6px 8px;text-align:left;line-height:1.5}
+th{background:var(--chip);font-weight:700}
+td .verb-form{font-size:13px}
+.tbl-wrap{overflow-x:auto}
+
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+</head>
+<body>
+<style>.topnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:10px 2px;border-bottom:1px solid var(--border)}.topnav a{font-size:13px;line-height:1.5;padding:4px 11px;border:1px solid var(--border);border-radius:999px;color:var(--text);background:var(--card);text-decoration:none}.topnav a:hover{border-color:var(--accent);color:var(--accent2)}</style>
+<nav class="topnav" role="navigation" aria-label="主导航">
+<a href="../../">🏠 首页</a>
+<a href="../../memorize/">🧠 背单词</a>
+<a href="../../nicos/weg/">🚀 加速课</a>
+<a href="../../kurs/">📚 课程语法与词汇</a>
+<a href="../../grammatik/">📖 德语语法</a>
+<a href="../../nicos/a1/">🔤 A1 词汇</a>
+<a href="../../nicos/a2/">🔤 A2 词汇</a>
+<a href="../../nicos/b1/">🔤 B1 词汇</a>
+</nav>
+<div class="wrap">
+<header>
+<a class="back" href="../../">← 首页</a>
+<h1>📘 德语词类变化规律</h1>
+<button id="themeBtn" onclick="toggleTheme()" title="切换主题" aria-label="切换主题">🔄</button>
+</header>
+<div class="sub">基于本站 Nicos Weg A1–B1 词表 4,627 条，补齐动词之外的词类：名词性别/复数/格、冠词、代词、形容词、副词、介词、连词、数词。动词见 <a href="../verben/">动词变化规律</a>。1–10 节可折叠，点标题展开。</div>
+<nav class="toc" aria-label="页内目录">
+<a href="#sec-overview">总览</a>
+<a href="#sec-noun-gender">名词·性别</a>
+<a href="#sec-noun-plural">名词·复数与格</a>
+<a href="#sec-article">冠词</a>
+<a href="#sec-pronoun">代词</a>
+<a href="#sec-adjective">形容词</a>
+<a href="#sec-adverb">副词</a>
+<a href="#sec-prep">介词</a>
+<a href="#sec-conj">连词</a>
+<a href="#sec-numeral">数词</a>
+<a href="#sec-noun-table">名词表</a>
+<button type="button" class="toc-btn" id="expandAll">全部展开</button>
+<button type="button" class="toc-btn" id="collapseAll">全部收起</button>
+</nav>
+<section id="sec-overview" class="section">
+<h2>0. 总览</h2>
+<p>德语里<strong>会变的词</strong>主要是四类：<strong>名词</strong>（性别 + 复数 + 格）、<strong>冠词/限定词</strong>、<strong>代词</strong>、<strong>形容词</strong>（词尾 + 比较级）；<strong>副词</strong>基本不变，只有少数比较级；<strong>介词、连词</strong>本身不变，但决定后面名词用什么格、动词放哪里。对照英语：英语名词只变复数、形容词不变尾，德语把这些信息全压在词尾上——规律就是下面几张表。</p>
+<p class="small">数据口径：基于本站 Nicos Weg A1–B1 词表 4,627 条（名词 2,407、形容词 512、副词 164、动词 964、其他 580）。名词性别/复数统计按去重后可解析的 2,208 条算；页尾名词表收全部去重名词条目。动词规律见 <a href="../verben/">动词变化规律</a> 页。</p>
+<p><strong>背法</strong>：名词连冠词和复数一起背（der Mann, die Männer）；形容词连比较级一起背（alt–älter–am ältesten）；介词连支配格一起背（mit + 三格）。</p>
+</section>
+<details id="sec-noun-gender" class="section">
+<summary><h2>1. 名词：性别（der / die / das）</h2></summary>
+<p>词表去重名词里 <strong>die 984（45%）· der 768（35%）· das 456（21%）</strong>。性别不能全靠猜，但后缀和语义能覆盖大半：</p><div class="rule-grid">
+<div class="rule-card"><h3>die（阴性）后缀最可靠</h3>
+<div class="verb-row"><span class="verb-form de">die Wohnung</span>–<span class="verb-form past">-ung</span><span class="verb-form zh">住房；-ung 词表 160 个里 156 个 die</span></div>
+<div class="verb-row"><span class="verb-form de">die Gesundheit</span>–<span class="verb-form past">-heit</span><span class="verb-form zh">健康</span></div>
+<div class="verb-row"><span class="verb-form de">die Möglichkeit</span>–<span class="verb-form past">-keit</span><span class="verb-form zh">可能性</span></div>
+<div class="verb-row"><span class="verb-form de">die Freundschaft</span>–<span class="verb-form past">-schaft</span><span class="verb-form zh">友谊</span></div>
+<div class="verb-row"><span class="verb-form de">die Information</span>–<span class="verb-form past">-ion</span><span class="verb-form zh">信息</span></div>
+<div class="verb-row"><span class="verb-form de">die Universität</span>–<span class="verb-form past">-tät</span><span class="verb-form zh">大学</span></div>
+<div class="verb-row"><span class="verb-form de">die Musik</span>–<span class="verb-form past">-ik</span><span class="verb-form zh">音乐；-ie 亦然：die Familie</span></div>
+<div class="verb-row"><span class="verb-form de">die Bäckerei</span>–<span class="verb-form past">-ei</span><span class="verb-form zh">面包房</span></div><p class="small">以 -e 结尾的大多 die（词表 393 个里 348 个）：die Straße、die Sprache；例外 der Name、der Käse、das Auge、das Ende。</p>
+</div>
+<div class="rule-card"><h3>das（中性）后缀</h3>
+<div class="verb-row"><span class="verb-form de">das Mädchen</span>–<span class="verb-form past">-chen</span><span class="verb-form zh">女孩（指小词一律 das，与真实性别无关）</span></div>
+<div class="verb-row"><span class="verb-form de">das Brötchen</span>–<span class="verb-form past">-chen</span><span class="verb-form zh">小面包</span></div>
+<div class="verb-row"><span class="verb-form de">das Dokument</span>–<span class="verb-form past">-ment</span><span class="verb-form zh">文件</span></div>
+<div class="verb-row"><span class="verb-form de">das Museum</span>–<span class="verb-form past">-um</span><span class="verb-form zh">博物馆（-um 多数 das）</span></div>
+<div class="verb-row"><span class="verb-form de">das Essen</span>–<span class="verb-form past">动词名词化</span><span class="verb-form zh">食物；das Leben、das Lernen 同理</span></div>
+<div class="verb-row"><span class="verb-form de">das Deutsch</span>–<span class="verb-form past">语言</span><span class="verb-form zh">德语；das Englisch、das Chinesisch</span></div>
+<div class="verb-row"><span class="verb-form de">das Gold</span>–<span class="verb-form past">金属/颜色</span><span class="verb-form zh">金；das Rot（红色）</span></div>
+</div>
+<div class="rule-card"><h3>der（阳性）后缀</h3>
+<div class="verb-row"><span class="verb-form de">der Lehrer</span>–<span class="verb-form past">-er 人/器具</span><span class="verb-form zh">老师；der Computer、der Kühlschrank 例外不少，-er 须连冠词背</span></div>
+<div class="verb-row"><span class="verb-form de">der Tourist</span>–<span class="verb-form past">-ist</span><span class="verb-form zh">游客；der Polizist</span></div>
+<div class="verb-row"><span class="verb-form de">der Motor</span>–<span class="verb-form past">-or</span><span class="verb-form zh">发动机</span></div>
+<div class="verb-row"><span class="verb-form de">der Optimismus</span>–<span class="verb-form past">-ismus</span><span class="verb-form zh">乐观主义</span></div>
+<div class="verb-row"><span class="verb-form de">der Montag</span>–<span class="verb-form past">星期/月份/季节</span><span class="verb-form zh">周一；der Januar、der Sommer</span></div>
+<div class="verb-row"><span class="verb-form de">der Regen</span>–<span class="verb-form past">天气</span><span class="verb-form zh">雨；der Wind、der Schnee</span></div>
+</div>
+<div class="rule-card"><h3>语义组（整组记）</h3>
+<div class="verb-row"><span class="verb-form de">der Mann / die Frau / das Kind</span><span class="verb-form zh">人按自然性别，但 das Mädchen、das Baby 例外</span></div>
+<div class="verb-row"><span class="verb-form de">die Schweiz / die Türkei</span><span class="verb-form zh">少数国家 die；多数国家无冠词：(das) Deutschland、(das) China</span></div>
+<div class="verb-row"><span class="verb-form de">der Euro / der Dollar</span><span class="verb-form zh">货币多 der；die Mark 例外（旧）</span></div>
+<div class="verb-row"><span class="verb-form de">die Eins / die Zwei</span><span class="verb-form zh">数字作名词 die</span></div>
+<div class="verb-row"><span class="verb-form de">der BMW / die Boeing</span><span class="verb-form zh">汽车品牌 der，飞机/摩托 die（按 Fahrzeug/Maschine 借性别）</span></div><p class="small">复合名词性别看<strong>最后一个词</strong>：der Fußball（der Ball）、das Krankenhaus（das Haus）、die Haustür（die Tür）。这一条最管用。</p>
+</div>
+</div>
+</details>
+<details id="sec-noun-plural" class="section">
+<summary><h2>2. 名词：复数与格</h2></summary>
+<p>复数冠词一律 <strong>die</strong>。词表 2,208 条可解析名词的复数分布：<strong>-(e)n 类 849（含 -nen 118）· -e 类 487 · 零变化/只变音 246 · -s 150 · -er 类 65 · 其他词干变化 86</strong>，另有 294 条只有单数或只有复数（die Milch、die Eltern）。</p><div class="rule-grid">
+<div class="rule-card"><h3>-(e)n 类：die 名词的默认</h3>
+<div class="verb-row"><span class="verb-form de">die Frau</span>–<span class="verb-form pp">die Frauen</span><span class="verb-form zh">女人</span></div>
+<div class="verb-row"><span class="verb-form de">die Straße</span>–<span class="verb-form pp">die Straßen</span><span class="verb-form zh">街道（-e 结尾加 -n）</span></div>
+<div class="verb-row"><span class="verb-form de">die Familie</span>–<span class="verb-form pp">die Familien</span><span class="verb-form zh">家庭</span></div>
+<div class="verb-row"><span class="verb-form de">die Wohnung</span>–<span class="verb-form pp">die Wohnungen</span><span class="verb-form zh">住房</span></div>
+<div class="verb-row"><span class="verb-form de">die Freundin</span>–<span class="verb-form pp">die Freundinnen</span><span class="verb-form zh">女朋友（-in → -innen）</span></div>
+<div class="verb-row"><span class="verb-form de">der Student</span>–<span class="verb-form pp">die Studenten</span><span class="verb-form zh">大学生（弱变化阳性，见下）</span></div><p class="small">die 名词 857 条有复数里 778 条是 -(e)n 类，猜 die 名词复数先猜 -(e)n。</p>
+</div>
+<div class="rule-card"><h3>-e 类：der/das 常见，常带变音</h3>
+<div class="verb-row"><span class="verb-form de">der Freund</span>–<span class="verb-form pp">die Freunde</span><span class="verb-form zh">朋友</span></div>
+<div class="verb-row"><span class="verb-form de">das Telefon</span>–<span class="verb-form pp">die Telefone</span><span class="verb-form zh">电话</span></div>
+<div class="verb-row"><span class="verb-form de">der Gast</span>–<span class="verb-form pp">die Gäste</span><span class="verb-form zh">客人（a→ä）</span></div>
+<div class="verb-row"><span class="verb-form de">die Stadt</span>–<span class="verb-form pp">die Städte</span><span class="verb-form zh">城市（die 里少数 -e 类）</span></div>
+<div class="verb-row"><span class="verb-form de">der Bus</span>–<span class="verb-form pp">die Busse</span><span class="verb-form zh">公交车（s 双写）</span></div>
+<div class="verb-row"><span class="verb-form de">der Arzt</span>–<span class="verb-form pp">die Ärzte</span><span class="verb-form zh">医生</span></div>
+</div>
+<div class="rule-card"><h3>零变化 / 只变音：-er、-el、-en 结尾</h3>
+<div class="verb-row"><span class="verb-form de">der Lehrer</span>–<span class="verb-form pp">die Lehrer</span><span class="verb-form zh">老师（零变化）</span></div>
+<div class="verb-row"><span class="verb-form de">das Mädchen</span>–<span class="verb-form pp">die Mädchen</span><span class="verb-form zh">女孩</span></div>
+<div class="verb-row"><span class="verb-form de">der Vater</span>–<span class="verb-form pp">die Väter</span><span class="verb-form zh">父亲（只变音）</span></div>
+<div class="verb-row"><span class="verb-form de">die Mutter</span>–<span class="verb-form pp">die Mütter</span><span class="verb-form zh">母亲</span></div>
+<div class="verb-row"><span class="verb-form de">der Garten</span>–<span class="verb-form pp">die Gärten</span><span class="verb-form zh">花园</span></div>
+<div class="verb-row"><span class="verb-form de">der Mantel</span>–<span class="verb-form pp">die Mäntel</span><span class="verb-form zh">大衣</span></div>
+</div>
+<div class="rule-card"><h3>-er 类与 -s 类</h3>
+<div class="verb-row"><span class="verb-form de">das Kind</span>–<span class="verb-form pp">die Kinder</span><span class="verb-form zh">孩子（-er）</span></div>
+<div class="verb-row"><span class="verb-form de">der Mann</span>–<span class="verb-form pp">die Männer</span><span class="verb-form zh">男人（-er+变音）</span></div>
+<div class="verb-row"><span class="verb-form de">das Buch</span>–<span class="verb-form pp">die Bücher</span><span class="verb-form zh">书</span></div>
+<div class="verb-row"><span class="verb-form de">das Büro</span>–<span class="verb-form pp">die Büros</span><span class="verb-form zh">办公室（-s：外来词/元音结尾）</span></div>
+<div class="verb-row"><span class="verb-form de">das Hobby</span>–<span class="verb-form pp">die Hobbys</span><span class="verb-form zh">爱好</span></div>
+<div class="verb-row"><span class="verb-form de">die E-Mail</span>–<span class="verb-form pp">die E-Mails</span><span class="verb-form zh">电子邮件</span></div><p class="small">词干变化类：das Museum–die Museen、das Zentrum–die Zentren、das Datum–die Daten、die Firma–die Firmen，整套背。</p>
+</div>
+</div><p><strong>名词本身的格变化只有三处</strong>，其余靠冠词/形容词词尾：</p><div class="rule-grid">
+<div class="rule-card"><h3>属格 -s（der/das 单数）</h3>
+<div class="verb-row"><span class="verb-form de">der Mann</span>–<span class="verb-form past">des Mannes</span><span class="verb-form zh">男人的</span></div>
+<div class="verb-row"><span class="verb-form de">das Kind</span>–<span class="verb-form past">des Kindes</span><span class="verb-form zh">孩子的</span></div>
+<div class="verb-row"><span class="verb-form de">das Auto</span>–<span class="verb-form past">des Autos</span><span class="verb-form zh">汽车的（元音结尾只加 -s）</span></div>
+</div>
+<div class="rule-card"><h3>复数三格加 -n</h3>
+<div class="verb-row"><span class="verb-form de">die Kinder</span>–<span class="verb-form past">mit den Kindern</span><span class="verb-form zh">和孩子们</span></div>
+<div class="verb-row"><span class="verb-form de">die Frauen</span>–<span class="verb-form past">mit den Frauen</span><span class="verb-form zh">已是 -n 不再加</span></div>
+<div class="verb-row"><span class="verb-form de">die Autos</span>–<span class="verb-form past">mit den Autos</span><span class="verb-form zh">已是 -s 不再加</span></div>
+</div>
+<div class="rule-card"><h3>弱变化阳性名词（-en 贯穿）</h3>
+<div class="verb-row"><span class="verb-form de">der Student</span>–<span class="verb-form past">den/dem/des Studenten</span><span class="verb-form zh">大学生</span></div>
+<div class="verb-row"><span class="verb-form de">der Tourist</span>–<span class="verb-form past">den Touristen</span><span class="verb-form zh">游客；der Polizist、der Nachbar 同理</span></div>
+<div class="verb-row"><span class="verb-form de">der Name</span>–<span class="verb-form past">des Namens</span><span class="verb-form zh">名字（混合：属格 -ns）</span></div>
+<div class="verb-row"><span class="verb-form de">das Herz</span>–<span class="verb-form past">des Herzens, dem Herzen</span><span class="verb-form zh">心脏（唯一中性弱变化）</span></div>
+</div>
+</div>
+</details>
+<details id="sec-article" class="section">
+<summary><h2>3. 冠词与限定词</h2></summary>
+<p>格的信息主要在冠词上。先背定冠词表，其余都套它的词尾：</p><div class="tbl-wrap"><table><tr><th></th><th>阳性 der</th><th>阴性 die</th><th>中性 das</th><th>复数 die</th></tr>
+<tr><td>一格 Nom.（主语）</td><td>der</td><td>die</td><td>das</td><td>die</td></tr>
+<tr><td>四格 Akk.（宾语）</td><td>den</td><td>die</td><td>das</td><td>die</td></tr>
+<tr><td>三格 Dat.（间接宾语）</td><td>dem</td><td>der</td><td>dem</td><td>den</td></tr>
+<tr><td>二格 Gen.（所属）</td><td>des</td><td>der</td><td>des</td><td>der</td></tr>
+</table></div><p class="small">口诀：阴性和复数一四格同形，中性一四格同形；只有阳性一四格不同（der→den）。对照英语 the 不变，德语全靠这张表。</p><div class="rule-grid">
+<div class="rule-card"><h3>不定冠词 ein / kein / 物主冠词</h3>
+<div class="verb-row"><span class="verb-form de">ein Mann</span>–<span class="verb-form past">einen Mann</span>–<span class="verb-form pp">einem Mann</span><span class="verb-form zh">一个男人（一/四/三格）</span></div>
+<div class="verb-row"><span class="verb-form de">eine Frau</span>–<span class="verb-form past">eine Frau</span>–<span class="verb-form pp">einer Frau</span><span class="verb-form zh">一个女人</span></div>
+<div class="verb-row"><span class="verb-form de">ein Kind</span>–<span class="verb-form past">ein Kind</span>–<span class="verb-form pp">einem Kind</span><span class="verb-form zh">一个孩子</span></div>
+<div class="verb-row"><span class="verb-form de">keine Kinder</span>–<span class="verb-form past">keinen Kindern</span><span class="verb-form zh">没有孩子（复数三格 -n）</span></div><p class="small">kein 和 mein/dein/sein/ihr/unser/euer 词尾与 ein 相同，只是多了复数。euer 变格时丢 e：eure、eurem。</p>
+</div>
+<div class="rule-card"><h3>der-词（词尾同定冠词）</h3>
+<div class="verb-row"><span class="verb-form de">dieser Mann</span>–<span class="verb-form past">diesen Mann</span><span class="verb-form zh">这个男人</span></div>
+<div class="verb-row"><span class="verb-form de">jeder Tag</span>–<span class="verb-form past">jeden Tag</span><span class="verb-form zh">每一天</span></div>
+<div class="verb-row"><span class="verb-form de">alle Kinder</span>–<span class="verb-form past">allen Kindern</span><span class="verb-form zh">所有孩子</span></div>
+<div class="verb-row"><span class="verb-form de">welche Frau?</span>–<span class="verb-form past">welcher Frau?</span><span class="verb-form zh">哪个女人（一/三格）</span></div><p class="small">dieser/jeder/welcher/alle/beide 套定冠词词尾；mancher/solcher 多数同理。</p>
+</div>
+</div>
+</details>
+<details id="sec-pronoun" class="section">
+<summary><h2>4. 代词</h2></summary>
+<div class="tbl-wrap"><table><tr><th></th><th>ich</th><th>du</th><th>er</th><th>sie</th><th>es</th><th>wir</th><th>ihr</th><th>sie/Sie</th></tr>
+<tr><td>一格</td><td>ich</td><td>du</td><td>er</td><td>sie</td><td>es</td><td>wir</td><td>ihr</td><td>sie / Sie</td></tr>
+<tr><td>四格</td><td>mich</td><td>dich</td><td>ihn</td><td>sie</td><td>es</td><td>uns</td><td>euch</td><td>sie / Sie</td></tr>
+<tr><td>三格</td><td>mir</td><td>dir</td><td>ihm</td><td>ihr</td><td>ihm</td><td>uns</td><td>euch</td><td>ihnen / Ihnen</td></tr>
+</table></div><p class="small">对照英语 I/me、he/him、she/her：德语多一层三格。物主代词词干：mein-、dein-、sein-、ihr-、sein-、unser-、euer-、ihr-/Ihr-，词尾套 ein/kein。</p><div class="rule-grid">
+<div class="rule-card"><h3>反身代词 sich</h3>
+<div class="verb-row"><span class="verb-form de">Ich freue mich.</span><span class="verb-form zh">我高兴（四格反身）</span></div>
+<div class="verb-row"><span class="verb-form de">Du wäschst dich.</span><span class="verb-form zh">你洗澡</span></div>
+<div class="verb-row"><span class="verb-form de">Er wäscht sich die Hände.</span><span class="verb-form zh">他洗手（已有四格宾语，反身用三格 sich）</span></div>
+<div class="verb-row"><span class="verb-form de">Ich denke mir etwas.</span><span class="verb-form zh">我想象某事（三格 mir）</span></div>
+</div>
+<div class="rule-card"><h3>疑问与不定代词</h3>
+<div class="verb-row"><span class="verb-form de">wer / wen / wem / wessen</span><span class="verb-form zh">谁（一/四/三/二格）</span></div>
+<div class="verb-row"><span class="verb-form de">was / was für ein</span><span class="verb-form zh">什么 / 什么样的</span></div>
+<div class="verb-row"><span class="verb-form de">man</span>–<span class="verb-form past">jemand</span>–<span class="verb-form pp">niemand</span><span class="verb-form zh">人们 / 某人 / 没人（jemand/niemand 可变格：jemanden、jemandem）</span></div>
+<div class="verb-row"><span class="verb-form de">etwas / nichts / alles</span><span class="verb-form zh">某事 / 没什么 / 一切（不变格）</span></div>
+<div class="verb-row"><span class="verb-form de">alle / viele / wenige</span><span class="verb-form zh">所有 / 许多 / 很少（套形容词词尾）</span></div>
+</div>
+</div>
+</details>
+<details id="sec-adjective" class="section">
+<summary><h2>5. 形容词：词尾与比较级</h2></summary>
+<p>形容词在名词前要加词尾，<strong>冠词已经标明格/性时词尾简化（弱），冠词没标时形容词补上（强）</strong>。三套词尾：</p><div class="tbl-wrap"><table><tr><th></th><th>阳性</th><th>阴性</th><th>中性</th><th>复数</th></tr>
+<tr><td>弱（der 后）一格</td><td>der gute Mann</td><td>die gute Frau</td><td>das gute Kind</td><td>die guten Kinder</td></tr>
+<tr><td>弱 四格</td><td>den guten Mann</td><td>die gute Frau</td><td>das gute Kind</td><td>die guten Kinder</td></tr>
+<tr><td>弱 三/二格</td><td>dem/des guten Mannes</td><td>der guten Frau</td><td>dem/des guten Kindes</td><td>den/der guten Kinder</td></tr>
+<tr><td>混合（ein 后）一格</td><td>ein guter Mann</td><td>eine gute Frau</td><td>ein gutes Kind</td><td>keine guten Kinder</td></tr>
+<tr><td>混合 四格</td><td>einen guten Mann</td><td>eine gute Frau</td><td>ein gutes Kind</td><td>keine guten Kinder</td></tr>
+<tr><td>强（无冠词）一格</td><td>guter Mann</td><td>gute Frau</td><td>gutes Kind</td><td>gute Kinder</td></tr>
+<tr><td>强 四格</td><td>guten Mann</td><td>gute Frau</td><td>gutes Kind</td><td>gute Kinder</td></tr>
+<tr><td>强 三格</td><td>gutem Mann</td><td>guter Frau</td><td>gutem Kind</td><td>guten Kindern</td></tr>
+</table></div><p class="small">记忆法：弱变化只有 -e 和 -en；混合只在一格阳/中性补 -er/-es；强变化词尾基本等于定冠词词尾（der→-er、die→-e、das→-es、den→-en、dem→-em）。表语形容词不变：Der Mann ist gut.（对照英语 good 不变）</p><div class="rule-grid">
+<div class="rule-card"><h3>比较级 -er / 最高级 am -sten</h3>
+<div class="verb-row"><span class="verb-form de">schnell</span>–<span class="verb-form past">schneller</span>–<span class="verb-form pp">am schnellsten</span><span class="verb-form zh">快</span></div>
+<div class="verb-row"><span class="verb-form de">interessant</span>–<span class="verb-form past">interessanter</span>–<span class="verb-form pp">am interessantesten</span><span class="verb-form zh">有趣（长词不加变音）</span></div>
+<div class="verb-row"><span class="verb-form de">teuer</span>–<span class="verb-form past">teurer</span>–<span class="verb-form pp">am teuersten</span><span class="verb-form zh">贵（-er 结尾丢 e）</span></div>
+<div class="verb-row"><span class="verb-form de">dunkel</span>–<span class="verb-form past">dunkler</span>–<span class="verb-form pp">am dunkelsten</span><span class="verb-form zh">暗</span></div><p class="small">比较用 als：größer als ich；同级 so … wie。</p>
+</div>
+<div class="rule-card"><h3>单音节常变音 + 不规则</h3>
+<div class="verb-row"><span class="verb-form de">alt</span>–<span class="verb-form past">älter</span>–<span class="verb-form pp">am ältesten</span><span class="verb-form zh">老/旧</span></div>
+<div class="verb-row"><span class="verb-form de">groß</span>–<span class="verb-form past">größer</span>–<span class="verb-form pp">am größten</span><span class="verb-form zh">大</span></div>
+<div class="verb-row"><span class="verb-form de">jung</span>–<span class="verb-form past">jünger</span>–<span class="verb-form pp">am jüngsten</span><span class="verb-form zh">年轻</span></div>
+<div class="verb-row"><span class="verb-form de">warm / kalt</span>–<span class="verb-form past">wärmer / kälter</span><span class="verb-form zh">暖 / 冷</span></div>
+<div class="verb-row"><span class="verb-form de">hoch</span>–<span class="verb-form past">höher</span>–<span class="verb-form pp">am höchsten</span><span class="verb-form zh">高</span></div>
+<div class="verb-row"><span class="verb-form de">nah</span>–<span class="verb-form past">näher</span>–<span class="verb-form pp">am nächsten</span><span class="verb-form zh">近</span></div>
+<div class="verb-row"><span class="verb-form de">gut</span>–<span class="verb-form past">besser</span>–<span class="verb-form pp">am besten</span><span class="verb-form zh">好（对照 good–better–best）</span></div>
+<div class="verb-row"><span class="verb-form de">viel</span>–<span class="verb-form past">mehr</span>–<span class="verb-form pp">am meisten</span><span class="verb-form zh">多</span></div>
+</div>
+<div class="rule-card"><h3>形容词名词化</h3>
+<div class="verb-row"><span class="verb-form de">das Gute</span>–<span class="verb-form past">etwas Gutes</span><span class="verb-form zh">好的东西（套形容词词尾，大写）</span></div>
+<div class="verb-row"><span class="verb-form de">der/die Erwachsene</span>–<span class="verb-form past">die Erwachsenen</span><span class="verb-form zh">成年人（词表 der/die 条目即此类）</span></div>
+<div class="verb-row"><span class="verb-form de">im Großen und Ganzen</span><span class="verb-form zh">大体上</span></div>
+</div>
+</div>
+</details>
+<details id="sec-adverb" class="section">
+<summary><h2>6. 副词</h2></summary>
+<p>副词<strong>不变格、不加词尾</strong>，形容词作副词同形：Er fährt schnell.（他开得快）只有少数有比较级：</p><div class="rule-grid">
+<div class="rule-card"><h3>副词比较级（整套背）</h3>
+<div class="verb-row"><span class="verb-form de">gern</span>–<span class="verb-form past">lieber</span>–<span class="verb-form pp">am liebsten</span><span class="verb-form zh">乐意（最常用）</span></div>
+<div class="verb-row"><span class="verb-form de">oft</span>–<span class="verb-form past">öfter</span>–<span class="verb-form pp">am häufigsten</span><span class="verb-form zh">经常</span></div>
+<div class="verb-row"><span class="verb-form de">bald</span>–<span class="verb-form past">eher</span>–<span class="verb-form pp">am ehesten</span><span class="verb-form zh">不久 / 更早</span></div>
+<div class="verb-row"><span class="verb-form de">viel / wenig</span>–<span class="verb-form past">mehr / weniger</span><span class="verb-form zh">多 / 少</span></div>
+</div>
+<div class="rule-card"><h3>语气小词（不变，但决定语气）</h3>
+<div class="verb-row"><span class="verb-form de">schon / noch / nur / auch</span><span class="verb-form zh">已经 / 还 / 只 / 也</span></div>
+<div class="verb-row"><span class="verb-form de">sehr / zu / genug</span><span class="verb-form zh">很 / 太 / 足够（zu teuer 太贵）</span></div>
+<div class="verb-row"><span class="verb-form de">vielleicht / natürlich / leider</span><span class="verb-form zh">也许 / 当然 / 可惜</span></div><p class="small">句中状语顺序 TeKaMoLo：时间 → 原因 → 方式 → 地点。Ich fahre morgen wegen der Arbeit mit dem Zug nach Berlin.</p>
+</div>
+</div>
+</details>
+<details id="sec-prep" class="section">
+<summary><h2>7. 介词：支配格</h2></summary>
+<p>介词本身不变，但<strong>决定后面名词的格</strong>，连格一起背：</p><div class="rule-grid">
+<div class="rule-card"><h3>只支配四格</h3>
+<div class="verb-row"><span class="verb-form de">durch / für / gegen / ohne / um</span><span class="verb-form zh">穿过 / 为了 / 反对·大约 / 没有 / 围绕·在…点</span></div>
+<div class="verb-row"><span class="verb-form de">für mich</span>–<span class="verb-form past">ohne dich</span>–<span class="verb-form pp">um acht Uhr</span><span class="verb-form zh">例子</span></div>
+</div>
+<div class="rule-card"><h3>只支配三格</h3>
+<div class="verb-row"><span class="verb-form de">aus / bei / mit / nach / seit / von / zu</span><span class="verb-form zh">来自 / 在…旁 / 和 / 之后·去 / 自从 / 从·的 / 到</span></div>
+<div class="verb-row"><span class="verb-form de">mit dem Bus</span>–<span class="verb-form past">nach der Arbeit</span>–<span class="verb-form pp">zu Hause</span><span class="verb-form zh">例子</span></div>
+<div class="verb-row"><span class="verb-form de">außer / gegenüber</span><span class="verb-form zh">除…外 / 对面（B1）</span></div>
+</div>
+<div class="rule-card"><h3>双向介词（Wo 三格 / Wohin 四格）</h3>
+<div class="verb-row"><span class="verb-form de">an / auf / hinter / in / neben / über / unter / vor / zwischen</span><span class="verb-form zh">九个双向介词</span></div>
+<div class="verb-row"><span class="verb-form de">Das Buch liegt auf dem Tisch.</span><span class="verb-form zh">书在桌上（位置，三格）</span></div>
+<div class="verb-row"><span class="verb-form de">Ich lege das Buch auf den Tisch.</span><span class="verb-form zh">我把书放到桌上（方向，四格）</span></div>
+</div>
+<div class="rule-card"><h3>支配二格（B1 书面）+ 缩合</h3>
+<div class="verb-row"><span class="verb-form de">wegen / während / trotz / statt</span><span class="verb-form zh">因为 / 在…期间 / 尽管 / 代替</span></div>
+<div class="verb-row"><span class="verb-form de">wegen des Wetters</span>–<span class="verb-form past">während der Pause</span><span class="verb-form zh">例子（口语常误用三格）</span></div>
+<div class="verb-row"><span class="verb-form de">im / am / ans / ins</span><span class="verb-form zh">in dem / an dem / an das / in das</span></div>
+<div class="verb-row"><span class="verb-form de">zum / zur / vom / beim</span><span class="verb-form zh">zu dem / zu der / von dem / bei dem</span></div>
+</div>
+</div>
+</details>
+<details id="sec-conj" class="section">
+<summary><h2>8. 连词：动词位置</h2></summary>
+<div class="rule-grid">
+<div class="rule-card"><h3>并列连词（占 0 位，语序不变）</h3>
+<div class="verb-row"><span class="verb-form de">und / oder / aber / denn / sondern</span><span class="verb-form zh">和 / 或 / 但是 / 因为 / 而是</span></div>
+<div class="verb-row"><span class="verb-form de">Ich bleibe zu Hause, denn ich bin krank.</span><span class="verb-form zh">denn 后主句语序</span></div>
+<div class="verb-row"><span class="verb-form de">nicht …, sondern …</span><span class="verb-form zh">不是…而是…</span></div>
+</div>
+<div class="rule-card"><h3>从属连词（动词甩句尾）</h3>
+<div class="verb-row"><span class="verb-form de">dass / weil / wenn / als / obwohl / ob</span><span class="verb-form zh">… / 因为 / 如果·当 / 当（过去一次）/ 虽然 / 是否</span></div>
+<div class="verb-row"><span class="verb-form de">…, weil ich krank bin.</span><span class="verb-form zh">因为我病了（bin 句尾）</span></div>
+<div class="verb-row"><span class="verb-form de">Als ich Kind war, …</span><span class="verb-form zh">我小时候（als 表过去单次）</span></div>
+<div class="verb-row"><span class="verb-form de">Wenn es regnet, bleibe ich zu Hause.</span><span class="verb-form zh">如果下雨…（wenn 表条件/将来/重复）</span></div>
+</div>
+<div class="rule-card"><h3>副词性连词（占第一位，主谓倒装）</h3>
+<div class="verb-row"><span class="verb-form de">deshalb / trotzdem / dann / danach / zuerst</span><span class="verb-form zh">因此 / 尽管如此 / 然后 / 之后 / 首先</span></div>
+<div class="verb-row"><span class="verb-form de">Deshalb bleibe ich zu Hause.</span><span class="verb-form zh">所以我待在家（动词第二位）</span></div>
+</div>
+</div><p class="small">对照英语 because 从句语序不变，德语 weil 把动词甩到句尾——这是德语语序最大的分水岭。</p>
+</details>
+<details id="sec-numeral" class="section">
+<summary><h2>9. 数词</h2></summary>
+<div class="rule-grid">
+<div class="rule-card"><h3>基数词构成</h3>
+<div class="verb-row"><span class="verb-form de">eins, zwei, drei … zwölf</span><span class="verb-form zh">1–12 整套背</span></div>
+<div class="verb-row"><span class="verb-form de">dreizehn … neunzehn</span><span class="verb-form zh">13–19：个位 + zehn（sechzehn、siebzehn 丢字母）</span></div>
+<div class="verb-row"><span class="verb-form de">zwanzig, dreißig, vierzig …</span><span class="verb-form zh">20–90：个位 + zig（dreißig 用 ß）</span></div>
+<div class="verb-row"><span class="verb-form de">einundzwanzig</span><span class="verb-form zh">21：个位在前、十位在后（对照英语 twenty-one 顺序相反）</span></div>
+<div class="verb-row"><span class="verb-form de">zweitausendsechsundzwanzig</span><span class="verb-form zh">2026（年份这样读）</span></div>
+</div>
+<div class="rule-card"><h3>序数词与日期</h3>
+<div class="verb-row"><span class="verb-form de">erste, zweite, dritte, siebte, achte</span><span class="verb-form zh">第 1/2/3/7/8（不规则）</span></div>
+<div class="verb-row"><span class="verb-form de">vierte … neunzehnte</span><span class="verb-form zh">4–19 加 -te</span></div>
+<div class="verb-row"><span class="verb-form de">zwanzigste, einundzwanzigste</span><span class="verb-form zh">20 起加 -ste</span></div>
+<div class="verb-row"><span class="verb-form de">am ersten Mai</span>–<span class="verb-form past">der erste Mai</span><span class="verb-form zh">5 月 1 日（三格 am + -en）</span></div>
+<div class="verb-row"><span class="verb-form de">halb drei</span><span class="verb-form zh">两点半（字面“半个三点”，与英语 half past two 相反）</span></div>
+</div>
+</div>
+</details>
+<details id="sec-noun-table" class="section">
+<summary><h2>10. 可搜索名词表（<span id="totalCount">—</span> 条）</h2></summary>
+<div class="search"><input id="q" type="search" placeholder="搜索名词 / 复数 / 中文 / 英语…" autocomplete="off" aria-label="搜索名词表"></div>
+<div class="filters" id="filterChips" role="group" aria-label="筛选分类"></div>
+<div class="count" id="count"></div>
+<div class="verb-table" id="nounList"></div>
+<div class="empty hidden" id="emptyMsg">无匹配结果</div>
+<p class="small">数据直接读 Nicos Weg A1–B1 三级词表名词条目去重；复数类型按单复数形式自动判定，个别词干变化类归「其他」。最多显示 400 条，请用搜索/筛选缩小范围。</p>
+</details>
+</div>
+
+<script src="../a1/vocab.js?v=1725f"></script>
+<script src="../a2/vocab.js?v=1725f"></script>
+<script src="../b1/vocab.js?v=1725f"></script>
+<script>
+(function(){
+"use strict";
+function applyTheme(t){
+  var r=document.documentElement;
+  if(t==='auto') r.setAttribute('data-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  else r.setAttribute('data-theme',t);
+  var b=document.getElementById('themeBtn'); if(b) b.textContent=t==='light'?'☀️':t==='dark'?'🌙':'🔄';
+}
+var cur=localStorage.getItem('delernen-theme')||'auto'; applyTheme(cur);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){if(cur==='auto')applyTheme('auto');});
+window.toggleTheme=function(){cur=cur==='auto'?'light':cur==='light'?'dark':'auto';localStorage.setItem('delernen-theme',cur);applyTheme(cur);};
+
+// 折叠节：目录跳转/锚点自动展开，全部展开/收起
+function openSection(id){var el=document.getElementById(id);if(el&&el.tagName==='DETAILS')el.open=true;}
+document.querySelectorAll('.toc a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(){openSection(a.getAttribute('href').slice(1));});
+});
+if(location.hash) openSection(location.hash.slice(1));
+window.addEventListener('hashchange',function(){openSection(location.hash.slice(1));});
+document.getElementById('expandAll').onclick=function(){document.querySelectorAll('details.section').forEach(function(d){d.open=true;});};
+document.getElementById('collapseAll').onclick=function(){document.querySelectorAll('details.section').forEach(function(d){d.open=false;});};
+
+// 名词表：合并三级词表名词条目，按 de 去重（保留最低级别）
+var nouns=[],seen={};
+[['A1',window.NICOS_A1],['A2',window.NICOS_A2],['B1',window.NICOS_B1]].forEach(function(pair){
+  (pair[1]||[]).forEach(function(v){
+    if(v.pos!=='noun')return;
+    var k=v.de.toLowerCase();
+    if(seen[k])return; seen[k]=true;
+    nouns.push({de:v.de,en:v.en,zh:v.zh,lv:pair[0]});
+  });
+});
+function parseNoun(de){
+  var m=de.match(/^\(?(der|die|das)\)?\s+([A-ZÄÖÜ][^,(/]*?)(?:\s*\((nur Sg\.|nur Pl\.|meist Sg\.|Pl\.)\))?(?:,\s*(?:die\s+)?([A-ZÄÖÜ][^(/]*?))?(?:\s*\(.*\))?$/);
+  if(!m)return null;
+  return {art:m[1],sg:m[2].trim(),only:m[3]||'',pl:(m[4]||'').trim()};
+}
+function umlaut(w){
+  if(w.indexOf('au')>=0)return w.replace('au','äu');
+  var pairs=[['a','ä'],['o','ö'],['u','ü']];
+  for(var i=0;i<pairs.length;i++){
+    var idx=w.lastIndexOf(pairs[i][0]);
+    if(idx>=0)return w.slice(0,idx)+pairs[i][1]+w.slice(idx+1);
+  }
+  return w;
+}
+function pluralType(p){
+  if(!p)return 'other';
+  if(p.only)return 'only';
+  if(!p.pl)return 'other';
+  var u=umlaut(p.sg);
+  if(p.pl===p.sg||(p.pl===u&&u!==p.sg))return 'zero';
+  if(p.pl===p.sg+'e'||(p.pl===u+'e'&&u!==p.sg))return 'e';
+  if(p.pl===p.sg+'er'||(p.pl===u+'er'&&u!==p.sg))return 'er';
+  if(p.pl===p.sg+'en'||p.pl===p.sg+'n'||p.pl===p.sg+'nen')return 'en';
+  if(p.pl===p.sg+'s')return 's';
+  return 'other';
+}
+nouns.forEach(function(v){v.p=parseNoun(v.de);v.pt=pluralType(v.p);});
+
+var filters=['all','der','die','das','en','e','zero','er','s','only'];
+var filterLabels={'all':'全部','der':'der','die':'die','das':'das','en':'复数 -(e)n','e':'复数 -e','zero':'零变化/变音','er':'复数 -er','s':'复数 -s','only':'只有单/复数'};
+var curFilter='all';
+var filterChips=document.getElementById('filterChips'),nounList=document.getElementById('nounList'),
+    countEl=document.getElementById('count'),emptyMsg=document.getElementById('emptyMsg'),
+    q=document.getElementById('q'),totalCount=document.getElementById('totalCount');
+filters.forEach(function(f){
+  var btn=document.createElement('button');
+  btn.type='button';btn.className='chip'+(f==='all'?' on':'');btn.textContent=filterLabels[f];
+  btn.dataset.filter=f;btn.setAttribute('aria-pressed',f==='all');
+  btn.onclick=function(){
+    curFilter=f;
+    filterChips.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');c.setAttribute('aria-pressed','false');});
+    btn.classList.add('on');btn.setAttribute('aria-pressed','true');render();
+  };
+  filterChips.appendChild(btn);
+});
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function norm(s){return String(s||'').toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss');}
+function matches(v,kw){
+  if(curFilter==='der'||curFilter==='die'||curFilter==='das'){
+    if(!v.p||v.p.art!==curFilter)return false;
+  }else if(curFilter!=='all'&&v.pt!==curFilter)return false;
+  if(!kw)return true;
+  var hay=(v.de+' '+v.zh+' '+v.en).toLowerCase();
+  return hay.indexOf(kw)>=0||(!/[äöüß]/.test(kw)&&norm(hay).indexOf(norm(kw))>=0);
+}
+function render(){
+  var kw=q.value.trim().toLowerCase();
+  var shown=nouns.filter(function(v){return matches(v,kw);});
+  totalCount.textContent=nouns.length;
+  countEl.textContent=shown.length+' / '+nouns.length+' 条'+(shown.length>400?'（显示前 400 条）':'');
+  if(!shown.length){nounList.innerHTML='';emptyMsg.classList.remove('hidden');return;}
+  emptyMsg.classList.add('hidden');
+  nounList.innerHTML=shown.slice(0,400).map(function(v){
+    var lv=v.lv;
+    var artCls=v.p?(v.p.art==='der'?'g-m':v.p.art==='die'?'g-f':'g-n'):'';
+    var deHtml=esc(v.de).replace(/^(der|die|das)(?= )/,'<span class="'+artCls+'">$1</span>');
+    var plHtml=v.p&&v.p.pl?'<div class="forms"><span class="pp">die '+esc(v.p.pl)+'</span></div>':
+               v.p&&v.p.only?'<div class="forms"><span class="past">'+esc(v.p.only)+'</span></div>':'';
+    var ptLabel={'en':'复数 -(e)n','e':'复数 -e','zero':'零变化/变音','er':'复数 -er','s':'复数 -s','only':'只有单/复数','other':'其他'}[v.pt];
+    return '<div class="verb-card"><div class="top"><span class="de">'+deHtml+'</span>'+
+      '<span class="tag" style="font-weight:700;background:var(--'+(lv==='A1'?'green':lv==='A2'?'accent':'purple')+');color:#fff;">'+lv+'</span></div>'+
+      plHtml+'<div class="zh">'+esc(v.zh)+'</div>'+
+      '<div class="meta"><span class="tag">'+ptLabel+'</span></div></div>';
+  }).join('');
+}
+q.addEventListener('input',render);
+render();
+})();
+</script>
+<script src="/pwa.js"></script>
+
+</body>
+</html>

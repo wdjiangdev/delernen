@@ -75,6 +75,10 @@ def build_search_index(dst):
     add(t='grammar', lv='A1-B1', title='Nicos Weg 动词变化规律', sub='动词三形式规律总结 + 可搜索表',
         text='弱变化 强变化 混合变化 情态动词 特殊动词 现在时词干变化 前缀 ge- 位置 完成时助动词 haben sein 可分动词 -ieren 动词表 463 条',
         url='/nicos/verben/')
+    # Nicos Weg 词类变化规律
+    add(t='grammar', lv='A1-B1', title='德语词类变化规律', sub='名词性别/复数/格 · 冠词 · 代词 · 形容词 + 可搜索名词表',
+        text='名词性别 der die das 复数 格 冠词 定冠词 不定冠词 代词 人称代词 形容词词尾 比较级 副词 介词支配格 连词 数词 名词表',
+        url='/nicos/wortarten/')
 
     # Alice 笔记
     adir = os.path.join(dst, 'alice')
