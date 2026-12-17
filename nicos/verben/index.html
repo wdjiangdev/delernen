@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nicos Weg 动词变化规律 · Deutsch Lernen</title>
+<link rel="stylesheet" href="/theme.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 14px 60px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+header h1{font-size:20px;flex:1}
+#themeBtn{background:var(--card);border:1px solid var(--border);border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer;color:var(--text)}
+.back{color:var(--accent);text-decoration:none;font-size:14px}
+.sub{color:var(--text3);font-size:13px;margin:6px 0 14px;line-height:1.6}
+.section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
+.section h2{font-size:17px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.section h2 .num{font-size:14px;color:var(--text3);font-weight:400}
+.rule-grid{display:grid;gap:12px}
+@media(min-width:700px){.rule-grid{grid-template-columns:1fr 1fr}}
+.rule-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px}
+.rule-card h3{font-size:14px;font-weight:700;margin-bottom:8px;color:var(--accent)}
+.verb-row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0;font-size:14px;line-height:1.6}
+.verb-form{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--chip);padding:2px 8px;border-radius:6px}
+.verb-form.de{color:var(--text);font-weight:600}
+.verb-form.past{color:var(--accent)}
+.verb-form.pp{color:var(--green)}
+.verb-form.zh{color:var(--text3);background:transparent;padding:2px 0;font-family:inherit}
+.vowel-highlight{color:var(--accent2);font-weight:700}
+p{margin:8px 0;line-height:1.7}
+.small{font-size:13px;color:var(--text3)}
+.note{background:var(--chip);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:13px;color:var(--orange);line-height:1.6}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:12px}
+.toc a{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text);text-decoration:none}
+.toc a:hover{border-color:var(--accent);color:var(--accent2)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.chip{padding:7px 13px;border-radius:20px;border:1px solid var(--border);background:var(--chip);color:var(--text);font-size:13px;cursor:pointer;user-select:none}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.search{margin:10px 0}
+.search input{width:100%;padding:12px 14px;font-size:16px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);outline:none}
+.search input:focus{border-color:var(--accent)}
+.count{color:var(--text3);font-size:13px;margin:8px 0}
+.verb-table{display:flex;flex-direction:column;gap:8px}
+.verb-card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 14px}
+.verb-card .top{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.verb-card .de{font-size:16px;font-weight:700;flex:1;min-width:0;line-height:1.4}
+.verb-card .forms{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:var(--accent);display:flex;gap:6px;flex-wrap:wrap}
+.verb-card .forms .past{color:var(--accent)}
+.verb-card .forms .pp{color:var(--green)}
+.verb-card .zh{font-size:14px;color:var(--text)}
+.verb-card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{background:var(--chip);border-radius:6px;padding:2px 8px;font-size:11px}
+.empty{text-align:center;color:var(--text3);padding:40px 0;font-size:14px}
+.hidden{display:none!important}
+@media(max-width:560px){header{flex-wrap:wrap}header h1{font-size:18px;order:3;flex:1 1 100%}#themeBtn{margin-left:auto}}
+.g-x{color:var(--purple)}.g-p{color:var(--text3)}.g-note{color:var(--text3);font-weight:400;font-size:.75em}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+</head>
+<body>
+<style>.topnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:10px 2px;border-bottom:1px solid var(--border)}.topnav a{font-size:13px;line-height:1.5;padding:4px 11px;border:1px solid var(--border);border-radius:999px;color:var(--text);background:var(--card);text-decoration:none}.topnav a:hover{border-color:var(--accent);color:var(--accent2)}</style>
+<nav class="topnav" role="navigation" aria-label="主导航">
+<a href="../../">🏠 首页</a>
+<a href="../../memorize/">🧠 背单词</a>
+<a href="../../nicos/weg/">🚀 加速课</a>
+<a href="../../kurs/">📚 课程语法与词汇</a>
+<a href="../../grammatik/">📖 德语语法</a>
+<a href="../../nicos/a1/">🔤 A1 词汇</a>
+<a href="../../nicos/a2/">🔤 A2 词汇</a>
+<a href="../../nicos/b1/">🔤 B1 词汇</a>
+</nav>
+<div class="wrap">
+<header>
+<a class="back" href="../../">← 首页</a>
+<h1>📘 Nicos Weg 动词变化规律</h1>
+<button id="themeBtn" onclick="toggleTheme()" title="切换主题" aria-label="切换主题">🔄</button>
+</header>
+<div class="sub">基于本站 Nicos Weg A1–B1 词表 964 条动词条目（去重 902），其中 <b>359 条</b> 已标注过去式/过去分词，本页规律即从这批动词归纳；页尾表收这 359 条，再补录 42 个词表里未标注三形式的核心动词（如 denken、bringen、machen），共 401 条可查。所有例句动词均在 Nicos Weg 词表内出现过。</div>
+
+<nav class="toc" aria-label="页内目录">
+<a href="#sec-overview">总览</a>
+<a href="#sec-weak">弱变化</a>
+<a href="#sec-strong">强变化</a>
+<a href="#sec-mixed">混合变化</a>
+<a href="#sec-modal">情态+wissen</a>
+<a href="#sec-special">特殊动词</a>
+<a href="#sec-present">现在时词干变化</a>
+<a href="#sec-prefix">前缀与 ge-</a>
+<a href="#sec-haben-sein">完成时助动词</a>
+<a href="#sec-table">可搜索表</a>
+</nav>
+
+<!-- 0. 总览 -->
+<section id="sec-overview" class="section">
+<h2>0. 总览</h2>
+<p>德语动词背<strong>三形式</strong>：<span class="verb-form de">原形</span> – <span class="verb-form past">过去式</span> – <span class="verb-form pp">过去分词</span>，对照英语三形式：<span class="verb-form de">walk</span>–<span class="verb-form past">walked</span>–<span class="verb-form pp">walked</span>（规则）、<span class="verb-form de">sing</span>–<span class="verb-form past">sang</span>–<span class="verb-form pp">sung</span>（元音变）、<span class="verb-form de">think</span>–<span class="verb-form past">thought</span>–<span class="verb-form pp">thought</span>。</p>
+<p class="small">数据口径：基于本站 Nicos Weg A1–B1 词表 964 条动词条目（去重 902），其中 <b>359 条</b> 已标注过去式/过去分词，本页规律即从这批动词归纳；页尾表收这 359 条，再补录 42 个词表里未标注三形式的核心动词（如 denken、bringen、machen），共 401 条可查。</p>
+<p><strong>判断顺序（流程）</strong>：情态/特殊 → <code>-ieren</code> → 前缀可分/不可分 → 强动词元音组 → 其余按弱变化。强调：<strong>强动词无法从原形 100% 推出</strong>，按元音组整组背。</p>
+</section>
+
+<!-- 1. 弱变化 -->
+<section id="sec-weak" class="section">
+<h2>1. 弱变化（规则，默认类）</h2>
+<p>过去式 <code>-te</code>，分词 <code>ge-…-t</code>，元音不变。对照英语 <code>-ed</code>。</p>
+<div class="rule-grid">
+<div class="rule-card"><h3>基本规则</h3>
+<div class="verb-row"><span class="verb-form de">machen</span>–<span class="verb-form past">machte</span>–<span class="verb-form pp">gemacht</span><span class="verb-form zh">做</span></div>
+<div class="verb-row"><span class="verb-form de">wohnen</span>–<span class="verb-form past">wohnte</span>–<span class="verb-form pp">gewohnt</span><span class="verb-form zh">居住</span></div>
+<div class="verb-row"><span class="verb-form de">fragen</span>–<span class="verb-form past">fragte</span>–<span class="verb-form pp">gefragt</span><span class="verb-form zh">问</span></div>
+<div class="verb-row"><span class="verb-form de">leben</span>–<span class="verb-form past">lebte</span>–<span class="verb-form pp">gelebt</span><span class="verb-form zh">生活</span></div>
+<div class="verb-row"><span class="verb-form de">lernen</span>–<span class="verb-form past">lernte</span>–<span class="verb-form pp">gelernt</span><span class="verb-form zh">学习</span></div></div>
+<div class="rule-card"><h3>拼写补 e（-t/-d 词干）</h3>
+<div class="verb-row"><span class="verb-form de">arbeiten</span>–<span class="verb-form past">arbeitete</span>–<span class="verb-form pp">gearbeitet</span><span class="verb-form zh">工作</span></div>
+<div class="verb-row"><span class="verb-form de">antworten</span>–<span class="verb-form past">antwortete</span>–<span class="verb-form pp">geantwortet</span><span class="verb-form zh">回答</span></div>
+<div class="verb-row"><span class="verb-form de">baden</span>–<span class="verb-form past">badete</span>–<span class="verb-form pp">gebadet</span><span class="verb-form zh">洗澡</span></div>
+<div class="verb-row"><span class="verb-form de">öffnen</span>–<span class="verb-form past">öffnete</span>–<span class="verb-form pp">geöffnet</span><span class="verb-form zh">打开</span></div>
+<div class="verb-row"><span class="verb-form de">rechnen</span>–<span class="verb-form past">rechnete</span>–<span class="verb-form pp">gerechnet</span><span class="verb-form zh">计算</span></div>
+<p class="small">但 <span class="verb-form de">lernen → lernte</span>、<span class="verb-form de">wohnen → wohnte</span> 不补 e（词干以 -m/-n 结尾、且前面是 l/r 时不补）。</p></div>
+<div class="rule-card"><h3>词干以 s/ß/z/x</h3>
+<div class="verb-row"><span class="verb-form de">tanzen</span>–<span class="verb-form past">tanzte</span>–<span class="verb-form pp">getanzt</span><span class="verb-form zh">跳舞</span></div>
+<div class="verb-row"><span class="verb-form de">reisen</span>–<span class="verb-form past">reiste</span>–<span class="verb-form pp">gereist</span><span class="verb-form zh">旅行</span></div>
+<div class="verb-row"><span class="verb-form de">putzen</span>–<span class="verb-form past">putzte</span>–<span class="verb-form pp">geputzt</span><span class="verb-form zh">擦；刷</span></div>
+<p class="small">词干以 s/ß 结尾的强动词如 heißen–hieß–geheißen 不在此列，见第 2 节。</p></div>
+<div class="rule-card"><h3>-eln / -ern</h3>
+<div class="verb-row"><span class="verb-form de">sammeln</span>–<span class="verb-form past">sammelte</span>–<span class="verb-form pp">gesammelt</span><span class="verb-form zh">收集</span></div>
+<div class="verb-row"><span class="verb-form de">feiern</span>–<span class="verb-form past">feierte</span>–<span class="verb-form pp">gefeiert</span><span class="verb-form zh">庆祝</span></div>
+<div class="verb-row"><span class="verb-form de">ändern</span>–<span class="verb-form past">änderte</span>–<span class="verb-form pp">geändert</span><span class="verb-form zh">改变</span></div></div>
+</div>
+</section>
+
+<!-- 2. 强变化 -->
+<section id="sec-strong" class="section">
+<h2>2. 强变化（元音变 + ge-…-en）</h2>
+<p>按元音旋律分组，每组 3–4 例（原形–过去式–分词 + 中文）。同一原形元音可走不同组（如 <code>ei</code> 有三组），所以分组是记忆法不是推导法；对照英语 <span class="verb-form de">sing–sang–sung</span> / <span class="verb-form de">drink–drank–drunk</span> 同源旋律。</p>
+
+<div class="rule-grid">
+<div class="rule-card"><h3>ei → ie → ie</h3>
+<div class="verb-row"><span class="verb-form de">schreiben</span>–<span class="verb-form past">schrieb</span>–<span class="verb-form pp">geschrieben</span><span class="verb-form zh">写</span></div>
+<div class="verb-row"><span class="verb-form de">bleiben</span>–<span class="verb-form past">blieb</span>–<span class="verb-form pp">geblieben</span><span class="verb-form zh">留下</span></div>
+<div class="verb-row"><span class="verb-form de">steigen</span>–<span class="verb-form past">stieg</span>–<span class="verb-form pp">gestiegen</span><span class="verb-form zh">上升</span></div>
+<div class="verb-row"><span class="verb-form de">treiben</span>–<span class="verb-form past">trieb</span>–<span class="verb-form pp">getrieben</span><span class="verb-form zh">驱使</span></div></div>
+
+<div class="rule-card"><h3>ei → i → i</h3>
+<div class="verb-row"><span class="verb-form de">schneiden</span>–<span class="verb-form past">schnitt</span>–<span class="verb-form pp">geschnitten</span><span class="verb-form zh">切</span></div>
+<div class="verb-row"><span class="verb-form de">reiten</span>–<span class="verb-form past">ritt</span>–<span class="verb-form pp">geritten</span><span class="verb-form zh">骑马</span></div>
+<div class="verb-row"><span class="verb-form de">leiden</span>–<span class="verb-form past">litt</span>–<span class="verb-form pp">gelitten</span><span class="verb-form zh">忍受</span></div></div>
+
+<div class="rule-card"><h3>ie → o → o</h3>
+<div class="verb-row"><span class="verb-form de">fliegen</span>–<span class="verb-form past">flog</span>–<span class="verb-form pp">geflogen</span><span class="verb-form zh">飞</span></div>
+<div class="verb-row"><span class="verb-form de">ziehen</span>–<span class="verb-form past">zog</span>–<span class="verb-form pp">gezogen</span><span class="verb-form zh">拉</span></div>
+<div class="verb-row"><span class="verb-form de">verlieren</span>–<span class="verb-form past">verlor</span>–<span class="verb-form pp">verloren</span><span class="verb-form zh">丢失</span></div>
+<div class="verb-row"><span class="verb-form de">frieren</span>–<span class="verb-form past">fror</span>–<span class="verb-form pp">gefroren</span><span class="verb-form zh">感到冷</span></div>
+<div class="verb-row"><span class="verb-form de">schließen</span>–<span class="verb-form past">schloss</span>–<span class="verb-form pp">geschlossen</span><span class="verb-form zh">关</span></div>
+<div class="verb-row"><span class="verb-form de">genießen</span>–<span class="verb-form past">genoss</span>–<span class="verb-form pp">genossen</span><span class="verb-form zh">享受</span></div>
+<p class="small"><span class="verb-form de">lügen–log–gelogen</span> 是 <code>ü→o→o</code>，可附带记忆。</p></div>
+
+<div class="rule-card"><h3>i → a → u</h3>
+<div class="verb-row"><span class="verb-form de">finden</span>–<span class="verb-form past">fand</span>–<span class="verb-form pp">gefunden</span><span class="verb-form zh">找到</span></div>
+<div class="verb-row"><span class="verb-form de">singen</span>–<span class="verb-form past">sang</span>–<span class="verb-form pp">gesungen</span><span class="verb-form zh">唱</span></div>
+<div class="verb-row"><span class="verb-form de">trinken</span>–<span class="verb-form past">trank</span>–<span class="verb-form pp">getrunken</span><span class="verb-form zh">喝</span></div></div>
+
+<div class="rule-card"><h3>i → a → o</h3>
+<div class="verb-row"><span class="verb-form de">beginnen</span>–<span class="verb-form past">begann</span>–<span class="verb-form pp">begonnen</span><span class="verb-form zh">开始</span></div>
+<div class="verb-row"><span class="verb-form de">gewinnen</span>–<span class="verb-form past">gewann</span>–<span class="verb-form pp">gewonnen</span><span class="verb-form zh">赢</span></div>
+<div class="verb-row"><span class="verb-form de">schwimmen</span>–<span class="verb-form past">schwamm</span>–<span class="verb-form pp">geschwommen</span><span class="verb-form zh">游泳</span></div></div>
+
+<div class="rule-card"><h3>e → a → o</h3>
+<div class="verb-row"><span class="verb-form de">sprechen</span>–<span class="verb-form past">sprach</span>–<span class="verb-form pp">gesprochen</span><span class="verb-form zh">说</span></div>
+<div class="verb-row"><span class="verb-form de">helfen</span>–<span class="verb-form past">half</span>–<span class="verb-form pp">geholfen</span><span class="verb-form zh">帮助</span></div>
+<div class="verb-row"><span class="verb-form de">treffen</span>–<span class="verb-form past">traf</span>–<span class="verb-form pp">getroffen</span><span class="verb-form zh">遇见</span></div>
+<div class="verb-row"><span class="verb-form de">nehmen</span>–<span class="verb-form past">nahm</span>–<span class="verb-form pp">genommen</span><span class="verb-form zh">拿</span></div>
+<div class="verb-row"><span class="verb-form de">sterben</span>–<span class="verb-form past">starb</span>–<span class="verb-form pp">gestorben</span><span class="verb-form zh">死亡</span></div></div>
+
+<div class="rule-card"><h3>e → a → e</h3>
+<div class="verb-row"><span class="verb-form de">geben</span>–<span class="verb-form past">gab</span>–<span class="verb-form pp">gegeben</span><span class="verb-form zh">给</span></div>
+<div class="verb-row"><span class="verb-form de">sehen</span>–<span class="verb-form past">sah</span>–<span class="verb-form pp">gesehen</span><span class="verb-form zh">看见</span></div>
+<div class="verb-row"><span class="verb-form de">lesen</span>–<span class="verb-form past">las</span>–<span class="verb-form pp">gelesen</span><span class="verb-form zh">读</span></div>
+<div class="verb-row"><span class="verb-form de">essen</span>–<span class="verb-form past">aß</span>–<span class="verb-form pp">gegessen</span><span class="verb-form zh">吃</span></div>
+<div class="verb-row"><span class="verb-form de">vergessen</span>–<span class="verb-form past">vergaß</span>–<span class="verb-form pp">vergessen</span><span class="verb-form zh">忘记</span></div>
+<div class="verb-row"><span class="verb-form de">treten</span>–<span class="verb-form past">trat</span>–<span class="verb-form pp">getreten</span><span class="verb-form zh">踏</span></div></div>
+
+<div class="rule-card"><h3>a → u → a</h3>
+<div class="verb-row"><span class="verb-form de">fahren</span>–<span class="verb-form past">fuhr</span>–<span class="verb-form pp">gefahren</span><span class="verb-form zh">开车</span></div>
+<div class="verb-row"><span class="verb-form de">tragen</span>–<span class="verb-form past">trug</span>–<span class="verb-form pp">getragen</span><span class="verb-form zh">穿/扛</span></div>
+<div class="verb-row"><span class="verb-form de">wachsen</span>–<span class="verb-form past">wuchs</span>–<span class="verb-form pp">gewachsen</span><span class="verb-form zh">生长</span></div>
+<div class="verb-row"><span class="verb-form de">waschen</span>–<span class="verb-form past">wusch</span>–<span class="verb-form pp">gewaschen</span><span class="verb-form zh">洗</span></div></div>
+
+<div class="rule-card"><h3>a → ie → a</h3>
+<div class="verb-row"><span class="verb-form de">schlafen</span>–<span class="verb-form past">schlief</span>–<span class="verb-form pp">geschlafen</span><span class="verb-form zh">睡觉</span></div>
+<div class="verb-row"><span class="verb-form de">fallen</span>–<span class="verb-form past">fiel</span>–<span class="verb-form pp">gefallen</span><span class="verb-form zh">落下</span></div>
+<div class="verb-row"><span class="verb-form de">halten</span>–<span class="verb-form past">hielt</span>–<span class="verb-form pp">gehalten</span><span class="verb-form zh">拿住</span></div>
+<div class="verb-row"><span class="verb-form de">lassen</span>–<span class="verb-form past">ließ</span>–<span class="verb-form pp">gelassen</span><span class="verb-form zh">让</span></div></div>
+
+<div class="rule-card"><h3>其他旋律</h3>
+<div class="verb-row"><span class="verb-form de">laufen</span>–<span class="verb-form past">lief</span>–<span class="verb-form pp">gelaufen</span><span class="verb-form zh">跑（<code>au→ie→au</code>）</span></div>
+<div class="verb-row"><span class="verb-form de">heißen</span>–<span class="verb-form past">hieß</span>–<span class="verb-form pp">geheißen</span><span class="verb-form zh">叫（<code>ei→ie→ei</code>）</span></div>
+<div class="verb-row"><span class="verb-form de">rufen</span>–<span class="verb-form past">rief</span>–<span class="verb-form pp">gerufen</span><span class="verb-form zh">呼唤（<code>u→ie→u</code>）</span></div>
+<div class="verb-row"><span class="verb-form de">kommen</span>–<span class="verb-form past">kam</span>–<span class="verb-form pp">gekommen</span><span class="verb-form zh">来（<code>o→a→o</code>）</span></div></div>
+</div>
+</section>
+
+<!-- 3. 混合变化 -->
+<section id="sec-mixed" class="section">
+<h2>3. 混合变化（元音变 + 弱词尾 -te / ge-…-t）</h2>
+<div class="rule-grid">
+<div class="rule-card"><h3>Nicos Weg 里的混合动词</h3>
+<div class="verb-row"><span class="verb-form de">denken</span>–<span class="verb-form past">dachte</span>–<span class="verb-form pp">gedacht</span><span class="verb-form zh">想</span></div>
+<div class="verb-row"><span class="verb-form de">bringen</span>–<span class="verb-form past">brachte</span>–<span class="verb-form pp">gebracht</span><span class="verb-form zh">带来</span></div>
+<div class="verb-row"><span class="verb-form de">kennen</span>–<span class="verb-form past">kannte</span>–<span class="verb-form pp">gekannt</span><span class="verb-form zh">认识</span></div>
+<div class="verb-row"><span class="verb-form de">nennen</span>–<span class="verb-form past">nannte</span>–<span class="verb-form pp">genannt</span><span class="verb-form zh">命名</span></div>
+<div class="verb-row"><span class="verb-form de">rennen</span>–<span class="verb-form past">rannte</span>–<span class="verb-form pp">gerannt</span><span class="verb-form zh">跑</span></div>
+<div class="verb-row"><span class="verb-form de">brennen</span>–<span class="verb-form past">brannte</span>–<span class="verb-form pp">gebrannt</span><span class="verb-form zh">燃烧</span></div>
+<div class="verb-row"><span class="verb-form de">senden</span>–<span class="verb-form past">sandte</span>–<span class="verb-form pp">gesandt</span><span class="verb-form zh">发送（也作 sendete–gesendet）</span></div>
+<div class="verb-row"><span class="verb-form de">verwenden</span>–<span class="verb-form past">verwendete/verwandte</span>–<span class="verb-form pp">verwendet/verwandt</span><span class="verb-form zh">使用</span></div></div>
+<div class="rule-card"><h3>规律</h3>
+<p>除 <span class="verb-form de">bringen</span> 是 <code>i→a</code>，其余 <code>e→a</code>；<span class="verb-form de">denken/bringen</span> 拼写 <code>nk/ng→ch</code>。对照英语 <span class="verb-form de">think–thought</span>、<span class="verb-form de">bring–brought</span>。</p></div>
+</div>
+</section>
+
+<!-- 4. 情态动词 + wissen -->
+<section id="sec-modal" class="section">
+<h2>4. 情态动词 + wissen</h2>
+<div class="rule-grid">
+<div class="rule-card"><h3>六情态 + wissen</h3>
+<div class="verb-row"><span class="verb-form de">können</span>–<span class="verb-form past">konnte</span>–<span class="verb-form pp">gekonnt</span><span class="verb-form zh">可以（kann）</span></div>
+<div class="verb-row"><span class="verb-form de">müssen</span>–<span class="verb-form past">musste</span>–<span class="verb-form pp">gemusst</span><span class="verb-form zh">必须（muss）</span></div>
+<div class="verb-row"><span class="verb-form de">wollen</span>–<span class="verb-form past">wollte</span>–<span class="verb-form pp">gewollt</span><span class="verb-form zh">想要（will）</span></div>
+<div class="verb-row"><span class="verb-form de">sollen</span>–<span class="verb-form past">sollte</span>–<span class="verb-form pp">gesollt</span><span class="verb-form zh">应当（soll）</span></div>
+<div class="verb-row"><span class="verb-form de">dürfen</span>–<span class="verb-form past">durfte</span>–<span class="verb-form pp">gedurft</span><span class="verb-form zh">允许（darf）</span></div>
+<div class="verb-row"><span class="verb-form de">mögen</span>–<span class="verb-form past">mochte</span>–<span class="verb-form pp">gemocht</span><span class="verb-form zh">喜欢（mag）</span></div>
+<div class="verb-row"><span class="verb-form de">wissen</span>–<span class="verb-form past">wusste</span>–<span class="verb-form pp">gewusst</span><span class="verb-form zh">知道（weiß）</span></div></div>
+<div class="rule-card"><h3>规律与细节</h3>
+<ul style="margin:8px 0;padding-left:20px;line-height:1.8">
+<li>现在时 <code>ich/er</code> 同形且元音变；过去式/分词变音符号消失 + <code>-te/-t</code>。</li>
+<li><span class="verb-form de">möchten</span> 没有自己的过去式，用 <span class="verb-form de">wollte</span> / <span class="verb-form pp">gewollt</span> 替代（<span class="verb-form de">mochte/gemocht</span> 是 <span class="verb-form de">mögen</span> 的形式）。</li>
+<li>完成时带实义动词用 <strong>Ersatzinfinitiv</strong>：<span class="verb-form de">Er hat nicht kommen können.</span>（不用 <span class="verb-form de">gekonnt</span>）</li>
+</ul></div>
+</div>
+</section>
+
+<!-- 5. 特殊动词 -->
+<section id="sec-special" class="section">
+<h2>5. 特殊动词（整套背）</h2>
+<div class="rule-grid">
+<div class="rule-card"><h3>核心特殊动词</h3>
+<div class="verb-row"><span class="verb-form de">sein</span>–<span class="verb-form past">war</span>–<span class="verb-form pp">gewesen</span><span class="verb-form zh">是（ist）</span></div>
+<div class="verb-row"><span class="verb-form de">haben</span>–<span class="verb-form past">hatte</span>–<span class="verb-form pp">gehabt</span><span class="verb-form zh">有（hat）</span></div>
+<div class="verb-row"><span class="verb-form de">werden</span>–<span class="verb-form past">wurde</span>–<span class="verb-form pp">geworden</span><span class="verb-form zh">成为（wird；被动里分词作 <span class="verb-form pp">worden</span>）</span></div>
+<div class="verb-row"><span class="verb-form de">gehen</span>–<span class="verb-form past">ging</span>–<span class="verb-form pp">gegangen</span><span class="verb-form zh">走</span></div>
+<div class="verb-row"><span class="verb-form de">stehen</span>–<span class="verb-form past">stand</span>–<span class="verb-form pp">gestanden</span><span class="verb-form zh">站</span></div>
+<div class="verb-row"><span class="verb-form de">tun</span>–<span class="verb-form past">tat</span>–<span class="verb-form pp">getan</span><span class="verb-form zh">做</span></div>
+<div class="verb-row"><span class="verb-form de">sitzen</span>–<span class="verb-form past">saß</span>–<span class="verb-form pp">gesessen</span><span class="verb-form zh">坐</span></div>
+<div class="verb-row"><span class="verb-form de">liegen</span>–<span class="verb-form past">lag</span>–<span class="verb-form pp">gelegen</span><span class="verb-form zh">躺</span></div></div>
+<div class="rule-card"><h3>对照英语</h3>
+<p><span class="verb-form de">be–was–been</span>、<span class="verb-form de">go–went–gone</span> 一样只能整套背。注意 <span class="verb-form de">werden</span> 被动时分词用 <span class="verb-form pp">worden</span>（无 ge-）。</p></div>
+</div>
+</section>
+
+<!-- 6. 现在时词干元音变化 -->
+<section id="sec-present" class="section">
+<h2>6. 现在时词干元音变化（只 <code>du</code> 和 <code>er/sie/es</code>）</h2>
+<div class="rule-grid">
+<div class="rule-card"><h3>e → i</h3>
+<div class="verb-row"><span class="verb-form de">sprechen → spricht</span><span class="verb-form zh">说</span></div>
+<div class="verb-row"><span class="verb-form de">geben → gibt</span><span class="verb-form zh">给</span></div>
+<div class="verb-row"><span class="verb-form de">helfen → hilft</span><span class="verb-form zh">帮助</span></div>
+<div class="verb-row"><span class="verb-form de">treffen → trifft</span><span class="verb-form zh">遇见</span></div>
+<div class="verb-row"><span class="verb-form de">essen → isst</span><span class="verb-form zh">吃</span></div>
+<div class="verb-row"><span class="verb-form de">vergessen → vergisst</span><span class="verb-form zh">忘记</span></div></div>
+<div class="rule-card"><h3>e → ie</h3>
+<div class="verb-row"><span class="verb-form de">sehen → sieht</span><span class="verb-form zh">看见</span></div>
+<div class="verb-row"><span class="verb-form de">lesen → liest</span><span class="verb-form zh">读</span></div>
+<div class="verb-row"><span class="verb-form de">empfehlen → empfiehlt</span><span class="verb-form zh">推荐</span></div></div>
+<div class="rule-card"><h3>单记</h3>
+<div class="verb-row"><span class="verb-form de">nehmen → nimmt</span><span class="verb-form zh">拿</span></div>
+<div class="verb-row"><span class="verb-form de">treten → tritt</span><span class="verb-form zh">踏</span></div></div>
+<div class="rule-card"><h3>a → ä</h3>
+<div class="verb-row"><span class="verb-form de">fahren → fährt</span><span class="verb-form zh">开车</span></div>
+<div class="verb-row"><span class="verb-form de">schlafen → schläft</span><span class="verb-form zh">睡觉</span></div>
+<div class="verb-row"><span class="verb-form de">tragen → trägt</span><span class="verb-form zh">穿/扛</span></div>
+<div class="verb-row"><span class="verb-form de">fallen → fällt</span><span class="verb-form zh">落下</span></div>
+<div class="verb-row"><span class="verb-form de">halten → hält</span><span class="verb-form zh">拿住</span></div>
+<div class="verb-row"><span class="verb-form de">lassen → lässt</span><span class="verb-form zh">让</span></div>
+<div class="verb-row"><span class="verb-form de">waschen → wäscht</span><span class="verb-form zh">洗</span></div>
+<div class="verb-row"><span class="verb-form de">wachsen → wächst</span><span class="verb-form zh">生长</span></div></div>
+<div class="rule-card"><h3>au → äu / o → ö</h3>
+<div class="verb-row"><span class="verb-form de">laufen → läuft</span><span class="verb-form zh">跑</span></div>
+<div class="verb-row"><span class="verb-form de">stoßen → stößt</span><span class="verb-form zh">撞</span></div></div>
+<div class="rule-card"><h3>细节</h3>
+<ul style="margin:8px 0;padding-left:20px;line-height:1.8">
+<li><code>ich/wir/ihr/sie</code> 不变；弱动词不变。</li>
+<li>命令式 <code>du</code> 用变化词干：<span class="verb-form de">Sprich! Gib!</span></li>
+<li>但 <code>a→ä</code> 类命令式<strong>不带变音</strong>：<span class="verb-form de">Fahr! Schlaf!</span>（非 <span class="verb-form de">Fähr! Schläf!</span>）</li>
+</ul></div>
+</div>
+</section>
+
+<!-- 7. 前缀决定 ge- 的位置 -->
+<section id="sec-prefix" class="section">
+<h2>7. 前缀决定 <code>ge-</code> 的位置</h2>
+<div class="rule-grid">
+<div class="rule-card"><h3>可分前缀</h3>
+<p>an/auf/aus/ein/mit/nach/vor/weg/zu/zurück 等：过去式前缀甩句尾，分词 <code>ge-</code> 夹在中间。</p>
+<div class="verb-row"><span class="verb-form de">auf|stehen</span>–<span class="verb-form past">stand auf</span>–<span class="verb-form pp">auf|ge|standen</span><span class="verb-form zh">起床</span></div>
+<div class="verb-row"><span class="verb-form de">ein|kaufen</span>–<span class="verb-form past">kaufte ein</span>–<span class="verb-form pp">ein|ge|kauft</span><span class="verb-form zh">买东西</span></div>
+<div class="verb-row"><span class="verb-form de">mit|kommen</span>–<span class="verb-form past">kam mit</span>–<span class="verb-form pp">mit|ge|kommen</span><span class="verb-form zh">一起来</span></div>
+<div class="verb-row"><span class="verb-form de">an|rufen</span>–<span class="verb-form past">rief an</span>–<span class="verb-form pp">an|ge|rufen</span><span class="verb-form zh">打电话</span></div></div>
+<div class="rule-card"><h3>不可分前缀</h3>
+<p>be-/emp-/ent-/er-/ge-/miss-/ver-/zer-：分词<strong>不加 ge-</strong>。</p>
+<div class="verb-row"><span class="verb-form de">bezahlen</span>–<span class="verb-form past">bezahlte</span>–<span class="verb-form pp">bezahlt</span><span class="verb-form zh">付款</span></div>
+<div class="verb-row"><span class="verb-form de">erklären</span>–<span class="verb-form past">erklärte</span>–<span class="verb-form pp">erklärt</span><span class="verb-form zh">解释</span></div>
+<div class="verb-row"><span class="verb-form de">verstehen</span>–<span class="verb-form past">verstand</span>–<span class="verb-form pp">verstanden</span><span class="verb-form zh">理解</span></div>
+<div class="verb-row"><span class="verb-form de">vergessen</span>–<span class="verb-form past">vergaß</span>–<span class="verb-form pp">vergessen</span><span class="verb-form zh">忘记</span></div>
+<div class="verb-row"><span class="verb-form de">bekommen</span>–<span class="verb-form past">bekam</span>–<span class="verb-form pp">bekommen</span><span class="verb-form zh">得到（分词与原形同形）</span></div></div>
+<div class="rule-card"><h3>-ieren 结尾</h3>
+<p>重音在 <code>-ier</code>：分词<strong>不加 ge-</strong>。例外 <span class="verb-form de">frieren/verlieren</span> 不是这个后缀，是强变化（见第 2 节 ie→o→o 组）。</p>
+<div class="verb-row"><span class="verb-form de">studieren</span>–<span class="verb-form past">studierte</span>–<span class="verb-form pp">studiert</span><span class="verb-form zh">学习（专业）</span></div>
+<div class="verb-row"><span class="verb-form de">telefonieren</span>–<span class="verb-form past">telefonierte</span>–<span class="verb-form pp">telefoniert</span><span class="verb-form zh">打电话</span></div>
+<div class="verb-row"><span class="verb-form de">reparieren</span>–<span class="verb-form past">reparierte</span>–<span class="verb-form pp">repariert</span><span class="verb-form zh">修理</span></div>
+<div class="verb-row"><span class="verb-form de">passieren</span>–<span class="verb-form past">passierte</span>–<span class="verb-form pp">passiert</span><span class="verb-form zh">发生</span></div></div>
+<div class="rule-card"><h3>双向前缀</h3>
+<p>看重音：<span class="verb-form de">übersetzen</span>（翻译）–<span class="verb-form past">übersetzte</span>–<span class="verb-form pp">übersetzt</span> 不可分；重音在前缀时可分。</p></div>
+</div>
+</section>
+
+<!-- 8. 完成时助动词 -->
+<section id="sec-haben-sein" class="section">
+<h2>8. 完成时助动词 <code>haben</code> / <code>sein</code></h2>
+<div class="rule-grid">
+<div class="rule-card"><h3>用 <code>sein</code></h3>
+<p>不及物位移/状态变化 + <span class="verb-form de">bleiben/sein/werden/passieren</span>。</p>
+<div class="verb-row"><span class="verb-form de">ist gegangen</span> <span class="verb-form de">ist gekommen</span> <span class="verb-form de">ist gefahren</span> <span class="verb-form de">ist geflogen</span> <span class="verb-form de">ist gestiegen</span></div>
+<div class="verb-row"><span class="verb-form de">ist gefallen</span> <span class="verb-form de">ist aufgestanden</span> <span class="verb-form de">ist eingeschlafen</span> <span class="verb-form de">ist gestorben</span> <span class="verb-form de">ist geblieben</span> <span class="verb-form de">ist passiert</span></div></div>
+<div class="rule-card"><h3>用 <code>haben</code></h3>
+<p>其余大多数、反身动词（<span class="verb-form de">hat sich gefreut</span>）；及物用法改 <code>haben</code>：<span class="verb-form de">Er hat das Auto gefahren.</span></p></div>
+</div>
+</section>
+
+<!-- 9. 可搜索表 -->
+<section id="sec-table" class="section">
+<h2>9. 可搜索动词变位表（<span id="totalCount">—</span> 条）</h2>
+<div class="search"><input id="q" type="search" placeholder="搜索德语 / 过去式 / 分词 / 中文 / 英语…" autocomplete="off" aria-label="搜索动词表"></div>
+<div class="filters" id="filterChips" role="group" aria-label="筛选分类"></div>
+<div class="count" id="count"></div>
+<div class="verb-table" id="verbList"></div>
+<div class="empty hidden" id="emptyMsg">无匹配结果</div>
+</section>
+
+<script src="../a1/vocab.js?v=1725f"></script>
+<script src="../a2/vocab.js?v=1725f"></script>
+<script src="../b1/vocab.js?v=1725f"></script>
+<script>
+(function(){
+"use strict";
+
+// === 主题切换（与全站一致，localStorage key: delernen-theme） ===
+function applyTheme(t){
+  var r=document.documentElement;
+  if(t==='auto') r.setAttribute('data-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  else r.setAttribute('data-theme',t);
+  var b=document.getElementById('themeBtn'); if(b) b.textContent=t==='light'?'☀️':t==='dark'?'🌙':'🔄';
+}
+var cur=localStorage.getItem('delernen-theme')||'auto'; applyTheme(cur);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){if(cur==='auto')applyTheme('auto');});
+window.toggleTheme=function(){cur=cur==='auto'?'light':cur==='light'?'dark':'auto';localStorage.setItem('delernen-theme',cur);applyTheme(cur);};
+
+// === 合并三级词表，提取动词且带 past/pp；A1 在前，first win 即保留最低级别 ===
+function coreDe(de){return String(de).split(/,| \/ /)[0].replace(/\s*\([^)]*\)/g,'').replace(/\|/g,'').trim();}
+function normKey(v){
+  return coreDe(v.de)+'|'+String(v.past).replace(/\|/g,'').trim()+'|'+String(v.pp).replace(/\|/g,'').trim();
+}
+var verbs=[], seen={};
+[['A1',window.NICOS_A1],['A2',window.NICOS_A2],['B1',window.NICOS_B1]].forEach(function(pair){
+  (pair[1]||[]).forEach(function(v){
+    if(v.pos!=='verb'||!v.past||!v.pp) return;
+    var k=normKey(v);
+    if(seen[k]) return;
+    seen[k]=true;
+    verbs.push({de:v.de,en:v.en,zh:v.zh,past:v.past,pp:v.pp,lv:pair[0]});
+  });
+});
+
+// 核心动词补录：这些动词在 Nicos Weg 词表里出现，但词表条目未标注 past/pp
+// （多为短语条目，如 etwas denken），按上方规律节的形式补入，共 42 条。
+var SUPPLEMENT=[{"de": "denken", "past": "dachte", "pp": "gedacht", "zh": "想；认为", "en": "to think", "lv": "A1"}, {"de": "bringen", "past": "brachte", "pp": "gebracht", "zh": "带；拿来", "en": "to bring", "lv": "A1"}, {"de": "kennen", "past": "kannte", "pp": "gekannt", "zh": "认识", "en": "to know", "lv": "A1"}, {"de": "senden", "past": "sandte", "pp": "gesandt", "zh": "寄送", "en": "to send", "lv": "A2"}, {"de": "verwenden", "past": "verwendete", "pp": "verwendet", "zh": "使用", "en": "to use", "lv": "B1"}, {"de": "machen", "past": "machte", "pp": "gemacht", "zh": "做", "en": "to do; make", "lv": "A1"}, {"de": "haben", "past": "hatte", "pp": "gehabt", "zh": "有", "en": "to have", "lv": "A1"}, {"de": "werden", "past": "wurde", "pp": "geworden", "zh": "成为", "en": "to become", "lv": "A1"}, {"de": "mögen", "past": "mochte", "pp": "gemocht", "zh": "喜欢", "en": "to like", "lv": "A1"}, {"de": "schreiben", "past": "schrieb", "pp": "geschrieben", "zh": "写", "en": "to write", "lv": "A1"}, {"de": "singen", "past": "sang", "pp": "gesungen", "zh": "唱", "en": "to sing", "lv": "A1"}, {"de": "trinken", "past": "trank", "pp": "getrunken", "zh": "喝", "en": "to drink", "lv": "A1"}, {"de": "geben", "past": "gab", "pp": "gegeben", "zh": "给", "en": "to give", "lv": "A1"}, {"de": "sehen", "past": "sah", "pp": "gesehen", "zh": "看见", "en": "to see", "lv": "A1"}, {"de": "lesen", "past": "las", "pp": "gelesen", "zh": "读", "en": "to read", "lv": "A1"}, {"de": "essen", "past": "aß", "pp": "gegessen", "zh": "吃", "en": "to eat", "lv": "A1"}, {"de": "helfen", "past": "half", "pp": "geholfen", "zh": "帮助", "en": "to help", "lv": "A1"}, {"de": "treffen", "past": "traf", "pp": "getroffen", "zh": "遇见", "en": "to meet", "lv": "A1"}, {"de": "nehmen", "past": "nahm", "pp": "genommen", "zh": "拿", "en": "to take", "lv": "A1"}, {"de": "tragen", "past": "trug", "pp": "getragen", "zh": "穿；扛", "en": "to wear; carry", "lv": "A1"}, {"de": "waschen", "past": "wusch", "pp": "gewaschen", "zh": "洗", "en": "to wash", "lv": "A1"}, {"de": "schneiden", "past": "schnitt", "pp": "geschnitten", "zh": "切", "en": "to cut", "lv": "A1"}, {"de": "treiben", "past": "trieb", "pp": "getrieben", "zh": "驱使；做（运动）", "en": "to drive; do sports", "lv": "A1"}, {"de": "gewinnen", "past": "gewann", "pp": "gewonnen", "zh": "赢", "en": "to win", "lv": "A1"}, {"de": "verlieren", "past": "verlor", "pp": "verloren", "zh": "丢失", "en": "to lose", "lv": "A1"}, {"de": "schließen", "past": "schloss", "pp": "geschlossen", "zh": "关", "en": "to close", "lv": "A2"}, {"de": "verstehen", "past": "verstand", "pp": "verstanden", "zh": "理解", "en": "to understand", "lv": "A1"}, {"de": "bekommen", "past": "bekam", "pp": "bekommen", "zh": "得到", "en": "to get", "lv": "A1"}, {"de": "bezahlen", "past": "bezahlte", "pp": "bezahlt", "zh": "付款", "en": "to pay", "lv": "A1"}, {"de": "erklären", "past": "erklärte", "pp": "erklärt", "zh": "解释", "en": "to explain", "lv": "A2"}, {"de": "studieren", "past": "studierte", "pp": "studiert", "zh": "（在大学）学习", "en": "to study", "lv": "A1"}, {"de": "telefonieren", "past": "telefonierte", "pp": "telefoniert", "zh": "打电话", "en": "to phone", "lv": "A1"}, {"de": "reparieren", "past": "reparierte", "pp": "repariert", "zh": "修理", "en": "to repair", "lv": "A1"}, {"de": "öffnen", "past": "öffnete", "pp": "geöffnet", "zh": "打开", "en": "to open", "lv": "A1"}, {"de": "sammeln", "past": "sammelte", "pp": "gesammelt", "zh": "收集", "en": "to collect", "lv": "A2"}, {"de": "ändern", "past": "änderte", "pp": "geändert", "zh": "改变", "en": "to change", "lv": "A1"}, {"de": "tun", "past": "tat", "pp": "getan", "zh": "做", "en": "to do", "lv": "A1"}, {"de": "werfen", "past": "warf", "pp": "geworfen", "zh": "扔", "en": "to throw", "lv": "A2"}, {"de": "vergessen", "past": "vergaß", "pp": "vergessen", "zh": "忘记", "en": "to forget", "lv": "A1"}, {"de": "empfehlen", "past": "empfahl", "pp": "empfohlen", "zh": "推荐", "en": "to recommend", "lv": "A1"}, {"de": "stoßen", "past": "stieß", "pp": "gestoßen", "zh": "撞", "en": "to bump; push", "lv": "A2"}, {"de": "übersetzen", "past": "übersetzte", "pp": "übersetzt", "zh": "翻译", "en": "to translate", "lv": "A2"}];
+SUPPLEMENT.forEach(function(v){ if(!seen[normKey(v)]){seen[normKey(v)]=true; verbs.push(v);} });
+
+// === 基础动词（去掉可分前缀 |、括号、最后一个词） ===
+function baseVerb(de){
+  var s=coreDe(de);
+  return s.split(' ').pop().toLowerCase();
+}
+
+// === 分类判定 ===
+var MODAL_SET=new Set(['können','müssen','wollen','sollen','dürfen','mögen','möchten','wissen']);
+var MIXED_SET=new Set(['denken','bringen','kennen','nennen','rennen','senden','verwenden']);
+var SPECIAL_SET=new Set(['sein','haben','werden','gehen','stehen','tun','sitzen','liegen']);
+
+function classify(v){
+  var bv=baseVerb(v.de);
+  var tags=[];
+  // 情态
+  if(MODAL_SET.has(bv)) tags.push('modal');
+  // 混合（词干匹配，含 mitbringen/erkennen 等复合词）
+  if(Array.from(MIXED_SET).some(function(m){return bv===m || bv.endsWith(m);})) tags.push('mixed');
+  // 特殊：本体 + gehen/haben/tun 的复合词 + aufstehen。
+  // 不用后缀匹配 stehen/sitzen/liegen，否则 verstehen/entstehen/fliegen 会被误归。
+  if(SPECIAL_SET.has(bv) || bv==='aufstehen' || /(gehen|haben|tun)$/.test(bv)) tags.push('special');
+  // -ieren（排除 frieren/verlieren）
+  if(bv.endsWith('ieren') && !/(frieren|verlieren)$/.test(bv)) tags.push('ieren'); // gefrieren 同理
+  // 可分（含 |）
+  if(v.de.includes('|')) tags.push('trennbar');
+  // 强/弱：看过去分词最后一个词
+  var ppLast=String(v.pp).split(' ').pop().replace(/\|/g,'');
+  if(!tags.includes('mixed') && !tags.includes('modal') && !tags.includes('special')){
+    if(ppLast.endsWith('en') || ppLast==='getan' || ppLast==='gewesen' || ppLast==='geworden'){
+      tags.push('strong');
+    }else{
+      tags.push('weak');
+    }
+  }
+  return tags;
+}
+
+// === 渲染 ===
+var filterChips=document.getElementById('filterChips');
+var verbList=document.getElementById('verbList');
+var countEl=document.getElementById('count');
+var emptyMsg=document.getElementById('emptyMsg');
+var q=document.getElementById('q');
+var totalCount=document.getElementById('totalCount');
+
+var filters=['all','weak','strong','mixed','modal','special','trennbar','ieren'];
+var filterLabels={'all':'全部','weak':'弱变化','strong':'强变化','mixed':'混合','modal':'情态','special':'特殊','trennbar':'可分动词','ieren':'-ieren'};
+var curFilter='all', curKw='';
+
+filters.forEach(function(f){
+  var btn=document.createElement('button');
+  btn.type='button';
+  btn.className='chip'+(f==='all'?' on':'');
+  btn.textContent=filterLabels[f];
+  btn.dataset.filter=f;
+  btn.setAttribute('aria-pressed',f==='all');
+  btn.onclick=function(){
+    curFilter=f;
+    filterChips.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');c.setAttribute('aria-pressed','false');});
+    btn.classList.add('on'); btn.setAttribute('aria-pressed','true');
+    render();
+  };
+  filterChips.appendChild(btn);
+});
+
+function norm(s){return String(s||'').toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss');}
+function matchesKw(v,kw){
+  var hay=(v.de+' '+v.past+' '+v.pp+' '+v.zh+' '+v.en).toLowerCase();
+  if(hay.indexOf(kw)>=0) return true;
+  return !/[äöüß]/.test(kw) && norm(hay).indexOf(norm(kw))>=0;
+}
+function matchesFilter(v,f){
+  if(f==='all') return true;
+  var tags=classify(v);
+  return tags.includes(f);
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function deHtml(de){
+  return esc(de)
+    .replace(/(^|\/ )(der\/die|der\/das|der|die|das)(?= )/g,function(m,p,a){
+      var c=a==='der'?'g-m':a==='die'?'g-f':a==='das'?'g-n':'g-x';
+      return p+'<span class="'+c+'">'+a+'</span>';
+    })
+    .replace(/(, )(die)(?= )/g,'$1<span class="g-p">$2</span>')
+    .replace(/ (\((?:nur|meist) (?:Sg|Pl)\.\))/g,' <small class="g-note">$1</small>');
+}
+function render(){
+  var kw=q.value.trim().toLowerCase();
+  curKw=kw;
+  var shown=verbs.filter(function(v){return matchesKw(v,kw) && matchesFilter(v,curFilter);});
+  countEl.textContent=shown.length+' / '+verbs.length+' 条';
+  totalCount.textContent=verbs.length;
+  if(shown.length===0){verbList.innerHTML=''; emptyMsg.classList.remove('hidden'); return;}
+  emptyMsg.classList.add('hidden');
+  verbList.innerHTML=shown.map(function(v){
+    var lv=v.lv;
+    var tags=classify(v);
+    var tagHtml=tags.map(function(t){return '<span class="tag">'+esc(filterLabels[t]||t)+'</span>';}).join('');
+    var past=esc(v.past).replace(/\|/g,' <span class="g-x">|</span> ');
+    var pp=esc(v.pp).replace(/\|/g,' <span class="g-x">|</span> ');
+    return '<div class="verb-card">'+
+      '<div class="top">'+
+        '<span class="de">'+deHtml(v.de)+'</span>'+
+        '<span class="tag" style="font-weight:700;background:var(--'+(lv==='A1'?'green':lv==='A2'?'accent':'purple')+');color:#fff;">'+lv+'</span>'+
+      '</div>'+
+      '<div class="forms"><span class="past">'+past+'</span> · <span class="pp">'+pp+'</span></div>'+
+      '<div class="zh">'+esc(v.zh)+'</div>'+
+      '<div class="meta">'+tagHtml+'</div>'+
+    '</div>';
+  }).join('');
+}
+q.addEventListener('input',render);
+render();
+})();
+</script>
+<script src="/pwa.js"></script>
+</body>
+</html>
