@@ -271,8 +271,14 @@ function getVideoSrc(){try{var s=localStorage.getItem(SRC_KEY);if(s==='dw'||s===
 function playIdx(n){return (typeof FIDX!=='undefined'&&FIDX[n])?FIDX[n]:n;}
 function setHint(t){var h=document.getElementById('srcHint');if(h)h.textContent=t;}
 function dwEntry(n){var e=DWVIDEO[n];if(!e)return null;if(typeof e==='string')return{mp4:e};return e;}
+// iPhone/iPad (any iOS browser is WebKit) and desktop Safari play HLS natively. There we copy
+// DW's own site: HLS from hlsvod.dw.com (sends CORS headers) + <video crossorigin> + the
+// subtitle track loaded straight from static.dw.com (CORS *), so no proxy is involved and
+// native subtitles also show in iOS fullscreen. Other browsers keep MP4 + the /vtt/ proxy.
+var _dwNativeHls=(function(){try{var u=navigator.userAgent||'';var ios=/iP(hone|od|ad)/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);var safari=/^((?!chrome|chromium|crios|fxios|edg|android).)*safari/i.test(u);return (ios||safari)&&!!document.createElement('video').canPlayType('application/vnd.apple.mpegurl');}catch(x){return false;}})();
 function dwTiers(e){var t=[];var plain=function(s){return{src:s,ut:false};},ut=function(s){return{src:s,ut:true};};
-  if(e.vtt){if(e.mp4)t.push(plain(e.mp4));if(e.mp4Ut)t.push(ut(e.mp4Ut));if(e.hls)t.push(plain(e.hls));if(e.hlsUt)t.push(ut(e.hlsUt));}
+  if(e.vtt&&_dwNativeHls&&e.hls){t.push({src:e.hls,ut:false,cors:true});if(e.mp4)t.push(plain(e.mp4));if(e.mp4Ut)t.push(ut(e.mp4Ut));if(e.hlsUt)t.push(ut(e.hlsUt));}
+  else if(e.vtt){if(e.mp4)t.push(plain(e.mp4));if(e.mp4Ut)t.push(ut(e.mp4Ut));if(e.hls)t.push(plain(e.hls));if(e.hlsUt)t.push(ut(e.hlsUt));}
   else{if(e.mp4Ut)t.push(ut(e.mp4Ut));if(e.hlsUt)t.push(ut(e.hlsUt));if(e.mp4)t.push(plain(e.mp4));if(e.hls)t.push(plain(e.hls));}
   return t;}
 var _dwBlob={}; // vtt url -> blob url (cache)
@@ -385,7 +391,9 @@ function setTrack(v,e,tier){
   // subtitles; (2) the src must be a real same-origin https URL (/vtt/
   // proxies DW's subtitle host through this site) - a blob: URL cannot be
   // loaded by iOS's media stack at all, and a direct cross-origin URL is
-  // blocked because the DW video host sends no CORS headers. If the native
+  // blocked because the DW MP4 host sends no CORS headers. Exception: the
+  // HLS tier on iOS/Safari (tier.cors) sets <video crossorigin>, so the
+  // track loads straight from static.dw.com like on DW's site. If the native
   // track still fails, the overlay fallback below takes over so the user
   // never ends up with no subtitles.
   var oldTr=document.getElementById('dwTrack');if(!oldTr)return;
@@ -408,7 +416,7 @@ function setTrack(v,e,tier){
   };
   tr.addEventListener('error',fallback);
   tr.addEventListener('load',m);
-  tr.setAttribute('src','/vtt/'+e.vtt.split('/binaries/subtitles/')[1]);
+  tr.setAttribute('src',tier.cors?e.vtt:'/vtt/'+e.vtt.split('/binaries/subtitles/')[1]);
   m();
   v.addEventListener('loadedmetadata',m,{once:true});
   setTimeout(function(){
@@ -434,6 +442,7 @@ function playDwFolge(n,auto){
   _dwAuto=!!auto;
   var setTier=function(i){
     v.setAttribute('data-tier',String(i));
+    if(tiers[i].cors)v.crossOrigin='anonymous';else v.removeAttribute('crossorigin');
     v.src=tiers[i].src;setTrack(v,e,tiers[i]);setHint(dwHint(e,tiers[i]));v.load();
     if(_dwAuto){var q=v.play();if(q&&q.catch)q.catch(function(){});}
   };
