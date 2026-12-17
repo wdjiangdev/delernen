@@ -17,6 +17,16 @@ header h1{font-size:20px;flex:1}
 .section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
 .section h2{font-size:17px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
 .section h2 .num{font-size:14px;color:var(--text3);font-weight:400}
+details.section>summary{cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+details.section>summary::-webkit-details-marker{display:none}
+details.section>summary h2{margin-bottom:0;border-bottom:none}
+details.section[open]>summary h2{margin-bottom:10px;border-bottom:1px solid var(--border)}
+details.section>summary h2::after{content:"▸";margin-left:auto;color:var(--text3);font-size:15px;flex-shrink:0}
+details.section[open]>summary h2::after{content:"▾"}
+details.section>summary:hover h2{color:var(--accent2)}
+details.section>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.toc .toc-btn{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--chip);color:var(--text);cursor:pointer;font-family:inherit}
+.toc .toc-btn:hover{border-color:var(--accent);color:var(--accent2)}
 .rule-grid{display:grid;gap:12px}
 @media(min-width:700px){.rule-grid{grid-template-columns:1fr 1fr}}
 .rule-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px}
@@ -92,6 +102,8 @@ p{margin:8px 0;line-height:1.7}
 <a href="#sec-prefix">前缀与 ge-</a>
 <a href="#sec-haben-sein">完成时助动词</a>
 <a href="#sec-table">可搜索表</a>
+<button type="button" class="toc-btn" id="expandAll">全部展开</button>
+<button type="button" class="toc-btn" id="collapseAll">全部收起</button>
 </nav>
 
 <!-- 0. 总览 -->
@@ -103,8 +115,8 @@ p{margin:8px 0;line-height:1.7}
 </section>
 
 <!-- 1. 弱变化 -->
-<section id="sec-weak" class="section">
-<h2>1. 弱变化（规则，默认类）</h2>
+<details id="sec-weak" class="section">
+<summary><h2>1. 弱变化（规则，默认类）</h2></summary>
 <p>过去式 <code>-te</code>，分词 <code>ge-…-t</code>，元音不变。对照英语 <code>-ed</code>。</p>
 <div class="rule-grid">
 <div class="rule-card"><h3>基本规则</h3>
@@ -130,11 +142,11 @@ p{margin:8px 0;line-height:1.7}
 <div class="verb-row"><span class="verb-form de">feiern</span>–<span class="verb-form past">feierte</span>–<span class="verb-form pp">gefeiert</span><span class="verb-form zh">庆祝</span></div>
 <div class="verb-row"><span class="verb-form de">ändern</span>–<span class="verb-form past">änderte</span>–<span class="verb-form pp">geändert</span><span class="verb-form zh">改变</span></div></div>
 </div>
-</section>
+</details>
 
 <!-- 2. 强变化 -->
-<section id="sec-strong" class="section">
-<h2>2. 强变化（元音变 + ge-…-en）</h2>
+<details id="sec-strong" class="section">
+<summary><h2>2. 强变化（元音变 + ge-…-en）</h2></summary>
 <p>按元音旋律分组，每组 3–4 例（原形–过去式–分词 + 中文）。同一原形元音可走不同组（如 <code>ei</code> 有三组），所以分组是记忆法不是推导法；对照英语 <span class="verb-form de">sing–sang–sung</span> / <span class="verb-form de">drink–drank–drunk</span> 同源旋律。</p>
 
 <div class="rule-grid">
@@ -201,11 +213,11 @@ p{margin:8px 0;line-height:1.7}
 <div class="verb-row"><span class="verb-form de">rufen</span>–<span class="verb-form past">rief</span>–<span class="verb-form pp">gerufen</span><span class="verb-form zh">呼唤（<code>u→ie→u</code>）</span></div>
 <div class="verb-row"><span class="verb-form de">kommen</span>–<span class="verb-form past">kam</span>–<span class="verb-form pp">gekommen</span><span class="verb-form zh">来（<code>o→a→o</code>）</span></div></div>
 </div>
-</section>
+</details>
 
 <!-- 3. 混合变化 -->
-<section id="sec-mixed" class="section">
-<h2>3. 混合变化（元音变 + 弱词尾 -te / ge-…-t）</h2>
+<details id="sec-mixed" class="section">
+<summary><h2>3. 混合变化（元音变 + 弱词尾 -te / ge-…-t）</h2></summary>
 <div class="rule-grid">
 <div class="rule-card"><h3>Nicos Weg 里的混合动词</h3>
 <div class="verb-row"><span class="verb-form de">denken</span>–<span class="verb-form past">dachte</span>–<span class="verb-form pp">gedacht</span><span class="verb-form zh">想</span></div>
@@ -219,11 +231,11 @@ p{margin:8px 0;line-height:1.7}
 <div class="rule-card"><h3>规律</h3>
 <p>除 <span class="verb-form de">bringen</span> 是 <code>i→a</code>，其余 <code>e→a</code>；<span class="verb-form de">denken/bringen</span> 拼写 <code>nk/ng→ch</code>。对照英语 <span class="verb-form de">think–thought</span>、<span class="verb-form de">bring–brought</span>。</p></div>
 </div>
-</section>
+</details>
 
 <!-- 4. 情态动词 + wissen -->
-<section id="sec-modal" class="section">
-<h2>4. 情态动词 + wissen</h2>
+<details id="sec-modal" class="section">
+<summary><h2>4. 情态动词 + wissen</h2></summary>
 <div class="rule-grid">
 <div class="rule-card"><h3>六情态 + wissen</h3>
 <div class="verb-row"><span class="verb-form de">können</span>–<span class="verb-form past">konnte</span>–<span class="verb-form pp">gekonnt</span><span class="verb-form zh">可以（kann）</span></div>
@@ -240,11 +252,11 @@ p{margin:8px 0;line-height:1.7}
 <li>完成时带实义动词用 <strong>Ersatzinfinitiv</strong>：<span class="verb-form de">Er hat nicht kommen können.</span>（不用 <span class="verb-form de">gekonnt</span>）</li>
 </ul></div>
 </div>
-</section>
+</details>
 
 <!-- 5. 特殊动词 -->
-<section id="sec-special" class="section">
-<h2>5. 特殊动词（整套背）</h2>
+<details id="sec-special" class="section">
+<summary><h2>5. 特殊动词（整套背）</h2></summary>
 <div class="rule-grid">
 <div class="rule-card"><h3>核心特殊动词</h3>
 <div class="verb-row"><span class="verb-form de">sein</span>–<span class="verb-form past">war</span>–<span class="verb-form pp">gewesen</span><span class="verb-form zh">是（ist）</span></div>
@@ -258,11 +270,11 @@ p{margin:8px 0;line-height:1.7}
 <div class="rule-card"><h3>对照英语</h3>
 <p><span class="verb-form de">be–was–been</span>、<span class="verb-form de">go–went–gone</span> 一样只能整套背。注意 <span class="verb-form de">werden</span> 被动时分词用 <span class="verb-form pp">worden</span>（无 ge-）。</p></div>
 </div>
-</section>
+</details>
 
 <!-- 6. 现在时词干元音变化 -->
-<section id="sec-present" class="section">
-<h2>6. 现在时词干元音变化（只 <code>du</code> 和 <code>er/sie/es</code>）</h2>
+<details id="sec-present" class="section">
+<summary><h2>6. 现在时词干元音变化（只 <code>du</code> 和 <code>er/sie/es</code>）</h2></summary>
 <div class="rule-grid">
 <div class="rule-card"><h3>e → i</h3>
 <div class="verb-row"><span class="verb-form de">sprechen → spricht</span><span class="verb-form zh">说</span></div>
@@ -297,11 +309,11 @@ p{margin:8px 0;line-height:1.7}
 <li>但 <code>a→ä</code> 类命令式<strong>不带变音</strong>：<span class="verb-form de">Fahr! Schlaf!</span>（非 <span class="verb-form de">Fähr! Schläf!</span>）</li>
 </ul></div>
 </div>
-</section>
+</details>
 
 <!-- 7. 前缀决定 ge- 的位置 -->
-<section id="sec-prefix" class="section">
-<h2>7. 前缀决定 <code>ge-</code> 的位置</h2>
+<details id="sec-prefix" class="section">
+<summary><h2>7. 前缀决定 <code>ge-</code> 的位置</h2></summary>
 <div class="rule-grid">
 <div class="rule-card"><h3>可分前缀</h3>
 <p>an/auf/aus/ein/mit/nach/vor/weg/zu/zurück 等：过去式前缀甩句尾，分词 <code>ge-</code> 夹在中间。</p>
@@ -325,11 +337,11 @@ p{margin:8px 0;line-height:1.7}
 <div class="rule-card"><h3>双向前缀</h3>
 <p>看重音：<span class="verb-form de">übersetzen</span>（翻译）–<span class="verb-form past">übersetzte</span>–<span class="verb-form pp">übersetzt</span> 不可分；重音在前缀时可分。</p></div>
 </div>
-</section>
+</details>
 
 <!-- 8. 完成时助动词 -->
-<section id="sec-haben-sein" class="section">
-<h2>8. 完成时助动词 <code>haben</code> / <code>sein</code></h2>
+<details id="sec-haben-sein" class="section">
+<summary><h2>8. 完成时助动词 <code>haben</code> / <code>sein</code></h2></summary>
 <div class="rule-grid">
 <div class="rule-card"><h3>用 <code>sein</code></h3>
 <p>不及物位移/状态变化 + <span class="verb-form de">bleiben/sein/werden/passieren</span>。</p>
@@ -338,17 +350,17 @@ p{margin:8px 0;line-height:1.7}
 <div class="rule-card"><h3>用 <code>haben</code></h3>
 <p>其余大多数、反身动词（<span class="verb-form de">hat sich gefreut</span>）；及物用法改 <code>haben</code>：<span class="verb-form de">Er hat das Auto gefahren.</span></p></div>
 </div>
-</section>
+</details>
 
 <!-- 9. 可搜索表 -->
-<section id="sec-table" class="section">
-<h2>9. 可搜索动词变位表（<span id="totalCount">—</span> 条）</h2>
+<details id="sec-table" class="section">
+<summary><h2>9. 可搜索动词变位表（<span id="totalCount">—</span> 条）</h2></summary>
 <div class="search"><input id="q" type="search" placeholder="搜索德语 / 过去式 / 分词 / 中文 / 英语…" autocomplete="off" aria-label="搜索动词表"></div>
 <div class="filters" id="filterChips" role="group" aria-label="筛选分类"></div>
 <div class="count" id="count"></div>
 <div class="verb-table" id="verbList"></div>
 <div class="empty hidden" id="emptyMsg">无匹配结果</div>
-</section>
+</details>
 
 <script src="../a1/vocab.js?v=1725f"></script>
 <script src="../a2/vocab.js?v=1725f"></script>
@@ -502,6 +514,22 @@ function render(){
     '</div>';
   }).join('');
 }
+// === 折叠节：目录跳转/锚点自动展开，全部展开/收起 ===
+function openSection(id){
+  var el=document.getElementById(id);
+  if(el&&el.tagName==='DETAILS') el.open=true;
+}
+document.querySelectorAll('.toc a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(){openSection(a.getAttribute('href').slice(1));});
+});
+if(location.hash) openSection(location.hash.slice(1));
+window.addEventListener('hashchange',function(){openSection(location.hash.slice(1));});
+document.getElementById('expandAll').onclick=function(){
+  document.querySelectorAll('details.section').forEach(function(d){d.open=true;});
+};
+document.getElementById('collapseAll').onclick=function(){
+  document.querySelectorAll('details.section').forEach(function(d){d.open=false;});
+};
 q.addEventListener('input',render);
 render();
 })();
