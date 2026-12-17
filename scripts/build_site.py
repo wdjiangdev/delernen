@@ -73,7 +73,7 @@ def build_search_index(dst):
                     text=words, url='/%s/' % sm)
     # Nicos Weg 动词变化规律
     add(t='grammar', lv='A1-B1', title='Nicos Weg 动词变化规律', sub='动词三形式规律总结 + 可搜索表',
-        text='弱变化 强变化 混合变化 情态动词 特殊动词 现在时词干变化 前缀 ge- 位置 完成时助动词 haben sein 可分动词 -ieren 动词表 401 条',
+        text='弱变化 强变化 混合变化 情态动词 特殊动词 现在时词干变化 前缀 ge- 位置 完成时助动词 haben sein 可分动词 -ieren 动词表 463 条',
         url='/nicos/verben/')
 
     # Alice 笔记
