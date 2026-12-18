@@ -1,5 +1,8 @@
 package com.wdjiangdev.delernen.ui.reference
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -21,9 +24,9 @@ import com.wdjiangdev.delernen.ui.course.CourseListContent
 import com.wdjiangdev.delernen.ui.notes.NotesListContent
 import com.wdjiangdev.delernen.ui.theme.DelernenColors
 
-private val TAB_TITLES = listOf("课程", "笔记", "动词变化", "词类变化")
+private val TAB_TITLES = listOf("动词变化", "词类变化", "课程", "笔记")
 
-private fun pageTab(page: String): Int = if (page == RulePages.WORTARTEN) 3 else 2
+private fun pageTab(page: String): Int = if (page == RulePages.WORTARTEN) 1 else 0
 
 /**
  * 参考模块：课程（SharpLingo）、笔记（Alice）、动词变化规律、词类变化规律合为一个页签，
@@ -52,11 +55,15 @@ fun ReferenceScreen(navController: NavHostController) {
                     )
                 }
             }
-            when (tab) {
-                0 -> CourseListContent(navController, Modifier.weight(1f))
-                1 -> NotesListContent(navController, Modifier.weight(1f))
-                2 -> RuleWebPage(RulePages.VERBEN, onOpenPage = { tab = pageTab(it) }, modifier = Modifier.weight(1f))
-                else -> RuleWebPage(RulePages.WORTARTEN, onOpenPage = { tab = pageTab(it) }, modifier = Modifier.weight(1f))
+            // 两个变化规律页常驻（隐藏时 INVISIBLE），切子页签不重建 WebView，不闪；
+            // 课程/笔记画在上层，选中它们时盖住隐藏的 WebView。
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                RuleWebPage(RulePages.VERBEN, onOpenPage = { tab = pageTab(it) }, visible = tab == 0)
+                RuleWebPage(RulePages.WORTARTEN, onOpenPage = { tab = pageTab(it) }, visible = tab == 1)
+                when (tab) {
+                    2 -> CourseListContent(navController, Modifier.fillMaxSize().background(DelernenColors.Bg))
+                    3 -> NotesListContent(navController, Modifier.fillMaxSize().background(DelernenColors.Bg))
+                }
             }
         }
     }

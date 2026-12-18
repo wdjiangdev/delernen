@@ -72,10 +72,10 @@ private data class TabItem(val route: String, val label: String, val icon: Image
 
 private val tabs = listOf(
     TabItem(SCREEN_STAR, "星图", Icons.Default.Star),
-    TabItem(SCREEN_VOCAB, "词表", Icons.Default.FormatListBulleted),
+    TabItem(SCREEN_WEG, "DW课", Icons.Default.PlayCircleFilled),
     TabItem(SCREEN_MEMORIZE, "背单词", Icons.Default.Memory),
     TabItem(SCREEN_REF, "参考", Icons.Default.LibraryBooks),
-    TabItem(SCREEN_WEG, "DW课", Icons.Default.PlayCircleFilled)
+    TabItem(SCREEN_VOCAB, "词表", Icons.Default.FormatListBulleted)
 )
 
 /** 上次停留的一级页签（下次打开 App 直接回到这里），默认星图。 */

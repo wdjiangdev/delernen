@@ -2,6 +2,9 @@ package com.wdjiangdev.delernen.ui.reference
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.MutableContextWrapper
+import android.view.View
+import android.view.ViewGroup
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -9,7 +12,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -50,11 +52,62 @@ object RulePages {
     }
 }
 
-@SuppressLint("SetJavaScriptEnabled")
+/**
+ * WebView 进程内常驻：两页各建一次，离开「参考」或切子页签都不销毁，
+ * 回来直接挂回原视图——不再重新加载，所以切换不闪，展开状态/搜索词/滚动位置也都保留。
+ * 用 MutableContextWrapper 创建：每次挂回时把 base 换成当前 Activity
+ * （长按选字等弹窗需要 Activity），Activity 重建后也不泄漏旧的。
+ */
+private object RuleWebViews {
+    private val views = HashMap<String, WebView>()
+    private val wrappers = HashMap<String, MutableContextWrapper>()
+    /** 两页互链回调：每次组合时更新为当前页签的切换函数。 */
+    var onOpenPage: (String) -> Unit = {}
+
+    @SuppressLint("SetJavaScriptEnabled")
+    fun get(ctx: Context, page: String, html: String, light: Boolean, bg: Int): WebView {
+        wrappers[page]?.baseContext = ctx
+        return views.getOrPut(page) {
+            val baseUrl = "file:///android_asset/web/$page.html"
+            val wrapper = MutableContextWrapper(ctx).also { wrappers[page] = it }
+            WebView(wrapper).apply {
+                settings.javaScriptEnabled = true
+                settings.domStorageEnabled = true
+                settings.builtInZoomControls = false
+                isVerticalScrollBarEnabled = true
+                webViewClient = object : WebViewClient() {
+                    override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
+                        val url = request?.url?.toString() ?: return true
+                        // 页内锚点（目录跳转）放行；两页互链交给 App 切换；其余一律拦下，不离开 App
+                        if (url.startsWith("$baseUrl#")) return false
+                        if (url.startsWith("app://")) {
+                            onOpenPage(url.removePrefix("app://").trimEnd('/'))
+                        }
+                        return true
+                    }
+                }
+                setBackgroundColor(bg)
+                val themed = html.replace("{{APP_THEME}}", if (light) "light" else "dark")
+                loadDataWithBaseURL(baseUrl, themed, "text/html", "utf-8", null)
+            }
+        }
+    }
+}
+
+/**
+ * [visible] = false 时页面仍挂着（INVISIBLE，不接触摸），只是不显示：
+ * 「参考」进来就把两页都建好，切到哪页都是现成的。
+ */
 @Composable
-fun RuleWebPage(page: String, onOpenPage: (String) -> Unit, modifier: Modifier = Modifier) {
+fun RuleWebPage(
+    page: String,
+    onOpenPage: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    visible: Boolean = true
+) {
     val context = LocalContext.current
     val light = ThemeState.light
+    RuleWebViews.onOpenPage = onOpenPage
     val raw by produceState<String?>(null, page) {
         value = withContext(Dispatchers.IO) {
             try { RulePages.html(context, page) } catch (e: Exception) { "" }
@@ -63,32 +116,12 @@ fun RuleWebPage(page: String, onOpenPage: (String) -> Unit, modifier: Modifier =
     val bg = DelernenColors.Bg.toArgb()
     val html = raw
     if (html == null) {
-        Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+        if (visible) {
+            Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+        }
         return
     }
-    val baseUrl = "file:///android_asset/web/$page.html"
-    val webView = remember(page) {
-        WebView(context).apply {
-            settings.javaScriptEnabled = true
-            settings.domStorageEnabled = true
-            settings.builtInZoomControls = false
-            isVerticalScrollBarEnabled = true
-            webViewClient = object : WebViewClient() {
-                override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
-                    val url = request?.url?.toString() ?: return true
-                    // 页内锚点（目录跳转）放行；两页互链交给 App 切换；其余一律拦下，不离开 App
-                    if (url.startsWith("$baseUrl#")) return false
-                    if (url.startsWith("app://")) {
-                        onOpenPage(url.removePrefix("app://").trimEnd('/'))
-                    }
-                    return true
-                }
-            }
-            setBackgroundColor(bg)
-            val themed = html.replace("{{APP_THEME}}", if (light) "light" else "dark")
-            loadDataWithBaseURL(baseUrl, themed, "text/html", "utf-8", null)
-        }
-    }
+    val webView = remember(page, context) { RuleWebViews.get(context, page, html, light, bg) }
     // App 内切主题：不重载页面（保留展开状态、搜索词、滚动位置），只改 data-theme
     LaunchedEffect(webView, light) {
         webView.setBackgroundColor(bg)
@@ -97,8 +130,13 @@ fun RuleWebPage(page: String, onOpenPage: (String) -> Unit, modifier: Modifier =
             null
         )
     }
-    DisposableEffect(webView) {
-        onDispose { webView.destroy() }
-    }
-    AndroidView(factory = { webView }, modifier = modifier.fillMaxSize())
+    AndroidView(
+        factory = {
+            // 常驻视图可能还挂在上一次的父容器上，先摘下来
+            (webView.parent as? ViewGroup)?.removeView(webView)
+            webView
+        },
+        update = { it.visibility = if (visible) View.VISIBLE else View.INVISIBLE },
+        modifier = modifier.fillMaxSize()
+    )
 }
