@@ -1,8 +1,11 @@
 package com.wdjiangdev.delernen.ui.reference
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.background
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -36,33 +39,41 @@ private fun pageTab(page: String): Int = if (page == RulePages.WORTARTEN) 1 else
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ReferenceScreen(navController: NavHostController) {
-    var tab by rememberSaveable { mutableIntStateOf(0) }
+    var savedTab by rememberSaveable { mutableIntStateOf(0) }
+    val pagerState = rememberPagerState(initialPage = savedTab) { TAB_TITLES.size }
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(pagerState.currentPage) { savedTab = pagerState.currentPage }
+    val goTo: (Int) -> Unit = { i -> scope.launch { pagerState.animateScrollToPage(i) } }
 
     Scaffold(topBar = { TopAppBar(title = { Text("参考") }, actions = { AccountActionButton() }) }) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             TabRow(
-                selectedTabIndex = tab,
+                selectedTabIndex = pagerState.currentPage,
                 containerColor = DelernenColors.BgCard,
                 contentColor = DelernenColors.Text
             ) {
                 TAB_TITLES.forEachIndexed { i, title ->
                     Tab(
-                        selected = tab == i,
-                        onClick = { tab = i },
+                        selected = pagerState.currentPage == i,
+                        onClick = { goTo(i) },
                         text = { Text(title, maxLines = 1, softWrap = false) },
                         selectedContentColor = DelernenColors.Accent2,
                         unselectedContentColor = DelernenColors.Text2
                     )
                 }
             }
-            // 两个变化规律页常驻（隐藏时 INVISIBLE），切子页签不重建 WebView，不闪；
-            // 课程/笔记画在上层，选中它们时盖住隐藏的 WebView。
-            Box(Modifier.weight(1f).fillMaxWidth()) {
-                RuleWebPage(RulePages.VERBEN, onOpenPage = { tab = pageTab(it) }, visible = tab == 0)
-                RuleWebPage(RulePages.WORTARTEN, onOpenPage = { tab = pageTab(it) }, visible = tab == 1)
-                when (tab) {
-                    2 -> CourseListContent(navController, Modifier.fillMaxSize().background(DelernenColors.Bg))
-                    3 -> NotesListContent(navController, Modifier.fillMaxSize().background(DelernenColors.Bg))
+            // 左右滑动切换子页签；四页全部常驻（beyondViewportPageCount = 3），
+            // 两个变化规律页的 WebView 不重建，切换不闪，展开状态与搜索词保留。
+            HorizontalPager(
+                state = pagerState,
+                beyondViewportPageCount = TAB_TITLES.size - 1,
+                modifier = Modifier.weight(1f).fillMaxWidth()
+            ) { page ->
+                when (page) {
+                    0 -> RuleWebPage(RulePages.VERBEN, onOpenPage = { goTo(pageTab(it)) })
+                    1 -> RuleWebPage(RulePages.WORTARTEN, onOpenPage = { goTo(pageTab(it)) })
+                    2 -> CourseListContent(navController, Modifier.fillMaxSize())
+                    else -> NotesListContent(navController, Modifier.fillMaxSize())
                 }
             }
         }
