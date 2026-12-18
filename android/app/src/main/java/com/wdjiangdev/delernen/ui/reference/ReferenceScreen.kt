@@ -16,7 +16,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
-import com.wdjiangdev.delernen.ui.components.ThemeToggleButton
+import com.wdjiangdev.delernen.ui.components.AccountActionButton
 import com.wdjiangdev.delernen.ui.course.CourseListContent
 import com.wdjiangdev.delernen.ui.notes.NotesListContent
 import com.wdjiangdev.delernen.ui.theme.DelernenColors
@@ -35,7 +35,7 @@ private fun pageTab(page: String): Int = if (page == RulePages.WORTARTEN) 3 else
 fun ReferenceScreen(navController: NavHostController) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
 
-    Scaffold(topBar = { TopAppBar(title = { Text("参考") }, actions = { ThemeToggleButton() }) }) { padding ->
+    Scaffold(topBar = { TopAppBar(title = { Text("参考") }, actions = { AccountActionButton() }) }) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             TabRow(
                 selectedTabIndex = tab,

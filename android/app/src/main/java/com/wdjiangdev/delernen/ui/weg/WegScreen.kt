@@ -1,5 +1,5 @@
 package com.wdjiangdev.delernen.ui.weg
-import com.wdjiangdev.delernen.ui.components.ThemeToggleButton
+import com.wdjiangdev.delernen.ui.components.AccountActionButton
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -60,7 +60,7 @@ fun WegScreen(navController: NavHostController) {
     val levelLessons = remember(lessons, level) { lessons.filter { it.level == level } }
     val doneCount = levelLessons.count { (it.level to it.num) in doneSet }
 
-    Scaffold(topBar = { TopAppBar(title = { Text("DW课 · Nicos Weg") }, actions = { ThemeToggleButton() }) }) { padding ->
+    Scaffold(topBar = { TopAppBar(title = { Text("DW课 · Nicos Weg") }, actions = { AccountActionButton() }) }) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             SegmentedRow(
                 options = listOf("A1", "A2", "B1"),

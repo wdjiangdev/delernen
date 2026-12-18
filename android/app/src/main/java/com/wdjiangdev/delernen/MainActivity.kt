@@ -21,14 +21,24 @@ class MainActivity : ComponentActivity() {
         WegProgress.init(applicationContext)
         // 账号同步：注册 WegProgress 变更回调，已登录时启动同步一次
         SyncEngine.init(applicationContext)
-        // 主题偏好在首帧前读入（默认蓝色），避免启动时闪一下另一套配色
-        ThemeState.light = ThemeStore.isLight(applicationContext)
+        // 主题偏好在首帧前读入（新装默认跟随系统），避免启动时闪一下另一套配色
+        ThemeState.mode = ThemeStore.mode(applicationContext)
+        ThemeState.systemDark = (resources.configuration.uiMode and
+            android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES
         DwAudio.init(applicationContext)
         // TTS 绑定 applicationContext，进程级单例；提前初始化，旋转屏幕不重建
         TtsHelper.get(applicationContext)
         enableEdgeToEdge()
         setContent {
             DelernenTheme {
+                // 状态栏/导航栏图标深浅跟 App 主题走（不是跟系统）：白色主题配深色图标，蓝色主题配浅色图标
+                val light = ThemeState.light
+                androidx.compose.runtime.LaunchedEffect(light) {
+                    val t = android.graphics.Color.TRANSPARENT
+                    val style = if (light) androidx.activity.SystemBarStyle.light(t, t)
+                    else androidx.activity.SystemBarStyle.dark(t)
+                    enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+                }
                 AppRoot()
             }
         }

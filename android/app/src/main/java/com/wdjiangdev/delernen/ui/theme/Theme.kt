@@ -8,14 +8,23 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 
 /**
- * 主题状态：false = 蓝色（深色，默认），true = 白色（浅色）。
- * MainActivity 启动时从 ThemeStore（SharedPreferences）读入；顶栏切换按钮改这里并落盘。
- * [DelernenColors] 的每个 getter 都读它——在组合期读到即订阅，切换时全 App 即时重组换色。
+ * 主题状态：mode = "system"（跟随系统，新安装默认）| "dark"（蓝色）| "light"（白色）。
+ * MainActivity 启动时从 ThemeStore 读入 mode、按当前系统深浅色初始化 [systemDark]；
+ * 账号页的主题设置改 mode 并落盘。[light] 由两者推出——在组合期读到即订阅，切换时全 App 即时重组换色。
  */
 object ThemeState {
-    var light by mutableStateOf(false)
+    var mode by mutableStateOf("system")
+    var systemDark by mutableStateOf(true)
+    val light: Boolean
+        get() = when (mode) {
+            "light" -> true
+            "dark" -> false
+            else -> !systemDark
+        }
 }
 
 private data class Palette(
@@ -29,7 +38,7 @@ private data class Palette(
 
 /** 蓝色主题（深色）：取自网站 theme.css 的深色默认值（--bg 深蓝底 + 星图感强调色）。 */
 private val DarkPalette = Palette(
-    Bg = Color(0xFF0A0E1A), BgCard = Color(0xFF111830), BgElev = Color(0xFF141B30),
+    Bg = Color(0xFF0A0E1A), BgCard = Color(0xFF151D38), BgElev = Color(0xFF19223F),
     BgDeep = Color(0xFF0D1326), Chip = Color(0xFF1A2340),
     Text = Color(0xFFE0E6F0), Text2 = Color(0xFFB0B8D0), Text3 = Color(0xFF8A93A8),
     Border = Color(0xFF2A3350), Border2 = Color(0xFF232C48),
@@ -40,17 +49,18 @@ private val DarkPalette = Palette(
     GMasc = Color(0xFF5A9CF0), GFem = Color(0xFFF06A7E), GNeut = Color(0xFF4CC28C)
 )
 
-/** 白色主题（浅色）：白卡 + 近白底，强调色仍是同一套蓝（加深以保证白底对比度）。 */
+/** 白色主题（浅色）：白卡 + 浅灰蓝底（卡片靠底色区分、不靠描边），强调色仍是同一套蓝（加深以保证白底对比度）。 */
 private val LightPalette = Palette(
-    Bg = Color(0xFFF7F8FA), BgCard = Color(0xFFFFFFFF), BgElev = Color(0xFFFFFFFF),
-    BgDeep = Color(0xFFEEF1F6), Chip = Color(0xFFE8EDF5),
-    Text = Color(0xFF1B2334), Text2 = Color(0xFF4C5872), Text3 = Color(0xFF7C879E),
+    Bg = Color(0xFFEEF1F6), BgCard = Color(0xFFFFFFFF), BgElev = Color(0xFFFFFFFF),
+    BgDeep = Color(0xFFE3E8F0), Chip = Color(0xFFE6EBF3),
+    Text = Color(0xFF1B2334), Text2 = Color(0xFF4C5872), Text3 = Color(0xFF5F6A80),
     Border = Color(0xFFD4DBE8), Border2 = Color(0xFFE0E5EF),
     Accent = Color(0xFF2F5DA8), Accent2 = Color(0xFF1668DC),
     AccentBg = Color(0xFFD9E7FB), AccentDeep = Color(0xFFBCD4F7),
-    Green = Color(0xFF2F9E44), Orange = Color(0xFFE8890C), Red = Color(0xFFD64545),
-    Purple = Color(0xFF7048E8), Yellow = Color(0xFFC77400),
-    GMasc = Color(0xFF2B7CD3), GFem = Color(0xFFE05260), GNeut = Color(0xFF1F9D66)
+    // 作文字色的都按白底对比度 ≥ 4.5:1 调过（Orange/Green/Red/Yellow/冠词色）
+    Green = Color(0xFF237A35), Orange = Color(0xFFB45F00), Red = Color(0xFFC83A3A),
+    Purple = Color(0xFF7048E8), Yellow = Color(0xFF9A5B00),
+    GMasc = Color(0xFF2563C4), GFem = Color(0xFFC42D48), GNeut = Color(0xFF17784E)
 )
 
 /**
@@ -89,8 +99,9 @@ private val DarkColorScheme = darkColorScheme(
     onPrimary = DarkPalette.Bg,
     primaryContainer = DarkPalette.AccentBg,
     onPrimaryContainer = Color(0xFFDCEAFF),
-    secondary = DarkPalette.Accent,
-    onSecondary = DarkPalette.Text,
+    // 深色下 #4A7ACA 作文字对比不足：凡可能被组件当文字色用的 secondary 一律用 Accent2
+    secondary = DarkPalette.Accent2,
+    onSecondary = DarkPalette.Bg,
     secondaryContainer = DarkPalette.AccentDeep,
     onSecondaryContainer = DarkPalette.Accent2,
     tertiary = DarkPalette.Purple,
@@ -128,7 +139,7 @@ private val LightColorScheme = lightColorScheme(
     surfaceVariant = LightPalette.Chip,
     onSurfaceVariant = LightPalette.Text2,
     surfaceContainerLow = LightPalette.BgCard,
-    surfaceContainer = Color(0xFFF0F3F8),
+    surfaceContainer = Color(0xFFF5F7FA),
     surfaceContainerHigh = LightPalette.Chip,
     outline = LightPalette.Border,
     outlineVariant = LightPalette.Border2,
@@ -136,8 +147,38 @@ private val LightColorScheme = lightColorScheme(
     onError = Color.White
 )
 
+/**
+ * 全 App 共用的词条文字样式（词表、背单词卡、课页词列表等统一用这里，不在各页各写一套）：
+ * 德语词头一律放大加粗，中文释义常规字重 + 次要色。颜色在调用处用 [DelernenColors] 取，随主题变。
+ */
+object DeTextStyles {
+    /** 列表里的德语词头（词表、课页核心词、星图成员等）。 */
+    val headword = androidx.compose.ui.text.TextStyle(
+        fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp
+    )
+    /** 大卡片上的德语词头（背单词卡、单词速记卡）。 */
+    val headwordLarge = androidx.compose.ui.text.TextStyle(
+        fontSize = 30.sp, lineHeight = 38.sp, fontWeight = FontWeight.Bold
+    )
+    /** 中文释义（列表）：常规字重，配 Text2。 */
+    val gloss = androidx.compose.ui.text.TextStyle(
+        fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.Normal
+    )
+    /** 中文释义（大卡片答案区）：常规字重，配 Text2。 */
+    val glossLarge = androidx.compose.ui.text.TextStyle(
+        fontSize = 18.sp, lineHeight = 26.sp, fontWeight = FontWeight.Normal
+    )
+    /** 英文释义等辅助行：小号常规，配 Text3。 */
+    val aux = androidx.compose.ui.text.TextStyle(
+        fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Normal
+    )
+}
+
 @Composable
 fun DelernenTheme(content: @Composable () -> Unit) {
+    // 跟随系统：系统深浅色变化时同步（Activity 重建也会在 onCreate 里先设好，避免首帧闪色）
+    val sysDark = androidx.compose.foundation.isSystemInDarkTheme()
+    androidx.compose.runtime.SideEffect { ThemeState.systemDark = sysDark }
     MaterialTheme(
         colorScheme = if (ThemeState.light) LightColorScheme else DarkColorScheme,
         content = content

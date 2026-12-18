@@ -1,5 +1,5 @@
 package com.wdjiangdev.delernen.ui.star
-import com.wdjiangdev.delernen.ui.components.ThemeToggleButton
+import com.wdjiangdev.delernen.ui.components.AccountActionButton
 
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
@@ -59,7 +59,7 @@ fun StarMapScreen(navController: NavHostController) {
         value = withContext(Dispatchers.Default) { DataRepo.grammarGroups(range) }
     }
 
-    Scaffold(topBar = { TopAppBar(title = { Text("星图") }, actions = { ThemeToggleButton() }) }) { padding ->
+    Scaffold(topBar = { TopAppBar(title = { Text("星图") }, actions = { AccountActionButton() }) }) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
             SegmentedRow(
                 options = listOf("A1-A2", "A1-B2"),

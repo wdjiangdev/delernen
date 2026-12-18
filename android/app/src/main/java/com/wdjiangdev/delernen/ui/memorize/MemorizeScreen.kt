@@ -1,5 +1,5 @@
 package com.wdjiangdev.delernen.ui.memorize
-import com.wdjiangdev.delernen.ui.components.ThemeToggleButton
+import com.wdjiangdev.delernen.ui.components.AccountActionButton
 
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.BorderStroke
@@ -72,6 +72,7 @@ import com.wdjiangdev.delernen.ui.components.MnemonicBlock
 import com.wdjiangdev.delernen.ui.components.PosChip
 import com.wdjiangdev.delernen.ui.components.StatCard
 import com.wdjiangdev.delernen.ui.components.TtsIconButton
+import com.wdjiangdev.delernen.ui.theme.DeTextStyles
 import com.wdjiangdev.delernen.ui.theme.DelernenColors
 import com.wdjiangdev.delernen.util.DeText
 import com.wdjiangdev.delernen.util.TtsHelper
@@ -90,7 +91,7 @@ fun MemorizeScreen() {
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { DataRepo.mnemonic }
     }
     // 和其他页签一致：用 TopAppBar 处理状态栏 insets，避免内容画到状态栏下面
-    Scaffold(topBar = { TopAppBar(title = { Text("背单词") }, actions = { ThemeToggleButton() }) }) { padding ->
+    Scaffold(topBar = { TopAppBar(title = { Text("背单词") }, actions = { AccountActionButton() }) }) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             when (mode) {
                 "study" -> StudyView(vm)
@@ -484,7 +485,7 @@ private fun ColumnScope.StudyCard(card: SrsCard, flipped: Boolean, onReveal: () 
         ) {
             Text(
                 DeText.annotatedDe(card.de),
-                style = MaterialTheme.typography.displaySmall,
+                style = DeTextStyles.headwordLarge,
                 color = DelernenColors.Text,
                 textAlign = TextAlign.Center
             )
@@ -540,8 +541,9 @@ private fun ColumnScope.StudyCard(card: SrsCard, flipped: Boolean, onReveal: () 
                 if (card.zh.isNotBlank()) {
                     Text(
                         card.zh,
-                        style = MaterialTheme.typography.titleSmall,
-                        color = DelernenColors.Text,
+                        style = DeTextStyles.glossLarge,
+                        color = DelernenColors.Text2,
+                        textAlign = TextAlign.Center,
                         modifier = Modifier.padding(top = 4.dp)
                     )
                 }

@@ -1,5 +1,5 @@
 package com.wdjiangdev.delernen.ui.vocab
-import com.wdjiangdev.delernen.ui.components.ThemeToggleButton
+import com.wdjiangdev.delernen.ui.components.AccountActionButton
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -52,6 +52,7 @@ import com.wdjiangdev.delernen.ui.components.PosChip
 import com.wdjiangdev.delernen.ui.components.SectionHeader
 import com.wdjiangdev.delernen.ui.components.SegmentedRow
 import com.wdjiangdev.delernen.ui.components.TtsIconButton
+import com.wdjiangdev.delernen.ui.theme.DeTextStyles
 import com.wdjiangdev.delernen.ui.theme.DelernenColors
 import com.wdjiangdev.delernen.util.DeText
 import kotlinx.coroutines.Dispatchers
@@ -96,7 +97,7 @@ fun VocabScreen() {
     }
     val grouped: Map<String, List<NicosWord>> = remember(filtered) { filtered.groupBy { it.topic } }
 
-    Scaffold(topBar = { TopAppBar(title = { Text("词表") }, actions = { ThemeToggleButton() }) }) { padding ->
+    Scaffold(topBar = { TopAppBar(title = { Text("词表") }, actions = { AccountActionButton() }) }) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
             SegmentedRow(
                 options = listOf("A1", "A2", "B1"),
@@ -199,14 +200,14 @@ private fun WordRow(w: NicosWord, onClick: () -> Unit) {
         Column(Modifier.weight(1f)) {
             Text(
                 DeText.annotatedDe(w.de),
-                style = MaterialTheme.typography.bodyLarge,
+                style = DeTextStyles.headword,
                 color = DelernenColors.Text
             )
             if (w.zh.isNotBlank()) {
-                Text(w.zh, style = MaterialTheme.typography.bodySmall, color = DelernenColors.Text2)
+                Text(w.zh, style = DeTextStyles.gloss, color = DelernenColors.Text2)
             }
             if (w.en.isNotBlank()) {
-                Text(w.en, style = MaterialTheme.typography.bodySmall, color = DelernenColors.Text3)
+                Text(w.en, style = DeTextStyles.aux, color = DelernenColors.Text3)
             }
         }
         PosChip(posLabel(w.pos))

@@ -26,7 +26,7 @@ import kotlinx.coroutines.withContext
 
 /**
  * 「参考」里的动词/词类变化规律页：网站 nicos/verben、nicos/wortarten 原页
- * （scripts/build_android_data.py 产出 assets/web/*.html：去掉站点导航、内联 theme.css），
+ * （scripts/build_android_data.py 产出 assets/web/ 下的 verben.html、wortarten.html：去掉站点导航、内联 theme.css），
  * 在 WebView 里离线显示——折叠节、目录跳转、全部展开/收起、可搜索表全部原样。
  * 精简词表 nicos_vocab_min.js 读进来内联进页面，不走任何网络/文件子资源。
  * 主题跟随 App：首帧按 {{APP_THEME}} 注入，切换时调页面的 __appSetTheme。

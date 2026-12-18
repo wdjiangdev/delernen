@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -29,6 +27,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -84,21 +83,56 @@ fun TtsIconButton(text: String?, modifier: Modifier = Modifier) {
     }
 }
 
-/** 主题切换按钮（各页签顶栏）：蓝色（深色）⇄ 白色（浅色），选择落盘，下次启动保持。 */
+/** 顶栏「账号」入口：AppRoot 提供打开账号页的回调（底栏不再放账号页签）。 */
+val LocalOpenAccount = androidx.compose.runtime.staticCompositionLocalOf<() -> Unit> { {} }
+
+/** 账号图标：Material person 轮廓自绘（本工程 material-icons 只有裁剪集，无 Person/AccountCircle）。 */
+val AccountIcon: androidx.compose.ui.graphics.vector.ImageVector by lazy {
+    androidx.compose.ui.graphics.vector.ImageVector.Builder(
+        name = "Account",
+        defaultWidth = 24.dp,
+        defaultHeight = 24.dp,
+        viewportWidth = 24f,
+        viewportHeight = 24f
+    ).apply {
+        path(fill = androidx.compose.ui.graphics.SolidColor(Color.Black)) {
+            moveTo(12f, 12f)
+            curveTo(14.21f, 12f, 16f, 10.21f, 16f, 8f)
+            curveTo(16f, 5.79f, 14.21f, 4f, 12f, 4f)
+            curveTo(9.79f, 4f, 8f, 5.79f, 8f, 8f)
+            curveTo(8f, 10.21f, 9.79f, 12f, 12f, 12f)
+            close()
+            moveTo(12f, 14f)
+            curveTo(9.33f, 14f, 4f, 15.34f, 4f, 18f)
+            verticalLineTo(20f)
+            horizontalLineTo(20f)
+            verticalLineTo(18f)
+            curveTo(20f, 15.34f, 14.67f, 14f, 12f, 14f)
+            close()
+        }
+    }.build()
+}
+
+/** 各一级页顶栏右侧的账号按钮：打开账号页（登录同步、主题设置、原声缓存、版本号）。 */
 @Composable
-fun ThemeToggleButton() {
+fun AccountActionButton() {
+    val open = LocalOpenAccount.current
+    IconButton(onClick = open) {
+        Icon(AccountIcon, contentDescription = "账号与设置", tint = DelernenColors.Accent2)
+    }
+}
+
+/** 主题设置（账号页）：跟随系统 / 蓝色(深) / 白色(浅)，选择落盘。 */
+@Composable
+fun ThemeModeSetting() {
     val context = LocalContext.current
-    val light = ThemeState.light
-    IconButton(onClick = {
-        val next = !light
-        ThemeState.light = next
-        ThemeStore.setLight(context, next)
-    }) {
-        Icon(
-            if (light) Icons.Default.DarkMode else Icons.Default.LightMode,
-            contentDescription = if (light) "切回蓝色主题" else "切换白色主题",
-            tint = DelernenColors.Accent2
-        )
+    val labels = listOf("跟随系统", "蓝色(深)", "白色(浅)")
+    val modes = listOf("system", "dark", "light")
+    val selected = labels[modes.indexOf(ThemeState.mode).coerceAtLeast(0)]
+    SegmentedRow(labels, selected) { label ->
+        val m = modes[labels.indexOf(label)]
+        ThemeState.mode = m
+        ThemeStore.setMode(context, m)
     }
 }
 
@@ -118,7 +152,6 @@ fun SectionHeader(text: String, modifier: Modifier = Modifier) {
 fun StatCard(value: Int, label: String, tint: Color = DelernenColors.Accent2, modifier: Modifier = Modifier) {
     Surface(
         color = DelernenColors.BgCard,
-        border = BorderStroke(1.dp, DelernenColors.Border),
         shape = MaterialTheme.shapes.medium,
         modifier = modifier
     ) {
@@ -188,7 +221,7 @@ fun MnemonicBlock(text: String?, modifier: Modifier = Modifier, initiallyExpande
     }
 }
 
-/** 与网站卡片一致的深色卡片容器；传 onClick 时整卡可点，不传时不挂 clickable，避免禁用态 clickable 吞掉父级点击。 */
+/** 卡片容器（靠与页面底色的明度差区分，不加装饰描边）；传 onClick 时整卡可点，不传时不挂 clickable，避免禁用态 clickable 吞掉父级点击。 */
 @Composable
 fun CardSurface(
     modifier: Modifier = Modifier,
@@ -197,7 +230,6 @@ fun CardSurface(
 ) {
     Surface(
         color = DelernenColors.BgCard,
-        border = BorderStroke(1.dp, DelernenColors.Border2),
         shape = MaterialTheme.shapes.medium,
         modifier = if (onClick == null) modifier else modifier.clickable(onClick = onClick)
     ) {

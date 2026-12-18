@@ -42,6 +42,7 @@ import com.wdjiangdev.delernen.ui.components.CardSurface
 import com.wdjiangdev.delernen.ui.components.MnemonicBlock
 import com.wdjiangdev.delernen.ui.components.SectionHeader
 import com.wdjiangdev.delernen.ui.components.TtsIconButton
+import com.wdjiangdev.delernen.ui.theme.DeTextStyles
 import com.wdjiangdev.delernen.ui.theme.DelernenColors
 import com.wdjiangdev.delernen.util.DeText
 import kotlinx.coroutines.Dispatchers
@@ -321,8 +322,8 @@ private fun CardView(
         Surface(
             onClick = onReveal,
             enabled = !flipped,
-            color = DelernenColors.BgCard,
-            border = BorderStroke(1.dp, DelernenColors.Border),
+            // 卡中卡：用页面底色与外层卡片区分，不加描边
+            color = DelernenColors.Bg,
             shape = MaterialTheme.shapes.large,
             modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp)
         ) {
@@ -333,11 +334,9 @@ private fun CardView(
             ) {
                 Text(
                     DeText.annotatedDe(cur.de),
-                    fontSize = 28.sp,
-                    fontWeight = FontWeight.ExtraBold,
+                    style = DeTextStyles.headwordLarge,
                     color = DelernenColors.Text,
-                    textAlign = TextAlign.Center,
-                    lineHeight = 36.sp
+                    textAlign = TextAlign.Center
                 )
                 TtsIconButton(cur.de, Modifier.padding(top = 6.dp))
                 if (!flipped) {
@@ -360,7 +359,7 @@ private fun CardView(
                     }
                     if (cur.zh.isNotBlank()) {
                         Text(
-                            cur.zh, fontSize = 18.sp, color = DelernenColors.Text,
+                            cur.zh, style = DeTextStyles.glossLarge, color = DelernenColors.Text2,
                             textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp)
                         )
                     }

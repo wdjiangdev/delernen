@@ -76,6 +76,22 @@ class SrsRepository(context: Context) {
         prefs.edit().putInt(KEY_KEY_MIGRATION, KEY_MIGRATION_VERSION).apply()
     }
 
+    /**
+     * 今日到期待复习数（底栏「背单词」角标用）：与背单词页统计同口径——只算当前所选词表
+     * （未选过时默认 nicos_a1）里仍存在的键，dueAt ≤ 现在。会解析数据文件，后台线程调用。
+     */
+    suspend fun dueCountToday(): Int {
+        val known = com.wdjiangdev.delernen.data.DataRepo.srsSourceIds
+        val stored = selectedSources
+        val sel = if (stored.isEmpty()) listOf("nicos_a1") else stored.filter { it in known }
+        if (sel.isEmpty()) return 0
+        val now = System.currentTimeMillis()
+        val valid = sel.associateWith { src ->
+            com.wdjiangdev.delernen.data.DataRepo.srsWords(src).mapTo(HashSet()) { it.key }
+        }
+        return dao.getWords(sel).count { it.dueAt <= now && valid[it.source]?.contains(it.key) == true }
+    }
+
     // ---------------- 设置与每日计数 ----------------
 
     var newPerDay: Int

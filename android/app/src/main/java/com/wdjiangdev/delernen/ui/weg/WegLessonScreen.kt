@@ -70,6 +70,7 @@ import com.wdjiangdev.delernen.ui.components.CardSurface
 import com.wdjiangdev.delernen.ui.components.PosChip
 import com.wdjiangdev.delernen.ui.components.SectionHeader
 import com.wdjiangdev.delernen.ui.components.TtsIconButton
+import com.wdjiangdev.delernen.ui.theme.DeTextStyles
 import com.wdjiangdev.delernen.ui.theme.DelernenColors
 import com.wdjiangdev.delernen.util.DwAudio
 import com.wdjiangdev.delernen.util.Subtitles
@@ -721,11 +722,15 @@ private fun WordsSection(les: WegLesson) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(Modifier.weight(1f)) {
-                Text(w.de, style = MaterialTheme.typography.bodyLarge, color = DelernenColors.Text)
+                Text(
+                    com.wdjiangdev.delernen.util.DeText.annotatedDe(w.de),
+                    style = DeTextStyles.headword,
+                    color = DelernenColors.Text
+                )
                 if (w.en.isNotBlank()) {
                     Text(
                         w.en,
-                        style = MaterialTheme.typography.bodySmall,
+                        style = DeTextStyles.aux,
                         color = DelernenColors.Text3
                     )
                 }
@@ -733,7 +738,7 @@ private fun WordsSection(les: WegLesson) {
             if (w.zh.isNotBlank()) {
                 Text(
                     w.zh,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = DeTextStyles.gloss,
                     color = DelernenColors.Text2,
                     modifier = Modifier.padding(end = 4.dp)
                 )

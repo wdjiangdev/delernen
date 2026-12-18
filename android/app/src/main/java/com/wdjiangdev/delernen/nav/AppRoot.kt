@@ -18,7 +18,19 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
+import androidx.compose.ui.platform.LocalContext
+import com.wdjiangdev.delernen.data.srs.SrsRepository
+import com.wdjiangdev.delernen.ui.components.LocalOpenAccount
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -54,53 +66,58 @@ private const val SCREEN_WEG = "weg"
 private const val SCREEN_ACCOUNT = "account"
 
 private val TOP_LEVEL =
-    setOf(SCREEN_STAR, SCREEN_VOCAB, SCREEN_MEMORIZE, SCREEN_REF, SCREEN_WEG, SCREEN_ACCOUNT)
+    setOf(SCREEN_STAR, SCREEN_VOCAB, SCREEN_MEMORIZE, SCREEN_REF, SCREEN_WEG)
 
 private data class TabItem(val route: String, val label: String, val icon: ImageVector)
-
-/** 账号图标：Material person 轮廓自绘（本工程 material-icons 只有裁剪集，无 Person/AccountCircle）。 */
-private val AccountIcon: ImageVector by lazy {
-    ImageVector.Builder(
-        name = "Account",
-        defaultWidth = 24.dp,
-        defaultHeight = 24.dp,
-        viewportWidth = 24f,
-        viewportHeight = 24f
-    ).apply {
-        path(fill = SolidColor(Color.Black)) {
-            moveTo(12f, 12f)
-            curveTo(14.21f, 12f, 16f, 10.21f, 16f, 8f)
-            curveTo(16f, 5.79f, 14.21f, 4f, 12f, 4f)
-            curveTo(9.79f, 4f, 8f, 5.79f, 8f, 8f)
-            curveTo(8f, 10.21f, 9.79f, 12f, 12f, 12f)
-            close()
-            moveTo(12f, 14f)
-            curveTo(9.33f, 14f, 4f, 15.34f, 4f, 18f)
-            verticalLineTo(20f)
-            horizontalLineTo(20f)
-            verticalLineTo(18f)
-            curveTo(20f, 15.34f, 14.67f, 14f, 12f, 14f)
-            close()
-        }
-    }.build()
-}
 
 private val tabs = listOf(
     TabItem(SCREEN_STAR, "星图", Icons.Default.Star),
     TabItem(SCREEN_VOCAB, "词表", Icons.Default.FormatListBulleted),
     TabItem(SCREEN_MEMORIZE, "背单词", Icons.Default.Memory),
     TabItem(SCREEN_REF, "参考", Icons.Default.LibraryBooks),
-    TabItem(SCREEN_WEG, "DW课", Icons.Default.PlayCircleFilled),
-    TabItem(SCREEN_ACCOUNT, "账号", AccountIcon)
+    TabItem(SCREEN_WEG, "DW课", Icons.Default.PlayCircleFilled)
 )
+
+/** 上次停留的一级页签（下次打开 App 直接回到这里），默认星图。 */
+private object LastTabStore {
+    private const val FILE = "app_nav"
+    private const val KEY = "last_tab"
+    fun get(ctx: android.content.Context): String {
+        val v = ctx.getSharedPreferences(FILE, android.content.Context.MODE_PRIVATE).getString(KEY, null)
+        return if (v != null && v in TOP_LEVEL) v else SCREEN_STAR
+    }
+    fun set(ctx: android.content.Context, v: String) {
+        ctx.getSharedPreferences(FILE, android.content.Context.MODE_PRIVATE).edit().putString(KEY, v).apply()
+    }
+}
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AppRoot() {
     val navController = rememberNavController()
+    val context = LocalContext.current
+    val startTab = remember { LastTabStore.get(context) }
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
     val isTopLevel = currentRoute in TOP_LEVEL
+    LaunchedEffect(currentRoute) {
+        if (currentRoute != null && currentRoute in TOP_LEVEL) LastTabStore.set(context, currentRoute)
+    }
+    // 底栏「背单词」角标：今日到期待复习数（换页时重算，停留时每分钟刷新）
+    val dueCount by produceState(0, currentRoute) {
+        val repo = SrsRepository(context.applicationContext)
+        while (true) {
+            value = try {
+                withContext(Dispatchers.Default) { repo.dueCountToday() }
+            } catch (e: Exception) {
+                value
+            }
+            delay(60_000L)
+        }
+    }
+    val openAccount: () -> Unit = {
+        navController.navigate(SCREEN_ACCOUNT) { launchSingleTop = true }
+    }
 
     // 外层 Scaffold 不处理系统栏 insets（contentWindowInsets = 0）：状态栏由各页面自己的
     // TopAppBar 处理，导航栏由 NavigationBar 自己处理；innerPadding 只剩底栏高度，
@@ -123,8 +140,18 @@ fun AppRoot() {
                                     restoreState = true
                                 }
                             },
-                            icon = { Icon(tab.icon, contentDescription = tab.label) },
-                            label = { Text(tab.label, maxLines = 1, softWrap = false, fontSize = 11.sp) },
+                            icon = {
+                                if (tab.route == SCREEN_MEMORIZE && dueCount > 0) {
+                                    BadgedBox(badge = {
+                                        Badge { Text(if (dueCount > 99) "99+" else "$dueCount") }
+                                    }) {
+                                        Icon(tab.icon, contentDescription = "${tab.label}（今日待复习 $dueCount）")
+                                    }
+                                } else {
+                                    Icon(tab.icon, contentDescription = tab.label)
+                                }
+                            },
+                            label = { Text(tab.label, maxLines = 1, softWrap = false) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = DelernenColors.Accent2,
                                 selectedTextColor = DelernenColors.Accent2,
@@ -136,9 +163,10 @@ fun AppRoot() {
             }
         }
     ) { innerPadding ->
+        CompositionLocalProvider(LocalOpenAccount provides openAccount) {
         NavHost(
             navController = navController,
-            startDestination = SCREEN_STAR,
+            startDestination = startTab,
             modifier = Modifier
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding)
@@ -198,7 +226,7 @@ fun AppRoot() {
                 )
             }
 
-            composable(SCREEN_ACCOUNT) { AccountScreen() }
+            composable(SCREEN_ACCOUNT) { AccountScreen(onBack = { navController.popBackStack() }) }
 
             composable(
                 "note/{index}",
@@ -207,6 +235,7 @@ fun AppRoot() {
                 val index = entry.arguments?.getInt("index") ?: 0
                 NoteDetailScreen(index = index, onBack = { navController.popBackStack() })
             }
+        }
         }
     }
 }
