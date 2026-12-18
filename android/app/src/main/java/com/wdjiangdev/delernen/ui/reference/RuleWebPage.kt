@@ -3,6 +3,8 @@ package com.wdjiangdev.delernen.ui.reference
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.MutableContextWrapper
+import android.view.GestureDetector
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.webkit.WebResourceRequest
@@ -25,6 +27,7 @@ import com.wdjiangdev.delernen.ui.theme.DelernenColors
 import com.wdjiangdev.delernen.ui.theme.ThemeState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlin.math.abs
 
 /**
  * 「参考」里的动词/词类变化规律页：网站 nicos/verben、nicos/wortarten 原页
@@ -63,6 +66,8 @@ private object RuleWebViews {
     private val wrappers = HashMap<String, MutableContextWrapper>()
     /** 两页互链回调：每次组合时更新为当前页签的切换函数。 */
     var onOpenPage: (String) -> Unit = {}
+    /** 横向快滑回调（dir = +1 下一页 / -1 上一页）：由「参考」页的 Pager 设置。 */
+    val onSwipe = HashMap<String, (Int) -> Unit>()
 
     @SuppressLint("SetJavaScriptEnabled")
     fun get(ctx: Context, page: String, html: String, light: Boolean, bg: Int): WebView {
@@ -86,6 +91,24 @@ private object RuleWebViews {
                         return true
                     }
                 }
+                // 这两页上 Pager 不接管手势（上下滑容易被误判成左右滑）；
+                // 改由 WebView 自己识别「明显横向」的快滑再切页：横向位移 ≥ 纵向 3 倍、≥ 80dp，
+                // 且页面内容本身不能再往那个方向横向滚动。不消费事件，页面滚动/点击照常。
+                val density = resources.displayMetrics.density
+                val detector = GestureDetector(wrapper, object : GestureDetector.SimpleOnGestureListener() {
+                    override fun onFling(e1: MotionEvent?, e2: MotionEvent, vx: Float, vy: Float): Boolean {
+                        val start = e1 ?: return false
+                        val dx = e2.x - start.x
+                        val dy = e2.y - start.y
+                        if (abs(dx) < 80 * density || abs(dx) < 3 * abs(dy) || abs(vx) < 600 * density) return false
+                        val dir = if (dx < 0) 1 else -1
+                        if (canScrollHorizontally(dir)) return false
+                        val cb = onSwipe[page] ?: return false
+                        cb(dir)
+                        return true
+                    }
+                })
+                setOnTouchListener { _, ev -> detector.onTouchEvent(ev); false }
                 setBackgroundColor(bg)
                 val themed = html.replace("{{APP_THEME}}", if (light) "light" else "dark")
                 loadDataWithBaseURL(baseUrl, themed, "text/html", "utf-8", null)
@@ -103,11 +126,13 @@ fun RuleWebPage(
     page: String,
     onOpenPage: (String) -> Unit,
     modifier: Modifier = Modifier,
-    visible: Boolean = true
+    visible: Boolean = true,
+    onSwipe: ((Int) -> Unit)? = null
 ) {
     val context = LocalContext.current
     val light = ThemeState.light
     RuleWebViews.onOpenPage = onOpenPage
+    if (onSwipe != null) RuleWebViews.onSwipe[page] = onSwipe else RuleWebViews.onSwipe.remove(page)
     val raw by produceState<String?>(null, page) {
         value = withContext(Dispatchers.IO) {
             try { RulePages.html(context, page) } catch (e: Exception) { "" }

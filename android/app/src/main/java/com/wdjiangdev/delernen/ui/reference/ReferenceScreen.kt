@@ -67,11 +67,15 @@ fun ReferenceScreen(navController: NavHostController) {
             HorizontalPager(
                 state = pagerState,
                 beyondViewportPageCount = TAB_TITLES.size - 1,
+                // 停在两个 WebView 页时 Pager 不接管拖动（上下滑易误触左右滑），由页面自己识别横向快滑切页
+                userScrollEnabled = pagerState.currentPage >= 2,
                 modifier = Modifier.weight(1f).fillMaxWidth()
             ) { page ->
                 when (page) {
-                    0 -> RuleWebPage(RulePages.VERBEN, onOpenPage = { goTo(pageTab(it)) })
-                    1 -> RuleWebPage(RulePages.WORTARTEN, onOpenPage = { goTo(pageTab(it)) })
+                    0 -> RuleWebPage(RulePages.VERBEN, onOpenPage = { goTo(pageTab(it)) },
+                        onSwipe = { dir -> goTo((0 + dir).coerceIn(0, TAB_TITLES.size - 1)) })
+                    1 -> RuleWebPage(RulePages.WORTARTEN, onOpenPage = { goTo(pageTab(it)) },
+                        onSwipe = { dir -> goTo((1 + dir).coerceIn(0, TAB_TITLES.size - 1)) })
                     2 -> CourseListContent(navController, Modifier.fillMaxSize())
                     else -> NotesListContent(navController, Modifier.fillMaxSize())
                 }
