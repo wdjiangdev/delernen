@@ -68,6 +68,11 @@ p{margin:8px 0;line-height:1.7}
 .hidden{display:none!important}
 @media(max-width:560px){header{flex-wrap:wrap}header h1{font-size:18px;order:3;flex:1 1 100%}#themeBtn{margin-left:auto}}
 .g-x{color:var(--purple)}.g-p{color:var(--text3)}.g-note{color:var(--text3);font-weight:400;font-size:.75em}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px}
+th,td{border:1px solid var(--border);padding:6px 8px;text-align:left;line-height:1.5}
+th{background:var(--chip);font-weight:700}
+td .verb-form{font-size:13px;padding:1px 5px}
+.tbl-wrap{overflow-x:auto}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0a0e1a">
@@ -104,6 +109,7 @@ p{margin:8px 0;line-height:1.7}
 <a href="#sec-present">现在时词干变化</a>
 <a href="#sec-prefix">前缀与 ge-</a>
 <a href="#sec-haben-sein">完成时助动词</a>
+<a href="#sec-conj">变位速查</a>
 <a href="#sec-table">可搜索表</a>
 <button type="button" class="toc-btn" id="expandAll">全部展开</button>
 <button type="button" class="toc-btn" id="collapseAll">全部收起</button>
@@ -157,7 +163,7 @@ p{margin:8px 0;line-height:1.7}
 <div class="verb-row"><span class="verb-form de">schreiben</span>–<span class="verb-form past">schrieb</span>–<span class="verb-form pp"><span class="aux aux-h">hat</span> geschrieben</span><span class="verb-form zh">写</span></div>
 <div class="verb-row"><span class="verb-form de">bleiben</span>–<span class="verb-form past">blieb</span>–<span class="verb-form pp"><span class="aux aux-s">ist</span> geblieben</span><span class="verb-form zh">留下</span></div>
 <div class="verb-row"><span class="verb-form de">steigen</span>–<span class="verb-form past">stieg</span>–<span class="verb-form pp"><span class="aux aux-s">ist</span> gestiegen</span><span class="verb-form zh">上升</span></div>
-<div class="verb-row"><span class="verb-form de">treiben</span>–<span class="verb-form past">trieb</span>–<span class="verb-form pp"><span class="aux aux-h">hat</span> getrieben</span><span class="verb-form zh">驱使</span></div></div>
+<div class="verb-row"><span class="verb-form de">treiben</span>–<span class="verb-form past">trieb</span>–<span class="verb-form pp"><span class="aux aux-h">hat</span> getrieben</span><span class="verb-form zh">驱赶；推动；从事（运动）</span></div></div>
 
 <div class="rule-card"><h3>ei → i → i</h3>
 <div class="verb-row"><span class="verb-form de">schneiden</span>–<span class="verb-form past">schnitt</span>–<span class="verb-form pp"><span class="aux aux-h">hat</span> geschnitten</span><span class="verb-form zh">切</span></div>
@@ -166,7 +172,7 @@ p{margin:8px 0;line-height:1.7}
 
 <div class="rule-card"><h3>ie → o → o</h3>
 <div class="verb-row"><span class="verb-form de">fliegen</span>–<span class="verb-form past">flog</span>–<span class="verb-form pp"><span class="aux aux-s">ist</span> geflogen</span><span class="verb-form zh">飞</span></div>
-<div class="verb-row"><span class="verb-form de">ziehen</span>–<span class="verb-form past">zog</span>–<span class="verb-form pp"><span class="aux aux-s">ist/hat</span> gezogen</span><span class="verb-form zh">拉</span></div>
+<div class="verb-row"><span class="verb-form de">ziehen</span>–<span class="verb-form past">zog</span>–<span class="verb-form pp"><span class="aux aux-s">ist/hat</span> gezogen</span><span class="verb-form zh">拉；搬家（ist）</span></div>
 <div class="verb-row"><span class="verb-form de">verlieren</span>–<span class="verb-form past">verlor</span>–<span class="verb-form pp"><span class="aux aux-h">hat</span> verloren</span><span class="verb-form zh">丢失</span></div>
 <div class="verb-row"><span class="verb-form de">frieren</span>–<span class="verb-form past">fror</span>–<span class="verb-form pp"><span class="aux aux-h">hat</span> gefroren</span><span class="verb-form zh">感到冷</span></div>
 <div class="verb-row"><span class="verb-form de">schließen</span>–<span class="verb-form past">schloss</span>–<span class="verb-form pp"><span class="aux aux-h">hat</span> geschlossen</span><span class="verb-form zh">关</span></div>
@@ -196,11 +202,11 @@ p{margin:8px 0;line-height:1.7}
 <div class="verb-row"><span class="verb-form de">lesen</span>–<span class="verb-form past">las</span>–<span class="verb-form pp"><span class="aux aux-h">hat</span> gelesen</span><span class="verb-form zh">读</span></div>
 <div class="verb-row"><span class="verb-form de">essen</span>–<span class="verb-form past">aß</span>–<span class="verb-form pp"><span class="aux aux-h">hat</span> gegessen</span><span class="verb-form zh">吃</span></div>
 <div class="verb-row"><span class="verb-form de">vergessen</span>–<span class="verb-form past">vergaß</span>–<span class="verb-form pp"><span class="aux aux-h">hat</span> vergessen</span><span class="verb-form zh">忘记</span></div>
-<div class="verb-row"><span class="verb-form de">treten</span>–<span class="verb-form past">trat</span>–<span class="verb-form pp"><span class="aux aux-s">ist/hat</span> getreten</span><span class="verb-form zh">踏</span></div></div>
+<div class="verb-row"><span class="verb-form de">treten</span>–<span class="verb-form past">trat</span>–<span class="verb-form pp"><span class="aux aux-s">ist/hat</span> getreten</span><span class="verb-form zh">踩；踏；迈步</span></div></div>
 
 <div class="rule-card"><h3>a → u → a</h3>
 <div class="verb-row"><span class="verb-form de">fahren</span>–<span class="verb-form past">fuhr</span>–<span class="verb-form pp"><span class="aux aux-s">ist</span> gefahren</span><span class="verb-form zh">开车</span></div>
-<div class="verb-row"><span class="verb-form de">tragen</span>–<span class="verb-form past">trug</span>–<span class="verb-form pp"><span class="aux aux-h">hat</span> getragen</span><span class="verb-form zh">穿/扛</span></div>
+<div class="verb-row"><span class="verb-form de">tragen</span>–<span class="verb-form past">trug</span>–<span class="verb-form pp"><span class="aux aux-h">hat</span> getragen</span><span class="verb-form zh">携带；穿着；承担</span></div>
 <div class="verb-row"><span class="verb-form de">wachsen</span>–<span class="verb-form past">wuchs</span>–<span class="verb-form pp"><span class="aux aux-s">ist</span> gewachsen</span><span class="verb-form zh">生长</span></div>
 <div class="verb-row"><span class="verb-form de">waschen</span>–<span class="verb-form past">wusch</span>–<span class="verb-form pp"><span class="aux aux-h">hat</span> gewaschen</span><span class="verb-form zh">洗</span></div></div>
 
@@ -292,11 +298,11 @@ p{margin:8px 0;line-height:1.7}
 <div class="verb-row"><span class="verb-form de">empfehlen → empfiehlt</span><span class="verb-form zh">推荐</span></div></div>
 <div class="rule-card"><h3>单记</h3>
 <div class="verb-row"><span class="verb-form de">nehmen → nimmt</span><span class="verb-form zh">拿</span></div>
-<div class="verb-row"><span class="verb-form de">treten → tritt</span><span class="verb-form zh">踏</span></div></div>
+<div class="verb-row"><span class="verb-form de">treten → tritt</span><span class="verb-form zh">踩；踏；迈步</span></div></div>
 <div class="rule-card"><h3>a → ä</h3>
 <div class="verb-row"><span class="verb-form de">fahren → fährt</span><span class="verb-form zh">开车</span></div>
 <div class="verb-row"><span class="verb-form de">schlafen → schläft</span><span class="verb-form zh">睡觉</span></div>
-<div class="verb-row"><span class="verb-form de">tragen → trägt</span><span class="verb-form zh">穿/扛</span></div>
+<div class="verb-row"><span class="verb-form de">tragen → trägt</span><span class="verb-form zh">携带；穿着；承担</span></div>
 <div class="verb-row"><span class="verb-form de">fallen → fällt</span><span class="verb-form zh">落下</span></div>
 <div class="verb-row"><span class="verb-form de">halten → hält</span><span class="verb-form zh">拿着；保持；停下</span></div>
 <div class="verb-row"><span class="verb-form de">lassen → lässt</span><span class="verb-form zh">让</span></div>
@@ -389,9 +395,44 @@ p{margin:8px 0;line-height:1.7}
 <p class="small">下方动词表可用「ist 完成时」筛出所有用 <code>sein</code> 的动词；表中助动词按该条释义标注。</p>
 </details>
 
+<!-- 9. 变位速查 -->
+<details id="sec-conj" class="section">
+<summary><h2>9. 变位速查：现在时 · 过去式 · 完成时</h2></summary>
+<p>学习路径：原形 → 现在时变位 → 过去式 → 过去分词 → 完成时句子。词尾记一套：<code>-e, -st, -t, -en, -t, -en</code>；词干变化只在 <code>du</code> 和 <code>er/sie/es</code>。</p>
+<div class="rule-card"><h3>现在时 Präsens</h3>
+<div class="tbl-wrap"><table><tr><th>人称</th><th>machen</th><th>arbeiten</th><th>fahren</th><th>sprechen</th><th>sein</th><th>haben</th><th>können</th></tr>
+<tr><td>ich</td><td><span class="verb-form de">mache</span></td><td><span class="verb-form de">arbeite</span></td><td><span class="verb-form de">fahre</span></td><td><span class="verb-form de">spreche</span></td><td><span class="verb-form de">bin</span></td><td><span class="verb-form de">habe</span></td><td><span class="verb-form de">kann</span></td></tr>
+<tr><td>du</td><td><span class="verb-form de">machst</span></td><td><span class="verb-form de">arbeitest</span></td><td><span class="verb-form de">fährst</span></td><td><span class="verb-form de">sprichst</span></td><td><span class="verb-form de">bist</span></td><td><span class="verb-form de">hast</span></td><td><span class="verb-form de">kannst</span></td></tr>
+<tr><td>er/sie/es</td><td><span class="verb-form de">macht</span></td><td><span class="verb-form de">arbeitet</span></td><td><span class="verb-form de">fährt</span></td><td><span class="verb-form de">spricht</span></td><td><span class="verb-form de">ist</span></td><td><span class="verb-form de">hat</span></td><td><span class="verb-form de">kann</span></td></tr>
+<tr><td>wir</td><td><span class="verb-form de">machen</span></td><td><span class="verb-form de">arbeiten</span></td><td><span class="verb-form de">fahren</span></td><td><span class="verb-form de">sprechen</span></td><td><span class="verb-form de">sind</span></td><td><span class="verb-form de">haben</span></td><td><span class="verb-form de">können</span></td></tr>
+<tr><td>ihr</td><td><span class="verb-form de">macht</span></td><td><span class="verb-form de">arbeitet</span></td><td><span class="verb-form de">fahrt</span></td><td><span class="verb-form de">sprecht</span></td><td><span class="verb-form de">seid</span></td><td><span class="verb-form de">habt</span></td><td><span class="verb-form de">könnt</span></td></tr>
+<tr><td>sie/Sie</td><td><span class="verb-form de">machen</span></td><td><span class="verb-form de">arbeiten</span></td><td><span class="verb-form de">fahren</span></td><td><span class="verb-form de">sprechen</span></td><td><span class="verb-form de">sind</span></td><td><span class="verb-form de">haben</span></td><td><span class="verb-form de">können</span></td></tr>
+</table></div>
+<p class="small"><span class="verb-form de">arbeiten</span> 词干以 -t 结尾，du/er/ihr 补 e；<span class="verb-form de">fahren</span>、<span class="verb-form de">sprechen</span> 只在 du、er 换元音；情态动词 ich 与 er 同形、不加词尾。</p></div>
+<div class="rule-card"><h3>过去式 Präteritum</h3>
+<div class="tbl-wrap"><table><tr><th>人称</th><th>machen</th><th>gehen</th><th>fahren</th><th>sein</th><th>haben</th><th>können</th></tr>
+<tr><td>ich</td><td><span class="verb-form de">machte</span></td><td><span class="verb-form de">ging</span></td><td><span class="verb-form de">fuhr</span></td><td><span class="verb-form de">war</span></td><td><span class="verb-form de">hatte</span></td><td><span class="verb-form de">konnte</span></td></tr>
+<tr><td>du</td><td><span class="verb-form de">machtest</span></td><td><span class="verb-form de">gingst</span></td><td><span class="verb-form de">fuhrst</span></td><td><span class="verb-form de">warst</span></td><td><span class="verb-form de">hattest</span></td><td><span class="verb-form de">konntest</span></td></tr>
+<tr><td>er/sie/es</td><td><span class="verb-form de">machte</span></td><td><span class="verb-form de">ging</span></td><td><span class="verb-form de">fuhr</span></td><td><span class="verb-form de">war</span></td><td><span class="verb-form de">hatte</span></td><td><span class="verb-form de">konnte</span></td></tr>
+<tr><td>wir</td><td><span class="verb-form de">machten</span></td><td><span class="verb-form de">gingen</span></td><td><span class="verb-form de">fuhren</span></td><td><span class="verb-form de">waren</span></td><td><span class="verb-form de">hatten</span></td><td><span class="verb-form de">konnten</span></td></tr>
+<tr><td>ihr</td><td><span class="verb-form de">machtet</span></td><td><span class="verb-form de">gingt</span></td><td><span class="verb-form de">fuhrt</span></td><td><span class="verb-form de">wart</span></td><td><span class="verb-form de">hattet</span></td><td><span class="verb-form de">konntet</span></td></tr>
+<tr><td>sie/Sie</td><td><span class="verb-form de">machten</span></td><td><span class="verb-form de">gingen</span></td><td><span class="verb-form de">fuhren</span></td><td><span class="verb-form de">waren</span></td><td><span class="verb-form de">hatten</span></td><td><span class="verb-form de">konnten</span></td></tr>
+</table></div>
+<p class="small">过去式的 <code>ich</code> 和 <code>er/sie/es</code> 一样、都不加词尾（<span class="verb-form de">ich war, er war</span>）；其余人称加 <code>-st, -en, -t, -en</code>。口语里 <span class="verb-form de">war, hatte</span> 和情态动词的过去式最常用，其他动词多用完成时。</p></div>
+<div class="rule-card"><h3>完成时 Perfekt：<code>haben</code>/<code>sein</code> + 过去分词</h3>
+<div class="verb-row"><span class="verb-form de">Ich habe gestern Deutsch gelernt.</span><span class="verb-form zh">我昨天学了德语</span></div>
+<div class="verb-row"><span class="verb-form de">Wir haben lange geschlafen.</span><span class="verb-form zh">我们睡了很久</span></div>
+<div class="verb-row"><span class="verb-form de">Er ist nach Berlin gefahren.</span><span class="verb-form zh">他去了柏林（位移 → ist）</span></div>
+<div class="verb-row"><span class="verb-form de">Sie ist zu Hause geblieben.</span><span class="verb-form zh">她待在家里（bleiben → ist）</span></div>
+<div class="verb-row"><span class="verb-form de">Ich bin um sieben aufgestanden.</span><span class="verb-form zh">我七点起床（可分动词，ge 在中间）</span></div>
+<div class="verb-row"><span class="verb-form de">Hast du das Buch gelesen?</span><span class="verb-form zh">你读过这本书吗？（疑问句助动词在首位）</span></div>
+<div class="verb-row"><span class="verb-form de">…, weil ich nach Berlin gefahren bin.</span><span class="verb-form zh">因为我去了柏林（从句助动词在句尾）</span></div>
+<p class="small">主句：助动词放第二位，过去分词放句尾，中间夹其他成分。助动词怎么选见 <a href="#sec-haben-sein">第 8 节</a>。</p></div>
+</details>
+
 <!-- 9. 可搜索表 -->
 <details id="sec-table" class="section">
-<summary><h2>9. 可搜索动词变位表（<span id="totalCount">—</span> 条）</h2></summary>
+<summary><h2>10. 可搜索动词变位表（<span id="totalCount">—</span> 条）</h2></summary>
 <div class="search"><input id="q" type="search" placeholder="搜索德语 / 过去式 / 分词 / 中文 / 英语…" autocomplete="off" aria-label="搜索动词表"></div>
 <div class="filters" id="filterChips" role="group" aria-label="筛选分类"></div>
 <div class="count" id="count"></div>
