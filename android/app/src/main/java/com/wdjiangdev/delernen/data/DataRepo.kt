@@ -328,7 +328,7 @@ object DataRepo {
     fun wegLesson(level: String, num: Int): WegLesson? =
         wegLessons.firstOrNull { it.level == level && it.num == num }
 
-    // ---------------- 德语助手助记（与网站 nicos/mnemonic.json 同一份数据，精简版） ----------------
+    // ---------------- 德语助手助记（build_android_data.py 从网站 nicos/mnemonic.json 原样拷贝） ----------------
 
     /** 助记映射（键为小写词元）；缺失或损坏时为空，不崩溃。首次访问会解析 JSON，请在后台线程预热。 */
     val mnemonic: Map<String, String> by lazy {
@@ -338,8 +338,10 @@ object DataRepo {
             val keys = obj.keys()
             while (keys.hasNext()) {
                 val k = keys.next()
+                // 网站数据里查不到助记的词值为 null：optString 会把它读成字面 "null"，须先跳过
+                if (obj.isNull(k)) continue
                 val v = obj.optString(k, "")
-                if (v.isNotBlank()) map[k] = v
+                if (v.isNotBlank() && v != "null") map[k] = v
             }
             map
         } catch (e: Exception) {

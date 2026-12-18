@@ -81,11 +81,11 @@ import kotlinx.coroutines.withContext
  * DW课详情（路由 weg/{level}/{num}），与网页端课页同结构：
  * 目标 → 视频（ExoPlayer 播 DW 官方 HLS 直源，App 内播放）→ 核心句型（可朗读/连读）→
  * 对话（可朗读/连读）→ 语法卡（纯文本）→ 核心词（可朗读）→ 自测（点选判分）→
- * 口语任务 → 标记学完（WegProgress 持久化）。除视频外全部内容离线。
+ * 口语任务 → 标记学完（WegProgress 持久化）→ 单词速记（[LessonSrsMini]）。除视频外全部内容离线。
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun WegLessonScreen(level: String, num: Int, onBack: () -> Unit) {
+fun WegLessonScreen(level: String, num: Int, onBack: () -> Unit, onGoMemorize: () -> Unit = {}) {
     val context = LocalContext.current
     val tts = remember { TtsHelper.get(context) }
     DisposableEffect(Unit) {
@@ -151,6 +151,8 @@ fun WegLessonScreen(level: String, num: Int, onBack: () -> Unit) {
                 ) {
                     Text(if (done) "✓ 本课已学完（点此取消）" else "标记本课已学完")
                 }
+                // 单词速记：本课词闪卡 + Anki 四档间隔重复，进度按课同步（网页 srs-mini.js 同款）
+                LessonSrsMini(les, onGoMemorize)
                 Spacer(Modifier.height(32.dp))
             }
         }

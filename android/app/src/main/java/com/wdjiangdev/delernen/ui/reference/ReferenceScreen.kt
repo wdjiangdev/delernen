@@ -21,9 +21,14 @@ import com.wdjiangdev.delernen.ui.course.CourseListContent
 import com.wdjiangdev.delernen.ui.notes.NotesListContent
 import com.wdjiangdev.delernen.ui.theme.DelernenColors
 
+private val TAB_TITLES = listOf("课程", "笔记", "动词变化", "词类变化")
+
+private fun pageTab(page: String): Int = if (page == RulePages.WORTARTEN) 3 else 2
+
 /**
- * 参考模块：课程（SharpLingo）与笔记（Alice）合为一个页签，
- * 顶部「课程 / 笔记」切换，详情路由不变（course/{num}、note/{index}）。
+ * 参考模块：课程（SharpLingo）、笔记（Alice）、动词变化规律、词类变化规律合为一个页签，
+ * 顶部四个子页签切换；课程/笔记详情路由不变（course/{num}、note/{index}），
+ * 两个变化规律页是网站同名页的离线 WebView 版（[RuleWebPage]）。
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -37,25 +42,21 @@ fun ReferenceScreen(navController: NavHostController) {
                 containerColor = DelernenColors.BgCard,
                 contentColor = DelernenColors.Text
             ) {
-                Tab(
-                    selected = tab == 0,
-                    onClick = { tab = 0 },
-                    text = { Text("课程") },
-                    selectedContentColor = DelernenColors.Accent2,
-                    unselectedContentColor = DelernenColors.Text2
-                )
-                Tab(
-                    selected = tab == 1,
-                    onClick = { tab = 1 },
-                    text = { Text("笔记") },
-                    selectedContentColor = DelernenColors.Accent2,
-                    unselectedContentColor = DelernenColors.Text2
-                )
+                TAB_TITLES.forEachIndexed { i, title ->
+                    Tab(
+                        selected = tab == i,
+                        onClick = { tab = i },
+                        text = { Text(title, maxLines = 1, softWrap = false) },
+                        selectedContentColor = DelernenColors.Accent2,
+                        unselectedContentColor = DelernenColors.Text2
+                    )
+                }
             }
-            if (tab == 0) {
-                CourseListContent(navController, Modifier.weight(1f))
-            } else {
-                NotesListContent(navController, Modifier.weight(1f))
+            when (tab) {
+                0 -> CourseListContent(navController, Modifier.weight(1f))
+                1 -> NotesListContent(navController, Modifier.weight(1f))
+                2 -> RuleWebPage(RulePages.VERBEN, onOpenPage = { tab = pageTab(it) }, modifier = Modifier.weight(1f))
+                else -> RuleWebPage(RulePages.WORTARTEN, onOpenPage = { tab = pageTab(it) }, modifier = Modifier.weight(1f))
             }
         }
     }

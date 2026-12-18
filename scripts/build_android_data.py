@@ -12,6 +12,13 @@
   sep_a1a2.json / sep_a1b2.json                   <- memorize/sep_*.js（原样转 JSON）
   kurs.json                                       <- kurs/{a1,a2,b1,b2,c1}/grammar*.json（五级合并，补 level 字段）
   alice.json                                      <- alice/01..17-*.html（转结构化块数组）
+  mnemonic.json                                   <- nicos/mnemonic.json（德语助手助记，单行紧凑写出）
+
+另生成「参考」页签里的离线网页（assets/web/，WebView 加载）：
+  verben.html / wortarten.html  <- nicos/verben/index.html、nicos/wortarten/index.html
+      去掉站点导航/返回首页/主题按钮/PWA 引用，内联 theme.css，主题由 App 注入（{{APP_THEME}}），
+      两页互链改 app://verben|wortarten 由 App 拦截切换；其余正文、折叠节、搜索脚本原样保留。
+  nicos_vocab_min.js            <- nicos/{a1,a2,b1}/vocab.js 只留两页用到的 verb/noun 条目与字段
 """
 import html as html_mod
 import json
@@ -23,6 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "android" / "app" / "src" / "main" / "assets" / "data"
+WEB_OUT_DIR = ROOT / "android" / "app" / "src" / "main" / "assets" / "web"
 
 # 简报给出的源数据条数（用于校验）
 EXPECTED = {
@@ -339,6 +347,80 @@ def convert_alice():
     return notes
 
 
+# ---------------------------------------------------------------- 助记
+def copy_mnemonic():
+    data = json.loads((ROOT / "nicos" / "mnemonic.json").read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or not all(v is None or isinstance(v, str) for v in data.values()):
+        raise ValueError("nicos/mnemonic.json 应为 {词元: 助记文本或 null}")
+    with (OUT_DIR / "mnemonic.json").open("w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False)
+    return len(data)
+
+
+# ---------------------------------------------------------------- 参考页（动词/词类变化规律）
+REF_PAGES = {"verben": "nicos/verben/index.html", "wortarten": "nicos/wortarten/index.html"}
+
+
+def _must_sub(pattern, repl, s, name, count=0, flags=re.S):
+    out, n = re.subn(pattern, repl, s, count=count, flags=flags)
+    if n == 0:
+        raise ValueError(f"{name}: 找不到要替换的片段 {pattern!r}")
+    return out
+
+
+def build_ref_pages():
+    WEB_OUT_DIR.mkdir(parents=True, exist_ok=True)
+    theme_css = (ROOT / "theme.css").read_text(encoding="utf-8")
+    for name, rel in REF_PAGES.items():
+        s = (ROOT / rel).read_text(encoding="utf-8")
+        # 主题：内联 theme.css，首帧前按 App 主题设 data-theme（App 替换 {{APP_THEME}}）
+        s = _must_sub(r'<link rel="stylesheet" href="/theme\.css">',
+                      lambda m: "<style>\n" + theme_css + "</style>\n"
+                      "<script>window.__APP_THEME__='{{APP_THEME}}';"
+                      "document.documentElement.setAttribute('data-theme',window.__APP_THEME__);</script>",
+                      s, name, count=1)
+        # PWA / 图标
+        s = re.sub(r'<link rel="(?:manifest|icon|apple-touch-icon)"[^>]*>\n?', "", s)
+        s = re.sub(r'<meta name="theme-color"[^>]*>\n?', "", s)
+        s = _must_sub(r'<script src="/pwa\.js"></script>\n?', "", s, name)
+        # 站点顶部导航、返回首页、主题按钮（App 顶栏自带主题切换）
+        s = _must_sub(r'<style>\.topnav\{.*?</style>\n?', "", s, name, count=1)
+        s = _must_sub(r'<nav class="topnav".*?</nav>\n?', "", s, name, count=1)
+        s = _must_sub(r'<a class="back" href="\.\./\.\./">[^<]*</a>\n?', "", s, name, count=1)
+        s = _must_sub(r'<button id="themeBtn"[^>]*>[^<]*</button>\n?', "", s, name, count=1)
+        # 主题初始化改读 App 注入值；App 切主题时调用 __appSetTheme
+        s = _must_sub(r"var cur=localStorage\.getItem\('delernen-theme'\)\|\|'auto'; applyTheme\(cur\);",
+                      "var cur=window.__APP_THEME__==='light'?'light':'dark'; applyTheme(cur);\n"
+                      "window.__appSetTheme=function(t){cur=t==='light'?'light':'dark';applyTheme(cur);};",
+                      s, name, count=1)
+        # 词表：三个 vocab.js 换成精简版
+        s = _must_sub(r'<script src="\.\./a1/vocab\.js[^"]*"></script>\n<script src="\.\./a2/vocab\.js[^"]*"></script>\n'
+                      r'<script src="\.\./b1/vocab\.js[^"]*"></script>',
+                      '<script src="nicos_vocab_min.js"></script>', s, name, count=1)
+        # 两页互链
+        s = s.replace('href="../wortarten/"', 'href="app://wortarten"').replace('href="../verben/"', 'href="app://verben"')
+        left = [h for h in re.findall(r'(?:href|src)="([^"]*)"', s)
+                if not (h.startswith("#") or h.startswith("app://") or h == "nicos_vocab_min.js")]
+        if left:
+            raise ValueError(f"{name}: 仍有离线不可用的链接 {left}")
+        (WEB_OUT_DIR / f"{name}.html").write_text(s, encoding="utf-8")
+
+    keep = ("de", "en", "zh", "pos", "past", "pp")
+    parts = ["/* 由 scripts/build_android_data.py 生成：nicos/{a1,a2,b1}/vocab.js 的 verb/noun 条目精简版，供参考页离线使用 */"]
+    n = 0
+    for lvl in ("a1", "a2", "b1"):
+        data = load_js_array(ROOT / "nicos" / lvl / "vocab.js")
+        rows = []
+        for v in data:
+            if v.get("pos") not in ("verb", "noun"):
+                continue
+            rows.append({k: v[k] for k in keep if v.get(k)})
+        n += len(rows)
+        parts.append(f"window.NICOS_{lvl.upper()}=" + json.dumps(rows, ensure_ascii=False, separators=(",", ":")) + ";")
+    (WEB_OUT_DIR / "nicos_vocab_min.js").write_text("\n".join(parts) + "\n", encoding="utf-8")
+    return n
+
+
 # ---------------------------------------------------------------- 主流程
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -397,6 +479,13 @@ def main():
     total_blocks = sum(len(n["blocks"]) for n in notes)
     print(f"alice 总块数: {total_blocks}")
     report.append(("alice.json", len(notes), EXPECTED["alice_notes"]))
+
+    # 6) 助记
+    report.append(("mnemonic.json", copy_mnemonic(), "-"))
+
+    # 7) 参考页（WebView 离线页）
+    n_min = build_ref_pages()
+    print(f"参考页: {', '.join(REF_PAGES)} -> {WEB_OUT_DIR}（精简词表 {n_min} 条）")
 
     # 汇总
     print("\n=== 输出文件清单 ===")

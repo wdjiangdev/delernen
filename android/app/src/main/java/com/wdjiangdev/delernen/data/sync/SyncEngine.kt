@@ -23,7 +23,7 @@ import java.time.LocalDate
 /**
  * 账号同步引擎：与网页端同一套合并规则。
  * srs.words 逐词合并（box 大者胜、同 box 取 next 大者），顶层设置取 srsTs 新的一侧；
- * lessons（课页看完标记）逐键取 ts 新者。未登录时全部静默跳过。
+ * lessons（课页看完标记、每课单词速记进度 nicosweg-<课>-srs）逐键取 ts 新者。未登录时全部静默跳过。
  */
 object SyncEngine {
 
@@ -189,6 +189,21 @@ object SyncEngine {
                 mergedLessons.put(serverKey, JSONObject().put("v", if (done) "1" else "0").put("ts", lTs))
             }
         }
+        // 每课单词速记（nicosweg-<课>-srs）：整段 JSON 字符串按 ts last-write-wins，与网页 sync.js 一致
+        for (les in DataRepo.wegLessons) {
+            val serverKey = serverLessonSrsKey(les.level, les.num)
+            val lTs = WegProgress.lessonSrsTs(les.level, les.num)
+            val rEntry = remoteLessons.optJSONObject(serverKey)
+            val rTs = rEntry?.optLong("ts", 0L) ?: 0L
+            if (rEntry != null && rTs > lTs) {
+                WegProgress.setLessonSrsSynced(les.level, les.num, lessonValue(rEntry), rTs)
+            } else if (lTs > 0L) {
+                mergedLessons.put(
+                    serverKey,
+                    JSONObject().put("v", WegProgress.lessonSrsJson(les.level, les.num) ?: JSONObject.NULL).put("ts", lTs)
+                )
+            }
+        }
         return JSONObject()
             .put("srs", mergedSrs)
             .put("srsTs", maxOf(localTs, remoteTs))
@@ -207,10 +222,24 @@ object SyncEngine {
                 WegProgress.setDoneSynced(les.level, les.num, e.optString("v") == "1", ts)
             }
         }
+        for (les in DataRepo.wegLessons) {
+            val e = lessons.optJSONObject(serverLessonSrsKey(les.level, les.num)) ?: continue
+            val ts = e.optLong("ts", 0L)
+            if (ts > WegProgress.lessonSrsTs(les.level, les.num)) {
+                WegProgress.setLessonSrsSynced(les.level, les.num, lessonValue(e), ts)
+            }
+        }
     }
 
     private fun serverLessonKey(level: String, num: Int) =
         "nicosweg-$level-${num.toString().padStart(2, '0')}-done"
+
+    private fun serverLessonSrsKey(level: String, num: Int) =
+        "nicosweg-$level-${num.toString().padStart(2, '0')}-srs"
+
+    /** lessons 条目的 v：字符串原样返回；null/缺失视为远端已删除。 */
+    private fun lessonValue(e: JSONObject): String? =
+        if (e.isNull("v")) null else e.optString("v", "").ifEmpty { null }
 
     private suspend fun localSrsSnapshot(r: SrsRepository): JSONObject {
         val words = JSONObject()

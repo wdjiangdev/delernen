@@ -185,7 +185,16 @@ fun AppRoot() {
                 WegLessonScreen(
                     level = entry.arguments?.getString("level") ?: "a1",
                     num = entry.arguments?.getInt("num") ?: 1,
-                    onBack = { navController.popBackStack() }
+                    onBack = { navController.popBackStack() },
+                    onGoMemorize = {
+                        navController.navigate(SCREEN_MEMORIZE) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
                 )
             }
 
