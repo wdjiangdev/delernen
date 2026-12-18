@@ -34,7 +34,7 @@ private fun pageTab(page: String): Int = if (page == RulePages.WORTARTEN) 1 else
 /**
  * 参考模块：课程（SharpLingo）、笔记（Alice）、动词变化规律、词类变化规律合为一个页签，
  * 顶部四个子页签切换；课程/笔记详情路由不变（course/{num}、note/{index}），
- * 两个变化规律页是网站同名页的离线 WebView 版（[RuleWebPage]）。
+ * 两个变化规律页是网站同名页的原生版（[RuleNativePage]，数据由 build_android_data.py 从网页解析）。
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -63,19 +63,15 @@ fun ReferenceScreen(navController: NavHostController) {
                 }
             }
             // 左右滑动切换子页签；四页全部常驻（beyondViewportPageCount = 3），
-            // 两个变化规律页的 WebView 不重建，切换不闪，展开状态与搜索词保留。
+            // 切换不重建，展开状态、搜索词与滚动位置都保留。四页都是原生列表，Pager 统一接管横滑。
             HorizontalPager(
                 state = pagerState,
                 beyondViewportPageCount = TAB_TITLES.size - 1,
-                // 停在两个 WebView 页时 Pager 不接管拖动（上下滑易误触左右滑），由页面自己识别横向快滑切页
-                userScrollEnabled = pagerState.currentPage >= 2,
                 modifier = Modifier.weight(1f).fillMaxWidth()
             ) { page ->
                 when (page) {
-                    0 -> RuleWebPage(RulePages.VERBEN, onOpenPage = { goTo(pageTab(it)) },
-                        onSwipe = { dir -> goTo((0 + dir).coerceIn(0, TAB_TITLES.size - 1)) })
-                    1 -> RuleWebPage(RulePages.WORTARTEN, onOpenPage = { goTo(pageTab(it)) },
-                        onSwipe = { dir -> goTo((1 + dir).coerceIn(0, TAB_TITLES.size - 1)) })
+                    0 -> RuleNativePage(RulePages.VERBEN, onOpenPage = { goTo(pageTab(it)) })
+                    1 -> RuleNativePage(RulePages.WORTARTEN, onOpenPage = { goTo(pageTab(it)) })
                     2 -> CourseListContent(navController, Modifier.fillMaxSize())
                     else -> NotesListContent(navController, Modifier.fillMaxSize())
                 }
