@@ -70,6 +70,7 @@ th,td{border:1px solid var(--border);padding:6px 8px;text-align:left;line-height
 th{background:var(--chip);font-weight:700}
 td .verb-form{font-size:13px}
 .tbl-wrap{overflow-x:auto}
+.tbl-wrap td,.tbl-wrap th{min-width:3.2em}
 
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -108,6 +109,7 @@ td .verb-form{font-size:13px}
 <a href="#sec-conj">连词</a>
 <a href="#sec-numeral">数词</a>
 <a href="#sec-noun-table">名词表</a>
+<a href="#sec-contrast">易混淆对比</a>
 <button type="button" class="toc-btn" id="expandAll">全部展开</button>
 <button type="button" class="toc-btn" id="collapseAll">全部收起</button>
 </nav>
@@ -382,6 +384,80 @@ td .verb-form{font-size:13px}
 <div class="empty hidden" id="emptyMsg">无匹配结果</div>
 <p class="small">数据直接读 Nicos Weg A1–B1 三级词表名词条目去重；复数类型按单复数形式自动判定，个别词干变化类归「其他」。最多显示 400 条，请用搜索/筛选缩小范围。</p>
 </details>
+
+<details id="sec-contrast" class="section">
+<summary><h2>11. 易混淆语法对比</h2></summary>
+<div class="rule-grid">
+<div class="rule-card"><h3>11.1 Akkusativ vs. Dativ（四格与三格）</h3>
+<p>四格 <code>wen? / was?</code>：直接宾语，动作直接作用的对象；三格 <code>wem?</code>：间接宾语，常是动作的接受者。</p>
+<div class="verb-row"><span class="verb-form de">Ich sehe den Mann.</span><span class="verb-form zh">我看见那个男人（四格）</span></div>
+<div class="verb-row"><span class="verb-form de">Ich helfe dem Mann.</span><span class="verb-form zh">我帮那个男人（三格）</span></div>
+<div class="tbl-wrap"><table><tr><th>动词</th><th>格</th><th>例句</th></tr>
+<tr><td><span class="verb-form de">sehen / haben / kaufen</span></td><td>四格</td><td><span class="verb-form de">Ich kaufe ein Auto.</span></td></tr>
+<tr><td><span class="verb-form de">helfen / danken</span></td><td>三格</td><td><span class="verb-form de">Ich danke dir.</span></td></tr>
+<tr><td><span class="verb-form de">gefallen / gehören</span></td><td>三格</td><td><span class="verb-form de">Das gefällt mir.</span></td></tr>
+</table></div>
+<p class="small">记忆：别按中文意思猜，记住动词本身支配哪个格（helfen、danken、gefallen 中文像宾语，德语却是三格）。</p>
+</div>
+<div class="rule-card"><h3>11.2 kein vs. nicht（否定）</h3>
+<p><code>kein</code> 否定不带冠词或带 <code>ein</code> 的名词；<code>nicht</code> 否定动词、形容词、副词、带定冠词的名词或整个句子。</p>
+<div class="verb-row"><span class="verb-form de">Ich habe ein Auto. → Ich habe kein Auto.</span><span class="verb-form zh">我没有车</span></div>
+<div class="verb-row"><span class="verb-form de">Ich habe kein Geld.</span><span class="verb-form zh">我没钱</span></div>
+<div class="verb-row"><span class="verb-form de">Ich habe das Geld nicht.</span><span class="verb-form zh">我没拿着那笔钱（定冠词 → nicht）</span></div>
+<div class="verb-row"><span class="verb-form de">Das ist kein Problem. / Das Problem ist nicht groß.</span><span class="verb-form zh">这不是问题／问题不大</span></div>
+<div class="verb-row"><span class="verb-form de">Ich arbeite heute nicht.</span><span class="verb-form zh">我今天不上班</span></div>
+<p class="small">记忆：ein → kein，其余用 nicht。</p>
+</div>
+<div class="rule-card"><h3>11.3 wenn vs. als（当……时）</h3>
+<div class="tbl-wrap"><table><tr><th>连词</th><th>用于</th></tr>
+<tr><td><span class="verb-form de">als</span></td><td>过去某一次，或过去的一段时间（童年、在柏林那几年）</td></tr>
+<tr><td><span class="verb-form de">wenn</span></td><td>现在、将来；过去反复发生（常带 immer）；条件「如果」</td></tr>
+</table></div>
+<div class="verb-row"><span class="verb-form de">Als ich Kind war, spielte ich oft Fußball.</span><span class="verb-form zh">我小时候常踢足球（过去一段时间 → als）</span></div>
+<div class="verb-row"><span class="verb-form de">Als ich sechs Jahre alt war, kam ich in die Schule.</span><span class="verb-form zh">我六岁时上了小学</span></div>
+<div class="verb-row"><span class="verb-form de">Immer wenn ich in Berlin war, habe ich meine Tante besucht.</span><span class="verb-form zh">每次去柏林我都看望姑姑（过去反复 → wenn）</span></div>
+<div class="verb-row"><span class="verb-form de">Wenn ich Zeit habe, lerne ich Deutsch.</span><span class="verb-form zh">我有空就学德语</span></div>
+<p class="small">记忆：过去只发生一次或一段时间用 als；现在、将来、过去重复和条件用 wenn。</p>
+</div>
+<div class="rule-card"><h3>11.4 weil vs. denn（因为）</h3>
+<div class="verb-row"><span class="verb-form de">Ich bleibe zu Hause, weil ich krank bin.</span><span class="verb-form zh">weil 是从属连词：动词到句尾</span></div>
+<div class="verb-row"><span class="verb-form de">Ich bleibe zu Hause, denn ich bin krank.</span><span class="verb-form zh">denn 是并列连词：动词仍在第二位</span></div>
+<p class="small">两句意思一样。记忆：weil 把动词送到句尾，denn 不改语序；denn 不能放句首回答 Warum?，口语回答用 Weil …</p>
+</div>
+<div class="rule-card"><h3>11.5 nach vs. in vs. zu（去……）</h3>
+<div class="tbl-wrap"><table><tr><th>介词</th><th>用于</th><th>例句</th></tr>
+<tr><td><span class="verb-form de">nach</span></td><td>城市、无冠词国家、方向</td><td><span class="verb-form de">nach Berlin / nach Deutschland / nach links</span></td></tr>
+<tr><td><span class="verb-form de">in</span></td><td>进入空间；带冠词的国家（四格）</td><td><span class="verb-form de">ins Kino / in die Schweiz</span></td></tr>
+<tr><td><span class="verb-form de">zu</span></td><td>去找人、去机构或某个地点</td><td><span class="verb-form de">zum Arzt / zur Arbeit / zu meiner Oma</span></td></tr>
+</table></div>
+<div class="verb-row"><span class="verb-form de">nach Hause / zu Hause / von zu Hause</span><span class="verb-form zh">回家／在家／从家里</span></div>
+<p class="small">记忆：城市国家 nach，进到里面 in，找人办事 zu。</p>
+</div>
+<div class="rule-card"><h3>11.6 werden vs. sein（变化与状态）</h3>
+<div class="tbl-wrap"><table><tr><th>结构</th><th>意思</th><th>例句</th></tr>
+<tr><td><span class="verb-form de">werden + 形容词</span></td><td>变得……</td><td><span class="verb-form de">Es wird kalt.</span></td></tr>
+<tr><td><span class="verb-form de">sein + 形容词</span></td><td>处于某状态</td><td><span class="verb-form de">Es ist kalt.</span></td></tr>
+<tr><td><span class="verb-form de">werden + 不定式</span></td><td>将来时</td><td><span class="verb-form de">Ich werde arbeiten.</span></td></tr>
+<tr><td><span class="verb-form de">werden + 过去分词</span></td><td>被动态</td><td><span class="verb-form de">Das Auto wird repariert.</span></td></tr>
+</table></div>
+<div class="verb-row"><span class="verb-form de">Das Essen wird kalt. / Das Essen ist kalt.</span><span class="verb-form zh">饭在变凉／饭已经凉了</span></div>
+<p class="small">记忆：werden 是变化或过程，sein 是结果状态。</p>
+</div>
+<div class="rule-card"><h3>11.7 Adjektiv vs. Adverb（形容词与副词）</h3>
+<div class="verb-row"><span class="verb-form de">ein schnelles Auto</span><span class="verb-form zh">名词前作定语：要加词尾</span></div>
+<div class="verb-row"><span class="verb-form de">Das Auto ist schnell.</span><span class="verb-form zh">sein 后作表语：不变</span></div>
+<div class="verb-row"><span class="verb-form de">Er fährt schnell.</span><span class="verb-form zh">修饰动词作状语：不变</span></div>
+<p class="small">英语区分 quick / quickly，德语直接用形容词原形；只有放在名词前时才考虑词尾。</p>
+</div>
+<div class="rule-card"><h3>11.8 Präteritum vs. Perfekt（两种过去时）</h3>
+<div class="verb-row"><span class="verb-form de">Ich machte meine Hausaufgaben.</span><span class="verb-form zh">过去式：书面叙述常用</span></div>
+<div class="verb-row"><span class="verb-form de">Ich habe meine Hausaufgaben gemacht.</span><span class="verb-form zh">完成时：日常口语常用</span></div>
+<div class="verb-row"><span class="verb-form de">Ich war müde. / Ich hatte keine Zeit. / Ich musste arbeiten.</span><span class="verb-form zh">sein、haben、情态动词口语里也常用过去式</span></div>
+<p class="small">记忆：说话先用完成时，但 war、hatte 和情态动词的过去式要熟。</p>
+</div>
+</div>
+</details>
+
 </div>
 
 <script src="../a1/vocab.js?v=1725f"></script>
